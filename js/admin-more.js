@@ -4,10 +4,11 @@
   if (!A) return;
   const { h, api, patch, post, del, rpc, count, num, fmt, act, empty, field, card, reviewPane, register, toast } = A;
   const sec = (title, ...kids) => h("section", { class: "ad-sec" }, h("h2", { text: title }), kids);
+  const toLocal = (iso) => { if (!iso) return ""; const d = new Date(iso), p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()); };
   const opt = (v, t, sel) => h("option", { value: v, text: t, selected: sel });
   const KINDS = { planting: "زراعة", photography: "تصوير", design: "تصميم", video: "فيديو", care: "خدمة بيئية", other: "أخرى" };
   const STATUS = { draft: "مسودة", open: "مفتوحة", judging: "قيد التحكيم", closed: "مغلقة" };
-  const RULE_NAMES = { tree_planted: "زراعة شجرة", competition_win: "الفوز في مسابقة", tree_treated: "علاج / رعاية شجرة", bonus: "نقاط إضافية" };
+  const RULE_NAMES = { competition_second: "المركز الثاني في مسابقة", competition_third: "المركز الثالث في مسابقة", water_service: "خدمة بيئية (إحياء مجرى)", weekly_best_planter: "أفضل مزارع للأسبوع", tree_planted: "زراعة شجرة", competition_win: "الفوز في مسابقة", tree_treated: "علاج / رعاية شجرة", bonus: "نقاط إضافية" };
 
   /* ================= نظرة عامة ================= */
   register({ id: "overview", label: "نظرة عامة", roles: ["admin"], order: 1,
@@ -30,28 +31,6 @@
             h("div", { class: "ad-bar2" }, h("i", { style: "width:" + Math.round((r.points / max) * 100) + "%" })), h("small", { text: num(r.points) + " نقطة · " + num(r.trees_planted) + " شجرة" }))));
         } catch (e) { console.warn("[admin]", e); empty(stats, "تعذّر تحميل الأرقام."); }
       };
-    } });
-
-  /* ================= المشاركات ================= */
-  register({ id: "entries", label: "المشاركات", roles: ["admin"], order: 4,
-    count: () => count("competition_entries?select=id&status=eq.pending"),
-    init(pane) {
-      this.load = reviewPane("entries", "مشاركات المسابقات. «فائز» يعتمد المشاركة ويضيف نقاط الفوز للكلية تلقائياً (مرة واحدة).", async (st, box) => {
-        const rows = await api("competition_entries?select=id,title,description,media_url,status,place,created_at,competitions(title),participants(full_name),colleges(name),gallery_photos(storage_path)&status=eq." + st + "&order=created_at.desc&limit=60");
-        rows.forEach((r) => {
-          const win = r.place === 1;
-          const b = [];
-          if (r.status === "pending") b.push({ label: "اعتماد", run: () => patch("competition_entries?id=eq." + r.id + "&status=eq.pending", { status: "approved" }) });
-          if (r.status !== "rejected" && !win) b.push({ label: "🏆 فائز (+نقاط)", confirm: "اعتماد هذه المشاركة كفائزة وإضافة نقاط الفوز للكلية؟", run: () => patch("competition_entries?id=eq." + r.id, { status: "approved", place: 1 }) });
-          if (r.status === "pending") b.push({ label: "رفض", danger: true, noReason: true, confirm: "رفض هذه المشاركة؟", run: () => patch("competition_entries?id=eq." + r.id + "&status=eq.pending", { status: "rejected" }) });
-          box.appendChild(card({
-            path: r.gallery_photos && r.gallery_photos.storage_path, status: r.status, winner: win,
-            title: (r.competitions && r.competitions.title ? r.competitions.title + " — " : "") + (r.title || "مشاركة"),
-            lines: [(r.participants && r.participants.full_name || "كلية") + (r.colleges ? " · " + r.colleges.name : ""), r.description || "", fmt(r.created_at)].filter(Boolean),
-            link: /^https?:\/\//.test(r.media_url || "") ? r.media_url : null, buttons: b,
-          }));
-        });
-      });
     } });
 
   /* ================= النقاط والأوسمة ================= */
@@ -147,9 +126,9 @@
         colBox.textContent = "";
         try {
           (await api("colleges?select=*&order=sort_order,name")).forEach((c) => {
-            const n = h("input", { type: "text", value: c.name, maxlength: "60" }), o = h("input", { type: "number", value: String(c.sort_order), class: "ad-narrow" }), on = h("input", { type: "checkbox", checked: c.is_active });
-            const row = h("div", { class: "ad-row" }, h("code", { text: c.id }), n, o, h("label", { class: "ad-chk" }, on, "فعّالة"),
-              h("button", { type: "button", class: "ad-btn", text: "حفظ", onclick: () => { if (n.value.trim().length < 2) return toast("الاسم مطلوب.", true); act(row, () => patch("colleges?id=eq." + c.id, { name: n.value.trim(), sort_order: parseInt(o.value, 10) || 0, is_active: on.checked }), "تم الحفظ"); } }));
+            const n = h("input", { type: "text", value: c.name, maxlength: "60" }), o = h("input", { type: "number", value: String(c.sort_order), class: "ad-narrow" }), on = h("input", { type: "checkbox", checked: c.is_active }), sc = h("input", { type: "number", min: "0", value: c.student_count == null ? "" : String(c.student_count), placeholder: "عدد الطلاب", class: "ad-narrow", title: "عدد طلاب الكلية (للترتيب العادل)" });
+            const row = h("div", { class: "ad-row" }, h("code", { text: c.id }), n, o, sc, h("label", { class: "ad-chk" }, on, "فعّالة"),
+              h("button", { type: "button", class: "ad-btn", text: "حفظ", onclick: () => { if (n.value.trim().length < 2) return toast("الاسم مطلوب.", true); act(row, () => patch("colleges?id=eq." + c.id, { name: n.value.trim(), sort_order: parseInt(o.value, 10) || 0, is_active: on.checked, student_count: sc.value === "" ? null : parseInt(sc.value, 10) }), "تم الحفظ"); } }));
             colBox.appendChild(row);
           });
         } catch (e) { empty(colBox, "تعذّر التحميل."); }
@@ -171,6 +150,11 @@
           icon: h("input", { type: "text", value: v.icon || "", maxlength: "4", class: "ad-narrow" }), desc: h("textarea", { maxlength: "300", value: v.description || "" }),
           ptext: h("input", { type: "text", value: v.points_text || "", maxlength: "60", placeholder: "اتركه فاضياً لعرض النقاط من القواعد" }),
           win: h("input", { type: "number", min: "0", value: v.win_points == null ? "" : String(v.win_points), placeholder: "فاضي = نقاط الفوز العامة" }),
+          s2: h("input", { type: "number", min: "0", value: v.second_points == null ? "" : String(v.second_points), placeholder: "فاضي = 30" }),
+          s3: h("input", { type: "number", min: "0", value: v.third_points == null ? "" : String(v.third_points), placeholder: "فاضي = 20" }),
+          series: h("select", {}, [["", "بدون (مسابقة عامة)"], ["lens", "عدسة (صور أسبوعية)"], ["video", "فيديو (أسبوعي)"], ["water", "خدمة بيئية"], ["planting", "زراعة"]].map(([k, t]) => opt(k, t, k === (v.series || "")))),
+          maxe: h("input", { type: "number", min: "1", value: String(v.max_entries || 3) }),
+          starts: h("input", { type: "datetime-local", value: toLocal(v.starts_at) }), ends: h("input", { type: "datetime-local", value: toLocal(v.ends_at) }),
           kind: h("select", {}, Object.entries(KINDS).map(([k, t]) => opt(k, t, k === v.kind))), status: h("select", {}, Object.entries(STATUS).map(([k, t]) => opt(k, t, k === v.status))),
           pub: h("input", { type: "checkbox", checked: v.is_published }), feat: h("input", { type: "checkbox", checked: v.is_featured }), ord: h("input", { type: "number", value: String(v.sort_order), class: "ad-narrow" }),
         };
@@ -178,7 +162,7 @@
           e.preventDefault();
           if (f.title.value.trim().length < 2) return toast("العنوان مطلوب.", true);
           const body = { title: f.title.value.trim(), subtitle: f.subtitle.value.trim() || null, icon: f.icon.value.trim() || null, description: f.desc.value.trim() || null,
-            points_text: f.ptext.value.trim() || null, win_points: f.win.value === "" ? null : parseInt(f.win.value, 10), kind: f.kind.value, status: f.status.value,
+            points_text: f.ptext.value.trim() || null, win_points: f.win.value === "" ? null : parseInt(f.win.value, 10), second_points: f.s2.value === "" ? null : parseInt(f.s2.value, 10), third_points: f.s3.value === "" ? null : parseInt(f.s3.value, 10), series: f.series.value || null, max_entries: parseInt(f.maxe.value, 10) || 3, starts_at: f.starts.value ? new Date(f.starts.value).toISOString() : null, ends_at: f.ends.value ? new Date(f.ends.value).toISOString() : null, kind: f.kind.value, status: f.status.value,
             is_published: f.pub.checked, is_featured: f.feat.checked, sort_order: parseInt(f.ord.value, 10) || 0 };
           const ok = await act(form, async () => {
             if (c) return patch("competitions?id=eq." + c.id, body);
@@ -189,7 +173,7 @@
         } },
           h("h3", { text: c ? "تعديل المسابقة" : "مسابقة جديدة" }),
           field("العنوان", f.title), field("العنوان الفرعي (مثل: مسابقة إبداعية)", f.subtitle), field("الأيقونة (إيموجي)", f.icon), field("الوصف", f.desc),
-          field("نص النقاط المعروض", f.ptext), field("نقاط الفوز لهذه المسابقة", f.win), field("النوع", f.kind), field("الحالة", f.status), field("الترتيب", f.ord),
+          field("نص النقاط المعروض", f.ptext), field("نقاط الفوز لهذه المسابقة", f.win), field("نقاط المركز الثاني", f.s2), field("نقاط المركز الثالث", f.s3), field("نوع الجولة الأسبوعية", f.series), field("أقصى مشاركات للطالب في الجولة", f.maxe), field("تبدأ", f.starts), field("تنتهي", f.ends), field("النوع", f.kind), field("الحالة", f.status), field("الترتيب", f.ord),
           h("label", { class: "ad-chk" }, f.pub, "ظاهرة في الموقع"), h("label", { class: "ad-chk" }, f.feat, "المسابقة الكبرى ⭐"),
           h("div", { class: "ad-act" }, h("button", { type: "submit", class: "ad-btn", text: "حفظ" }), h("button", { type: "button", class: "ad-btn ad-ghost", text: "إلغاء", onclick: () => dlg.close() })));
         dlg.textContent = ""; dlg.appendChild(form); dlg.showModal();
