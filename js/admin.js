@@ -94,7 +94,13 @@
   function card(o) {
     const el = h("article", { class: "ad-item" });
     if (o.path) { const src = imgUrl(o.path); el.appendChild(h("img", { src, alt: o.alt || "", loading: "lazy", onclick: () => zoom(src) })); }
-    const info = h("div", { class: "ad-info" }, h("b", { text: o.title }), (o.lines || []).map((l) => h("div", { class: "ad-mute", text: l })));
+    const imgs = (o.imgs || []).filter((i) => i && i.path);
+    if (imgs.length) {
+      const row = h("div", { class: "ad-imgs" });
+      imgs.forEach((i) => { const src = imgUrl(i.path); row.appendChild(h("figure", {}, h("img", { src, alt: i.alt || "", loading: "lazy", onclick: () => zoom(src) }), h("figcaption", { text: i.alt || "" }))); });
+      el.appendChild(row);
+    }
+    const info = h("div", { class: "ad-info" }, h("b", { text: o.title }), (o.lines || []).map((l) => h("div", { class: "ad-mute", text: l })), (o.warn || []).map((w) => h("div", { class: "ad-warn", text: w })), o.extra || []);
     if (o.link) info.appendChild(h("a", { href: o.link, target: "_blank", rel: "noopener noreferrer", class: "ad-link", text: "🔗 فتح الرابط" }));
     if (o.status && o.status !== "pending") info.appendChild(h("span", { class: "ad-badge", text: (o.status === "approved" ? "معتمد" : "مرفوض") + (o.reason ? ": " + o.reason : "") + (o.winner ? " · 🏆 فائز" : "") }));
     el.appendChild(info);
@@ -190,21 +196,47 @@
     refreshCounts();
   }
 
+  /* ---------- أدوات مشتركة للتحقق الميداني ---------- */
+  const waLink = (p) => { let d = String(p || "").replace(/\D/g, ""); if (!d) return null; if (d.startsWith("0")) d = "249" + d.slice(1); return "https://wa.me/" + d; };
+  /* سطر تواصل (تلفون + واتساب + رقم جامعي) يظهر للإدارة فقط */
+  function contact(r) {
+    const out = [];
+    if (r.phone) out.push(h("div", { class: "ad-contact" }, h("a", { href: "tel:" + r.phone, text: "📞 " + r.phone }), waLink(r.phone) ? h("a", { href: waLink(r.phone), target: "_blank", rel: "noopener noreferrer", text: "واتساب" }) : null));
+    if (r.student_no) out.push(h("div", { class: "ad-mute", text: "الرقم الجامعي: " + r.student_no }));
+    return out;
+  }
+  /* صور التحقق في مخزن خاص: نجلبها بتوكن المشرف ونعرضها كـblob */
+  async function privateImg(path) {
+    const t = await token();
+    const r = await fetch(cfg.url + "/storage/v1/object/authenticated/verification-photos/" + path, { headers: { apikey: cfg.key, Authorization: "Bearer " + t } });
+    if (!r.ok) throw new Error("img " + r.status);
+    return URL.createObjectURL(await r.blob());
+  }
+
   /* ---------- تبويب التوثيقات ---------- */
   register({ id: "plantings", label: "التوثيقات", roles: ["admin", "planting"], order: 2,
-    count: () => count("review_plantings?select=id&status=eq.pending"),
+    count: () => count("admin_plantings_full?select=id&status=eq.pending"),
     init(pane) {
-      this.load = reviewPane("plantings", "", async (st, box) => {
-        const rows = await api("review_plantings?select=*&status=eq." + st + "&order=created_at." + (st === "pending" ? "asc" : "desc") + "&limit=60");
-        rows.forEach((r) => box.appendChild(card({
-          path: r.storage_path, alt: "صورة الزراعة", status: r.status, reason: r.reject_reason,
-          title: r.full_name + (r.public_name_ok ? "" : " (بدون إظهار الاسم)"),
-          lines: [r.college_name || r.college_id, speciesName(r.species) + " · " + areaName(r.area_id), "زُرعت: " + fmt(r.planted_on) + " · أُرسلت: " + fmt(r.created_at)],
-          buttons: r.status !== "pending" ? [] : [
-            { label: "موافقة (+نقاط)", run: () => patch("planting_submissions?id=eq." + r.id + "&status=eq.pending", { status: "approved" }) },
-            { label: "رفض", danger: true, run: (why) => patch("planting_submissions?id=eq." + r.id + "&status=eq.pending", { status: "rejected", reject_reason: why }) },
-          ],
-        })));
+      this.load = reviewPane("plantings", "الخطوات: زُر المكان وتأكد أن الشجرة موجودة وقابل الطالب، اكتب ملاحظة، ثم «تم التحقق» لتنزل نقاط الشجرة للكلية وللطالب.", async (st, box) => {
+        const rows = await api("admin_plantings_full?select=*&status=eq." + st + "&order=created_at." + (st === "pending" ? "asc" : "desc") + "&limit=60");
+        rows.forEach((r) => {
+          const pending = r.status === "pending";
+          const note = h("input", { type: "text", maxlength: "160", placeholder: "ملاحظة (مثال: تم التحقق في الموقع)", value: r.admin_note || "" });
+          const extra = contact(r);
+          if (r.student_photo_path) extra.push(h("button", { type: "button", class: "ad-btn ad-ghost ad-small", text: "📷 صورة الطالب مع الشجرة",
+            onclick: async () => { try { zoom(await privateImg(r.student_photo_path)); } catch (e) { toast("تعذّر فتح صورة الطالب.", true); } } }));
+          if (pending) extra.push(note); else if (r.admin_note) extra.push(h("div", { class: "ad-mute", text: "📝 " + r.admin_note }));
+          box.appendChild(card({
+            path: r.storage_path, alt: "صورة الزراعة", status: r.status, reason: r.reject_reason, title: r.full_name,
+            lines: [r.college_name || r.college_id, speciesName(r.species) + " · " + areaName(r.area_id), "زُرعت: " + fmt(r.planted_on) + " · أُرسلت: " + fmt(r.created_at)],
+            warn: r.same_photo_copies > 1 ? ["⚠ نفس الصورة مرفوعة " + num(r.same_photo_copies) + " مرات — راجعها بدقة"] : [],
+            extra,
+            buttons: !pending ? [] : [
+              { label: "✔ تم التحقق (+نقاط)", run: () => patch("planting_submissions?id=eq." + r.id + "&status=eq.pending", { status: "approved", admin_note: note.value.trim() || null }) },
+              { label: "رفض", danger: true, run: (why) => patch("planting_submissions?id=eq." + r.id + "&status=eq.pending", { status: "rejected", reject_reason: why, admin_note: note.value.trim() || null }) },
+            ],
+          }));
+        });
       });
     } });
 
@@ -227,7 +259,7 @@
     } });
 
   /* ---------- واجهة للملفات الإضافية ---------- */
-  window.GBAdmin = { GB, cfg, h, $, toast, api, patch, post, del, rpc, count, imgUrl, fmt, num, speciesName, areaName, act, empty, field, card, reviewPane, register, select, refreshCounts, me: () => session && session.uid };
+  window.GBAdmin = { GB, cfg, h, $, toast, api, patch, post, del, rpc, count, imgUrl, fmt, num, speciesName, areaName, act, empty, field, card, reviewPane, register, select, refreshCounts, contact, waLink, privateImg, zoom, me: () => session && session.uid };
 
   /* ---------- استئناف الجلسة (بعد تحميل كل ملفات JS) ---------- */
   document.addEventListener("DOMContentLoaded", () => {
