@@ -22,7 +22,6 @@ window.GB = {
     { id: "hibiscus", kind: "ornamental", name: "الهيبسكوس", img: "hibiscus" },
     { id: "rose", kind: "ornamental", name: "الورد البلدي", img: "rose" },
     { id: "bougainvillea", kind: "ornamental", name: "الجهنمية", img: "bougainvillea" },
-    { id: "fitna", kind: "ornamental", name: "الفتنة", img: "fitna" },
     { id: "oleander", kind: "ornamental", name: "الدفلة", img: "oleander" },
     { id: "araucaria", kind: "ornamental", name: "الأوركاري", img: "araucaria" },
     { id: "cordyline", kind: "ornamental", name: "الكوردلين", img: "cordyline" },
