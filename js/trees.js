@@ -1,5 +1,73 @@
 (function () {
   const { areas, colleges, trees } = window.GB;
+  /* ========== قسم مشاركة الكليات (تخطيط جانبي) ========== */
+  (function buildCollegeCards() {
+    const rows = colleges
+      .map((c) => ({
+        ...c,
+        total: trees.filter((t) => t.college === c.id).length,
+        doc: trees.filter((t) => t.college === c.id && t.status === "documented").length,
+      }))
+      .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "ar"));
+
+    const max = Math.max(...rows.map((r) => r.total), 1);
+    const n = (v) => v.toLocaleString("ar-EG");
+
+    rows.forEach((r) => (r.rank = 1 + rows.filter((x) => x.total > r.total).length));
+
+    const leftContainer = document.getElementById("cp-left");
+    const rightContainer = document.getElementById("cp-right");
+    if (!leftContainer || !rightContainer) return;
+
+    const PERSON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+
+    rows.forEach((r, i) => {
+      const el = document.createElement("article");
+      el.className = "cp-card";
+      const pct = Math.round((r.total / max) * 100);
+      const studentsCount = r.students || 0;
+      el.innerHTML = `
+        <div class="cp-card-top">
+          <span class="cp-rank">${n(r.rank)}</span>
+        </div>
+        <h3></h3>
+        <div class="cp-card-stats">
+          <span class="cp-num">${n(r.total)}</span>
+          <span class="cp-lbl">شجرة</span>
+        </div>
+        ${studentsCount ? `<div class="cp-students">${PERSON_ICON} ${n(studentsCount)} طالب مشارك</div>` : ""}
+        <div class="cp-bar"><i data-w="${pct}"></i></div>
+        <small>${n(r.doc)} موثّقة</small>`;
+      el.querySelector("h3").textContent = r.name;
+
+      /* نصف البطاقات يمين ونصفها يسار */
+      if (i % 2 === 0) {
+        rightContainer.appendChild(el);
+      } else {
+        leftContainer.appendChild(el);
+      }
+    });
+
+    /* حركة الأشرطة عند الظهور */
+    const section = document.getElementById("college-participation");
+    if (!section) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function playBars() {
+      section.querySelectorAll("[data-w]").forEach((b) => {
+        b.style.width = b.dataset.w + "%";
+      });
+    }
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { playBars(); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.2 });
+      io.observe(section);
+    } else {
+      playBars();
+    }
+  })();
   const byId = (list, id) => (list.find((x) => x.id === id) || {}).name || "";
   const STATUS = { planted: "مزروعة", documented: "موثقة" };
   const $ = (id) => document.getElementById(id);
@@ -68,7 +136,7 @@
       const b = document.createElement("button");
       b.type = "button"; b.className = "sp"; b.dataset.id = s.id;
       b.innerHTML = '<img alt=""><span></span>';
-      b.querySelector("img").src = "assets/species/" + s.img + ".webp";
+      b.querySelector("img").src = "assets/species/" + s.img + "-real.jpg";
       b.querySelector("span").textContent = s.name;
       b.addEventListener("click", () => { picked = s; updatePick(); });
       return b;

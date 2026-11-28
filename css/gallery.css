@@ -10,9 +10,9 @@
    ========================================================= */
 
 .gx {
-  --gx-bz: #3b7d60;        /* أخضر متوسط */
+  --gx-bz: #245c45;        /* أخضر متوسط */
   --gx-bz-hi: #a4c3a2;     /* أخضر طبيعي فاتح */
-  --gx-bz-lo: #245c45;     /* الأخضر الرئيسي */
+  --gx-bz-lo: #173f30;     /* الأخضر الرئيسي */
   --gx-r: 1.5rem;
   --gx-shadow: 0 22px 44px -26px rgba(23, 63, 48, .55);
   overflow-x: clip;
@@ -107,7 +107,7 @@
   position: relative; z-index: 1;
   background-image:
     linear-gradient(105deg, transparent 0 38%, rgba(255, 255, 255, .95) 50%, transparent 62% 100%),
-    linear-gradient(180deg, #fffaf0 0%, #f6e7c3 50%, #d9b77c 100%);
+    linear-gradient(180deg, #f8f6f0 0%, #d6e8d3 46%, #a4c3a2 100%);
   background-size: 300% 100%, 100% 100%; background-repeat: no-repeat; background-position: 100% 0, 0 0;
   -webkit-background-clip: text; background-clip: text;
   color: transparent; -webkit-text-fill-color: transparent;
@@ -663,3 +663,35 @@
 /* نصوص المحتوى الجديدة: كلمة مميزة داخل العناوين وجملة الهيرو */
 .gx-head h2 em { font-style: normal; color: var(--gx-bz-hi); }
 .gx-lead .gx-key { color: var(--gx-bz-hi); font-weight: 800; }
+
+/* =========================================================
+   Polish v2 — هيرو فيديو + ترتيب جديد + توحيد الألوان
+   ========================================================= */
+.gx-hero { min-height: 78svh; padding: 7rem 0 4.6rem; background: var(--color-dark); }
+.gx-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.gx-hero-shade {
+  background:
+    linear-gradient(180deg, rgba(23, 63, 48, .55) 0%, rgba(23, 63, 48, .25) 40%, rgba(23, 63, 48, .88) 100%);
+}
+.gx-rays, .gx-spot { display: none; }
+.gx-scroll { color: var(--color-natural); }
+@media (max-width: 699px) { .gx-hero { min-height: 70svh; padding-bottom: 3.6rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .gx-hero-video { display: none; }
+  .gx-hero-media { background: url("../assets/gallery/hero-loop.webp") center / cover; }
+}
+
+/* إيقاع الأقسام: قاعة العرض أولاً بخلفية هادئة، وبعدها تتناوب الأقسام */
+.gx-gallery { padding-top: 3.6rem; }
+.gx-stats-only { padding: 1.2rem 0 .4rem; }
+.gxc-winners { background: var(--color-bg-green); }
+.gxc-submit { background: var(--color-bg-green); }
+[data-theme="dark"] .gxc-winners, [data-theme="dark"] .gxc-submit { background: color-mix(in srgb, var(--color-dark) 70%, var(--surface)); }
+
+/* ألوان موحّدة: أخضر صلب بدل التدرجات المتعددة */
+.gx-ba-tag.a, .gx-progress { background: var(--color-primary); color: #fff; }
+.gx-stat { border-top-color: var(--color-primary); }
+.gx-kicker { color: var(--color-primary); }
+[data-theme="dark"] .gx-kicker { color: var(--color-natural); }
+.gx-eyebrow { color: #fff; }
+.gx-stats { max-width: 34rem; }
