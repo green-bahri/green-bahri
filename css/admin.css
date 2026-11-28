@@ -64,3 +64,19 @@ input, select, textarea { width: 100%; margin-top: .25rem; padding: .6rem; font:
 .ad-toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--d); color: var(--bg); padding: .6rem 1.1rem; border-radius: 2rem; font-size: .82rem; z-index: 20; max-width: 92vw; }
 .ad-toast.bad { background: #b3382c; color: #fff; }
 .ad-ghost.ad-btn, .ad-row .ad-ghost { color: var(--g); }
+
+/* ===== الدوري (المرحلة 2) ===== */
+.ad-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+.ad-imgs figure { margin: 0; position: relative; } .ad-imgs img { height: 10rem; }
+.ad-imgs figcaption { position: absolute; top: .4rem; inset-inline-start: .4rem; background: rgba(0,0,0,.6); color: #fff; font-size: .7rem; font-weight: 800; padding: .1rem .55rem; border-radius: 1rem; }
+.ad-warn { background: #fff3d6; color: #7a4b00; border-radius: .5rem; padding: .25rem .55rem; font-size: .75rem; font-weight: 800; margin: .3rem 0; }
+@media (prefers-color-scheme: dark) { .ad-warn { background: #3a2c0c; color: #f3c978; } }
+.ad-contact { display: flex; gap: .7rem; flex-wrap: wrap; margin: .2rem 0; } .ad-contact a { color: var(--g); font-weight: 800; font-size: .78rem; }
+.ad-info input[type=text] { margin-top: .4rem; font-size: .8rem; padding: .45rem; }
+.ad-small { margin-top: .3rem !important; padding: .3rem .8rem !important; font-size: .75rem !important; }
+.ad-weekhead { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; font-size: .95rem; color: var(--d); }
+.ad-count { background: var(--g); color: #fff; border-radius: 2rem; padding: .15rem .8rem; font-size: .75rem; font-weight: 800; }
+@media (prefers-color-scheme: dark) { .ad-count { color: #173f30; } }
+.ad-count.off { background: var(--line); color: var(--mute); }
+.ad-h3 { margin: 1rem 0 .5rem; font-size: .9rem; color: var(--d); }
+details.ad-sec > summary { cursor: pointer; font-weight: 800; color: var(--d); margin-bottom: .6rem; }
