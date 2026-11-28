@@ -13,7 +13,6 @@
 .gx-head p{max-width:42rem;margin-inline:auto;color:var(--text-soft);font-size:1rem;line-height:2}
 /* Hero: photographic cover with editorial title block */
 .gx-hero{min-height:min(820px,94svh);min-height:min(820px,94svh);border-radius:0 0 2rem 2rem;padding:8rem 0 6.2rem;align-items:center;background:#173f30}
-.gx-hero-img{object-position:center 43%;filter:saturate(.82) contrast(1.04)}
 .gx-hero-shade{background:linear-gradient(90deg,rgba(8,25,18,.82) 0%,rgba(8,25,18,.5) 43%,rgba(8,25,18,.1) 100%),linear-gradient(0deg,rgba(8,25,18,.66),transparent 58%)}
 .gx-hero-inner{width:min(1160px,calc(100% - 44px));margin-inline:auto;text-align:right;transform:none!important;opacity:1!important}
 .gx-eyebrow{display:inline-flex;align-items:center;gap:.65rem;padding:.55rem .9rem;border:1px solid rgba(164,195,162,.5);border-radius:99px;background:rgba(9,29,20,.35);backdrop-filter:blur(12px);font-size:.82rem;letter-spacing:.02em}
@@ -30,7 +29,6 @@
 /* signature + real stats */
 .gx-sig-wrap{padding:0 0 3rem;background:var(--bg)}
 .gx-sig{width:min(740px,100%);margin:-2.2rem auto 2rem;position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:1.1rem;padding:1.2rem 1.8rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--surface);box-shadow:0 20px 55px -35px rgba(10,35,24,.4)}
-.gx-ring{flex:none}
 .gx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-width:850px;margin:0 auto;padding:0;list-style:none}
 .gx-stats li{padding:1.2rem;text-align:center;border-inline-start:1px solid var(--line)}
 .gx-stats li:last-child{border:0}.gx-stats strong{display:block;font-size:clamp(1.6rem,3vw,2.5rem);font-weight:900;color:var(--gx-leaf);line-height:1.2}.gx-stats span{font-size:.82rem;color:var(--text-soft);font-weight:800}
@@ -57,7 +55,7 @@
 .gx-ba-card figcaption{padding:.9rem .4rem .25rem;text-align:right;color:#fff;font-weight:800}
 .gx-ba-card figcaption strong{font-size:1.2rem}.gx-ba-card figcaption small,.gx-ba-card figcaption span{display:block;margin-top:.3rem;color:rgba(255,255,255,.65);font-size:.83rem;line-height:1.8}
 .gx-ba-soon{min-height:240px;display:grid;place-items:center;text-align:center;padding:2rem;border:1px dashed rgba(229,201,149,.45);border-radius:1.4rem;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,107,.12),transparent 65%),rgba(255,255,255,.035);color:#fff}
-.gx-ba-soon h3{font-size:1.3rem}.gx-ba-soon p{max-width:30rem;color:rgba(255,255,255,.65);line-height:1.9}.gx-ba-soon .gx-arrows{color:#a4c3a2}
+.gx-ba-soon h3{font-size:1.3rem}.gx-ba-soon p{max-width:30rem;color:rgba(255,255,255,.65);line-height:1.9}
 /* winners: dark olive stage */
 .gxc-winners{padding:6.2rem 0;background:linear-gradient(145deg,#e8f1e9,#f8f6f0 52%,#e8f1e9);color:#26352d;position:relative;overflow:hidden}
 .gxc-winners:after{content:"02 / THE WINNERS";position:absolute;top:2rem;left:4vw;font-size:.68rem;letter-spacing:.18em;font-weight:900;color:#9a8b6e}
@@ -95,7 +93,7 @@
 .gx-cta-wrap{padding:2rem 0 4rem}.gx-cta{border-radius:1.2rem;background:linear-gradient(115deg,#173f30,#31583d);border:1px solid rgba(201,162,107,.35);box-shadow:0 25px 65px -40px rgba(10,35,24,.65)}
 .gx-final{border-radius:1.2rem}
 @media(max-width:900px){.gxc-winners-grid{grid-template-columns:1fr 1fr}.gxc-winner-card.rank-1{grid-column:1/-1;transform:none}.gxc-winner-card.rank-1:hover{transform:translateY(-5px)}.gxc-winner-card.rank-1 .gxc-winner-photo{aspect-ratio:16/8}.gxc-work-tools{grid-template-columns:1fr 1fr}.gxc-search{grid-column:1/-1}.gxc-works-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.gxc-submit-layout{grid-template-columns:1fr}.gxc-submit-intro{position:static}}
-@media(max-width:600px){.gx .container{width:min(100% - 28px,1160px)}.gx-hero{min-height:82svh;padding:7rem 0 5rem;border-radius:0 0 1.2rem 1.2rem}.gx-hero-shade{background:linear-gradient(0deg,rgba(8,25,18,.88),rgba(8,25,18,.28) 90%),linear-gradient(90deg,rgba(8,25,18,.24),rgba(8,25,18,.05))}.gx-hero-inner{width:calc(100% - 36px)}.gx-word,.gx-word-glow{font-size:clamp(4.4rem,22vw,7rem)}.gx-slogan{font-size:1.5rem}.gx-lead{font-size:.93rem;max-width:22rem}.gx-sig{margin-top:-1.3rem;padding:.85rem 1rem;gap:.7rem}.gx-sig-txt strong{font-size:.82rem}.gx-stats{gap:0}.gx-stats li{padding:.8rem .25rem}.gx-stats span{font-size:.7rem}.gx-story{padding:3.8rem 0 2rem}.gx-head{margin-bottom:2rem}.gx-head h2{font-size:1.9rem}.gx-head p{font-size:.9rem}.gx-compare,.gxc-winners,.gxc-works,.gxc-submit{padding:4rem 0}.gx-ba-card{padding:.55rem;border-radius:.9rem}.gx-ba{aspect-ratio:4/3;border-radius:.6rem}.gx-ba-handle:after{width:2.4rem;height:2.4rem;font-size:1rem}.gx-ba-card figcaption{padding:.7rem .25rem}.gx-ba-card figcaption strong{font-size:1rem}.gxc-winners-grid{grid-template-columns:1fr 1fr;gap:.6rem}.gxc-winner-card.rank-1{grid-column:1/-1}.gxc-winner-card.rank-1 .gxc-winner-photo{aspect-ratio:16/9}.gxc-winner-photo{aspect-ratio:4/4.5}.gxc-winner-info{padding:.7rem}.gxc-winner-info h3{font-size:.9rem}.gxc-winner-info p,.gxc-winner-info>span{font-size:.72rem}.gxc-rank{font-size:.68rem;padding:.35rem .6rem}.gxc-toolbar{gap:.55rem}.gxc-work-tools{grid-template-columns:1fr 1fr;padding:.7rem}.gxc-search{grid-column:1/-1}.gxc-field{min-width:0;font-size:.76rem}.gxc-field input,.gxc-field select{min-height:2.75rem;padding:.65rem .7rem;font-size:.82rem}.gxc-works-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:100px;gap:.55rem}.gxc-work-card:nth-child(8n+1){grid-row:span 2;grid-column:span 1}.gxc-work-card:nth-child(8n+4){grid-row:span 2}.gxc-work-card:nth-child(8n+6){grid-column:span 1;grid-row:span 2}.gxc-work-caption{padding:.65rem}.gxc-work-caption strong{font-size:.83rem}.gxc-work-caption small{font-size:.68rem}.gxc-submit-intro h2{font-size:2.6rem}.gxc-form{padding:1rem}.gxc-form-grid{grid-template-columns:1fr}.gxc-full{grid-column:1}.gx-cta{padding:1.5rem}.gx-cta p{font-size:.9rem}}
+@media(max-width:600px){.gx .container{width:min(100% - 28px,1160px)}.gx-hero{min-height:82svh;padding:7rem 0 5rem;border-radius:0 0 1.2rem 1.2rem}.gx-hero-shade{background:linear-gradient(0deg,rgba(8,25,18,.88),rgba(8,25,18,.28) 90%),linear-gradient(90deg,rgba(8,25,18,.24),rgba(8,25,18,.05))}.gx-hero-inner{width:calc(100% - 36px)}.gx-word,.gx-word-glow{font-size:clamp(4.4rem,22vw,7rem)}.gx-slogan{font-size:1.5rem}.gx-lead{font-size:.93rem;max-width:22rem}.gx-sig{margin-top:-1.3rem;padding:.85rem 1rem;gap:.7rem}.gx-stats{gap:0}.gx-stats li{padding:.8rem .25rem}.gx-stats span{font-size:.7rem}.gx-story{padding:3.8rem 0 2rem}.gx-head{margin-bottom:2rem}.gx-head h2{font-size:1.9rem}.gx-head p{font-size:.9rem}.gx-compare,.gxc-winners,.gxc-works,.gxc-submit{padding:4rem 0}.gx-ba-card{padding:.55rem;border-radius:.9rem}.gx-ba{aspect-ratio:4/3;border-radius:.6rem}.gx-ba-handle:after{width:2.4rem;height:2.4rem;font-size:1rem}.gx-ba-card figcaption{padding:.7rem .25rem}.gx-ba-card figcaption strong{font-size:1rem}.gxc-winners-grid{grid-template-columns:1fr 1fr;gap:.6rem}.gxc-winner-card.rank-1{grid-column:1/-1}.gxc-winner-card.rank-1 .gxc-winner-photo{aspect-ratio:16/9}.gxc-winner-photo{aspect-ratio:4/4.5}.gxc-winner-info{padding:.7rem}.gxc-winner-info h3{font-size:.9rem}.gxc-winner-info p,.gxc-winner-info>span{font-size:.72rem}.gxc-rank{font-size:.68rem;padding:.35rem .6rem}.gxc-toolbar{gap:.55rem}.gxc-work-tools{grid-template-columns:1fr 1fr;padding:.7rem}.gxc-search{grid-column:1/-1}.gxc-field{min-width:0;font-size:.76rem}.gxc-field input,.gxc-field select{min-height:2.75rem;padding:.65rem .7rem;font-size:.82rem}.gxc-works-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:100px;gap:.55rem}.gxc-work-card:nth-child(8n+1){grid-row:span 2;grid-column:span 1}.gxc-work-card:nth-child(8n+4){grid-row:span 2}.gxc-work-card:nth-child(8n+6){grid-column:span 1;grid-row:span 2}.gxc-work-caption{padding:.65rem}.gxc-work-caption strong{font-size:.83rem}.gxc-work-caption small{font-size:.68rem}.gxc-submit-intro h2{font-size:2.6rem}.gxc-form{padding:1rem}.gxc-form-grid{grid-template-columns:1fr}.gxc-full{grid-column:1}.gx-cta{padding:1.5rem}.gx-cta p{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){.gxc-winner-card,.gxc-work-card,.gxc-winner-photo img,.gxc-work-image img{transition:none!important;animation:none!important}}
 
 /* =========================================================
@@ -107,7 +105,6 @@
 .gx-head .gx-kicker{color:var(--color-primary)}
 .gx-head h2 em{color:var(--color-primary)}
 .gx-hero{background:var(--color-dark)}
-.gx-hero-img{filter:saturate(.9) contrast(1.02)}
 .gx-eyebrow{border-color:rgba(164,195,162,.42);background:rgba(23,63,48,.42)}
 .gx-eyebrow:before{background:var(--color-natural);box-shadow:0 0 0 5px rgba(164,195,162,.16)}
 .gx-slogan em{color:var(--color-natural)}
@@ -142,7 +139,6 @@
 .gx-ba-handle{background:var(--color-natural)}
 .gx-ba-handle:after{border-color:var(--color-natural);background:var(--color-primary)}
 .gx-ba-soon{border-color:rgba(164,195,162,.35);background:rgba(232,241,233,.06)}
-.gx-ba-soon .gx-arrows{color:var(--color-natural)}
 /* Winners, student works and form now share the homepage's green + glass language */
 .gxc-winners{background:linear-gradient(150deg,#e8f1e9,#f8f6f0 72%);color:var(--color-text)}
 .gxc-winners:after,.gxc-works:before{color:color-mix(in srgb,var(--color-primary) 50%,transparent)}

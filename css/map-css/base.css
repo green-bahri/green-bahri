@@ -68,28 +68,6 @@ body {
 }
 
 /* نصوص المباني/المناطق */
-.building-label {
-  background: none;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: #111111;
-  white-space: nowrap;
-  pointer-events: none;
-  direction: rtl;
-  text-align: right;
-  text-shadow: 0 0 3px rgba(255, 255, 255, 0.9),
-               0 0 6px rgba(255, 255, 255, 0.8);
-  line-height: 1.2;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-@media (max-width: 480px) {
-  .building-label { font-size: 11px; }
-}
 
 /* مؤشر "غير متصل" */
 #offline-indicator {

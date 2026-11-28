@@ -84,32 +84,13 @@ body.sheet-open #map-page .search-container {
 #offline-indicator { z-index: 9998; top: calc(var(--safe-top) + 5rem); }
 
 /* 8) تحسينات Leaflet */
-#map-page .leaflet-control-attribution { font-family: var(--font); font-size: 10px; background: rgba(255, 255, 255, 0.7); }
-#map-page .leaflet-control-zoom { display: none; }
 
 /* 9) إشعارات (Toast) */
 .sudamap-toast { z-index: 9999; bottom: calc(1.5rem + var(--safe-bottom)) !important; }
 
 /* 10) أسماء المناطق (Tooltips) - متمركزة بدقة ولا تعترض النقر */
-.leaflet-tooltip.map-area-label {
-  background: rgba(255, 255, 255, 0.75);
-  border: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-  color: #1f2937;
-  font-family: var(--font);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-  padding: 3px 8px;
-  border-radius: 6px;
-  white-space: nowrap;
-  pointer-events: none;
-  direction: rtl;
-}
-.leaflet-tooltip.map-area-label::before { display: none !important; }
 
 /* 11) استجابة الشاشات الصغيرة */
 @media (max-width: 640px) {
   #map-page .layer-btn, #map-page .base-layer-btn { width: 40px; height: 40px; }
-  .leaflet-tooltip.map-area-label { font-size: 10px; padding: 2px 6px; }
 }
