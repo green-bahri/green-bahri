@@ -11,7 +11,7 @@ window.GB = {
   whatsapp: "249115937058",
   whatsappLabel: "0115937058",
 
-  /* النباتات المعتمدة (17 نبات). img = صورة من assets/species/ */
+  /* النباتات المعتمدة (19 نبات). img = صورة من assets/species/ */
   species: [
     { id: "poinciana", kind: "shade", name: "البونسيانا", img: "poinciana" },
     { id: "neem", kind: "shade", name: "النيم السعودي", img: "neem" },
@@ -19,8 +19,10 @@ window.GB = {
     { id: "ficus", kind: "shade", name: "فاينسيس بينجامين", img: "ficus" },
     { id: "fol", kind: "ornamental", name: "الفل", img: "fol" },
     { id: "yasmin", kind: "ornamental", name: "الياسمين", img: "yasmin" },
+    { id: "hibiscus", kind: "ornamental", name: "الهيبسكوس", img: "hibiscus" },
     { id: "rose", kind: "ornamental", name: "الورد البلدي", img: "rose" },
     { id: "bougainvillea", kind: "ornamental", name: "الجهنمية", img: "bougainvillea" },
+    { id: "fitna", kind: "ornamental", name: "الفتنة", img: "fitna" },
     { id: "oleander", kind: "ornamental", name: "الدفلة", img: "oleander" },
     { id: "araucaria", kind: "ornamental", name: "الأوركاري", img: "araucaria" },
     { id: "cordyline", kind: "ornamental", name: "الكوردلين", img: "cordyline" },
@@ -58,13 +60,13 @@ window.GB = {
   ],
   /* status: "planted" مزروعة | "documented" موثقة */
   trees: [
-    { id: "T-001", name: "نيم", area: "library", college: "agri", date: "2026-10-12", status: "documented" },
-    { id: "T-002", name: "مانجو", area: "zaqqum", college: "agri", date: "2026-10-12", status: "documented" },
-    { id: "T-003", name: "سدر", area: "eng-labs", college: "eng", date: "2026-10-19", status: "documented" },
-    { id: "T-004", name: "ليمون", area: "g10", college: "sci", date: "2026-10-26", status: "planted" },
-    { id: "T-005", name: "نيم", area: "hurriya", college: "edu", date: "2026-11-02", status: "planted" },
-    { id: "T-006", name: "جميز", area: "central-lib", college: "arts", date: "2026-11-02", status: "planted" },
-    { id: "T-007", name: "مانجو", area: "library", college: "eco", date: "2026-11-09", status: "documented" },
-    { id: "T-008", name: "نخلة", area: "zaqqum", college: "eng", date: "2026-11-16", status: "planted" },
+    { id: "T-001", name: "النيم السعودي", area: "library", college: "agri", date: "2026-10-12", status: "documented" },
+    { id: "T-002", name: "البونسيانا", area: "zaqqum", college: "agri", date: "2026-10-12", status: "documented" },
+    { id: "T-003", name: "خف الجمل", area: "eng-labs", college: "eng", date: "2026-10-19", status: "documented" },
+    { id: "T-004", name: "الجهنمية", area: "g10", college: "sci", date: "2026-10-26", status: "planted" },
+    { id: "T-005", name: "الياسمين", area: "hurriya", college: "edu", date: "2026-11-02", status: "planted" },
+    { id: "T-006", name: "فاينسيس بينجامين", area: "central-lib", college: "arts", date: "2026-11-02", status: "planted" },
+    { id: "T-007", name: "الهيبسكوس", area: "library", college: "eco", date: "2026-11-09", status: "documented" },
+    { id: "T-008", name: "الورد البلدي", area: "zaqqum", college: "eng", date: "2026-11-16", status: "planted" },
   ],
 };

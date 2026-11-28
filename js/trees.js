@@ -1,72 +1,107 @@
 (function () {
   const { areas, colleges, trees } = window.GB;
-  /* ========== قسم مشاركة الكليات (تخطيط جانبي) ========== */
-  (function buildCollegeCards() {
-    const rows = colleges
-      .map((c) => ({
-        ...c,
-        total: trees.filter((t) => t.college === c.id).length,
-        doc: trees.filter((t) => t.college === c.id && t.status === "documented").length,
-      }))
-      .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "ar"));
+  /* ========== قسم مشاركة الكليات (المرحلة 3) ========== */
+  (function buildColleges() {
+    /* تقدير الأثر لشجرة ظل كبيرة ناضجة. عدّل الأرقام هنا فقط.
+       co2: متوسط 22 كجم/سنة (المدى 10–40). o2: 22 × 32/44 ≈ 16 كجم (معادلة البناء الضوئي).
+       shade: تاج قطره 8 م ≈ 50 م². */
+    const PER_TREE = { shade: 50, co2: 22, o2: 16 };
+    const n = (v) => Math.round(v).toLocaleString("ar-EG");
+    const section = document.getElementById("college-participation");
+    const right = document.getElementById("cp-right"), left = document.getElementById("cp-left");
+    if (!section || !right || !left) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    /* ----- بطاقات الكليات ----- */
+    const rows = colleges.map((c) => ({
+      ...c,
+      total: trees.filter((t) => t.college === c.id).length,
+      doc: trees.filter((t) => t.college === c.id && t.status === "documented").length,
+    })).sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "ar"));
     const max = Math.max(...rows.map((r) => r.total), 1);
-    const n = (v) => v.toLocaleString("ar-EG");
-
     rows.forEach((r) => (r.rank = 1 + rows.filter((x) => x.total > r.total).length));
-
-    const leftContainer = document.getElementById("cp-left");
-    const rightContainer = document.getElementById("cp-right");
-    if (!leftContainer || !rightContainer) return;
-
-    const PERSON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
-
     rows.forEach((r, i) => {
       const el = document.createElement("article");
-      el.className = "cp-card";
-      const pct = Math.round((r.total / max) * 100);
-      const studentsCount = r.students || 0;
+      el.className = "cc-card" + (r.rank === 1 && r.total ? " is-lead" : "");
       el.innerHTML = `
-        <div class="cp-card-top">
-          <span class="cp-rank">${n(r.rank)}</span>
-        </div>
-        <h3></h3>
-        <div class="cp-card-stats">
-          <span class="cp-num">${n(r.total)}</span>
-          <span class="cp-lbl">شجرة</span>
-        </div>
-        ${studentsCount ? `<div class="cp-students">${PERSON_ICON} ${n(studentsCount)} طالب مشارك</div>` : ""}
-        <div class="cp-bar"><i data-w="${pct}"></i></div>
-        <small>${n(r.doc)} موثّقة</small>`;
+        <header><span class="cc-rank"></span><h3></h3></header>
+        <p class="cc-big"><b></b><span>شجرة</span></p>
+        <div class="cc-bar"><i></i></div>
+        <ul class="cc-mini"><li></li><li></li></ul>`;
+      el.querySelector(".cc-rank").textContent = n(r.rank);
       el.querySelector("h3").textContent = r.name;
-
-      /* نصف البطاقات يمين ونصفها يسار */
-      if (i % 2 === 0) {
-        rightContainer.appendChild(el);
-      } else {
-        leftContainer.appendChild(el);
-      }
+      el.querySelector(".cc-big b").textContent = n(r.total);
+      el.querySelector(".cc-bar i").dataset.w = Math.round((r.total / max) * 100);
+      const li = el.querySelectorAll(".cc-mini li");
+      li[0].textContent = n(r.doc) + " موثّقة";
+      li[1].textContent = n(r.total * PER_TREE.co2) + " كجم كربون سنوياً عند النضج";
+      el.style.setProperty("--d", (i * 90) + "ms"); el.style.setProperty("--o", i);
+      (i % 2 === 0 ? right : left).appendChild(el);
     });
 
-    /* حركة الأشرطة عند الظهور */
-    const section = document.getElementById("college-participation");
-    if (!section) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function playBars() {
-      section.querySelectorAll("[data-w]").forEach((b) => {
-        b.style.width = b.dataset.w + "%";
-      });
+    /* ----- إحصائيات الأثر (عدّاد ناعم + شريط تحكم) ----- */
+    const range = document.getElementById("cc-range"), out = document.getElementById("cc-count");
+    const els = { shade: document.getElementById("cc-shade"), co2: document.getElementById("cc-co2"), o2: document.getElementById("cc-o2") };
+    const cur = { shade: 0, co2: 0, o2: 0 };
+    let raf = 0;
+    function target(c) { return { shade: c * PER_TREE.shade, co2: c * PER_TREE.co2, o2: c * PER_TREE.o2 }; }
+    function paint() { for (const k in els) els[k].textContent = n(cur[k]); }
+    function tween(c) {
+      const to = target(c);
+      cancelAnimationFrame(raf);
+      if (reduce) { Object.assign(cur, to); paint(); return; }
+      const from = { ...cur }, t0 = performance.now(), dur = 700;
+      (function step(t) {
+        const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        for (const k in cur) cur[k] = from[k] + (to[k] - from[k]) * e;
+        paint();
+        if (p < 1) raf = requestAnimationFrame(step);
+      })(t0);
     }
-    if ("IntersectionObserver" in window && !reduceMotion) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) { playBars(); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.2 });
-      io.observe(section);
-    } else {
-      playBars();
+    range.addEventListener("input", () => { out.textContent = n(+range.value); tween(+range.value); });
+    out.textContent = n(+range.value);
+
+    /* ----- ظهور القسم: أشرطة + عدّاد + تعتيم بقية الصفحة ----- */
+    const dim = document.getElementById("cc-dim");
+    let played = false;
+    function play() {
+      if (played) return; played = true;
+      section.classList.add("is-in");
+      section.querySelectorAll("[data-w]").forEach((b) => (b.style.width = b.dataset.w + "%"));
+      tween(+range.value);
     }
+    function onScroll() {
+      const r = section.getBoundingClientRect(), vh = window.innerHeight;
+      const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      const on = visible > Math.min(r.height, vh) * 0.6;
+      dim.classList.toggle("is-on", on);
+      if (r.top < vh * 0.7) play();
+    }
+    let tick = false;
+    window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; onScroll(); }); } }, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  })();
+  /* آخر زراعة في الهيرو (من data.js) */
+  (function lastPlanting() {
+    const lp = window.GB.lastPlanting, box = document.getElementById("th-last");
+    if (!lp || !lp.date || !box) return;
+    const d = new Date(lp.date);
+    if (isNaN(d)) return;
+    document.getElementById("th-last-date").textContent = d.toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+    document.getElementById("th-last-count").textContent = lp.count ? lp.count.toLocaleString("ar-EG") + (lp.count === 1 ? " شجرة" : lp.count === 2 ? " شجرتان" : lp.count <= 10 ? " أشجار" : " شجرة") : "";
+    box.hidden = false;
+  })();
+  /* تقدم الحملة + رابط واتساب الختامي */
+  (function campaign() {
+    const goal = window.GB.campaignGoal || 150, n = trees.length;
+    document.getElementById("camp-n").textContent = n.toLocaleString("ar-EG");
+    document.getElementById("camp-goal").textContent = goal.toLocaleString("ar-EG");
+    const bar = document.querySelector(".camp-bar"), fill = document.getElementById("camp-fill");
+    bar.setAttribute("aria-valuemax", goal); bar.setAttribute("aria-valuenow", n);
+    requestAnimationFrame(() => requestAnimationFrame(() => (fill.style.width = Math.max(2, Math.min(100, (n / goal) * 100)) + "%")));
+    const wa = document.getElementById("cta-wa");
+    if (wa && window.GB.whatsapp) wa.href = "https://wa.me/" + window.GB.whatsapp + "?text=" + encodeURIComponent("السلام عليكم، أرغب في المساهمة بشجرة في مبادرة نهضة جامعة بحري – حملة التشجير الكبرى. كيف أرتب الزراعة؟");
   })();
   const byId = (list, id) => (list.find((x) => x.id === id) || {}).name || "";
   const STATUS = { planted: "مزروعة", documented: "موثقة" };
@@ -78,55 +113,92 @@
   fill($("f-area"), areas);
   fill($("f-college"), colleges);
 
-  const LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>';
+  const ICON = {
+    leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 10-10-5-10 5 10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  };
+  let status = "";
 
-  function card(t) {
+  /* ربط الشجرة المسجلة بنوعها المعتمد لعرض صورته: بالمعرّف species إن وُجد، وإلا بتطابق الاسم (بدون "ال") */
+  const norm = (s) => String(s || "").trim().replace(/^ال/, "");
+  function speciesOf(t) {
+    const list = window.GB.species || [];
+    if (t.species) return list.find((s) => s.id === t.species) || null;
+    const n = norm(t.name);
+    if (n.length < 2) return null;
+    return list.find((s) => norm(s.name) === n) || list.find((s) => norm(s.name).includes(n)) || null;
+  }
+
+  function card(t, i) {
     const el = document.createElement("article");
-    el.className = "card tree";
+    const sp = speciesOf(t);
+    el.className = "card tree is-" + t.status + (sp ? " has-photo" : "");
     const date = new Date(t.date).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
     el.innerHTML = `
-      <div class="tree-top">
-        <div class="card-icon">${LEAF}</div>
-        <span class="badge badge-${t.status}">${STATUS[t.status]}</span>
-      </div>
+      <div class="tree-photo" aria-hidden="true">${sp ? "" : ICON.leaf}</div>
+      <span class="badge badge-${t.status}"></span>
       <h3></h3>
-      <ul class="tree-meta"><li></li><li></li><li></li></ul>
+      <ul class="tree-meta">
+        <li>${ICON.pin}<span></span></li>
+        <li>${ICON.cap}<span></span></li>
+        <li>${ICON.cal}<span></span></li>
+      </ul>
       <small class="tree-id"></small>`;
+    if (sp) el.querySelector(".tree-photo").style.backgroundImage = 'url("assets/species/' + sp.img + '-real.jpg")';
+    el.querySelector(".badge").textContent = STATUS[t.status];
     el.querySelector("h3").textContent = t.name;
-    const li = el.querySelectorAll("li");
-    li[0].textContent = "📍 " + byId(areas, t.area);
-    li[1].textContent = "🎓 " + byId(colleges, t.college);
-    li[2].textContent = "🗓 " + date;
+    const s = el.querySelectorAll(".tree-meta span");
+    s[0].textContent = byId(areas, t.area);
+    s[1].textContent = byId(colleges, t.college);
+    s[2].textContent = date;
     el.querySelector(".tree-id").textContent = t.id;
     return el;
   }
 
   function render() {
     const q = $("f-q").value.trim();
-    const a = $("f-area").value, c = $("f-college").value, s = $("f-status").value;
+    const a = $("f-area").value, c = $("f-college").value;
     const list = trees.filter((t) =>
       (!q || t.name.includes(q) || t.id.toLowerCase().includes(q.toLowerCase())) &&
-      (!a || t.area === a) && (!c || t.college === c) && (!s || t.status === s));
-    const grid = $("tree-grid");
-    grid.replaceChildren(...list.map(card));
-    $("tree-count").textContent = list.length.toLocaleString("ar-EG") + " شجرة";
+      (!a || t.area === a) && (!c || t.college === c) && (!status || t.status === status));
+    $("tree-grid").replaceChildren(...list.map(card));
+    $("tree-count").textContent = list.length === trees.length
+      ? "كل الأشجار: " + list.length.toLocaleString("ar-EG")
+      : list.length.toLocaleString("ar-EG") + " من " + trees.length.toLocaleString("ar-EG") + " شجرة";
     $("tree-empty").hidden = list.length > 0;
+    $("tree-grid").hidden = list.length === 0;
+    $("f-reset").hidden = !(q || a || c || status);
   }
-  ["f-q", "f-area", "f-college", "f-status"].forEach((id) => $(id).addEventListener("input", render));
+  function resetFilters() {
+    $("f-q").value = ""; $("f-area").value = ""; $("f-college").value = ""; status = "";
+    document.querySelectorAll(".rf-chip").forEach((x) => x.classList.toggle("is-on", x.dataset.status === ""));
+    render();
+  }
+  ["f-q", "f-area", "f-college"].forEach((id) => $(id).addEventListener("input", render));
+  document.querySelectorAll(".rf-chip").forEach((b) => b.addEventListener("click", () => {
+    status = b.dataset.status;
+    document.querySelectorAll(".rf-chip").forEach((x) => x.classList.toggle("is-on", x === b));
+    render();
+  }));
+  $("f-reset").addEventListener("click", resetFilters);
+  $("empty-reset").addEventListener("click", resetFilters);
   render();
 
   /* ---------- ساهم بشجرة ---------- */
   const { species, whatsapp } = window.GB;
   let kind = "shade", picked = null;
-  const spGrid = $("sp-grid"), pickText = $("pick-text"), pickGo = $("pick-go"), pickName = $("pick-name");
+  const pickImg = $("pick-img"), pickBar = $("pick-bar"), spGrid = $("sp-grid"), pickText = $("pick-text"), pickGo = $("pick-go"), pickName = $("pick-name");
   function msg() {
     const who = pickName.value.trim();
     return "السلام عليكم، " + (who ? "أنا " + who + "، " : "") + "أرغب في المساهمة بشجرة (" + picked.name + ") في مبادرة نهضة جامعة بحري – حملة التشجير الكبرى. كيف أرتب الزراعة؟";
   }
   function updatePick() {
     document.querySelectorAll(".sp").forEach((b) => b.classList.toggle("is-on", picked && b.dataset.id === picked.id));
-    if (!picked) { pickText.textContent = "لم تختر شجرة بعد"; pickGo.classList.add("is-disabled"); pickGo.setAttribute("aria-disabled", "true"); pickGo.removeAttribute("href"); return; }
+    if (!picked) { pickText.textContent = "لم تختر شجرة بعد"; pickImg.hidden = true; pickBar.classList.remove("is-picked"); pickGo.classList.add("is-disabled"); pickGo.setAttribute("aria-disabled", "true"); pickGo.removeAttribute("href"); return; }
     pickText.innerHTML = "اخترت: <b></b>"; pickText.querySelector("b").textContent = picked.name;
+    pickImg.src = "assets/species/" + picked.img + ".webp"; pickImg.hidden = false; pickBar.classList.add("is-picked");
     pickGo.classList.remove("is-disabled"); pickGo.removeAttribute("aria-disabled");
     pickGo.href = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg());
   }
@@ -150,5 +222,9 @@
   }));
   pickName.addEventListener("input", () => { if (picked) updatePick(); });
   pickGo.addEventListener("click", (e) => { if (!picked) e.preventDefault(); });
+  document.querySelectorAll(".sp-tabs .chip").forEach((c) => {
+    const n = species.filter((s) => s.kind === c.dataset.kind).length;
+    c.insertAdjacentHTML("beforeend", ' <small class="chip-n">' + n + "</small>");
+  });
   drawSpecies();
 })();

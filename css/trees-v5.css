@@ -1,0 +1,79 @@
+/* =========================================================
+   Green Bahri — trees-v5.css  (ازرع أثر — المرحلة 5: الإيقاع والألوان)
+   النهار: هيرو غامق ← اختيار فاتح ← كليات غامقة مُضاءة ← مسجلة أخضر ناعم ← ختام غامق.
+   الليل: كل الأقسام غامقة كما هي. يُحمَّل بعد trees-v4.css.
+   ========================================================= */
+
+/* ---------- الهيرو: حافة منحنية بدل التدرج ---------- */
+[data-theme="light"] .th-hero { border-radius: 0 0 clamp(1.8rem, 5vw, 3.5rem) clamp(1.8rem, 5vw, 3.5rem); }
+[data-theme="light"] .th-hero::after { display: none; }
+
+/* ---------- ساهم بشجرة: قسم فاتح في النهار ---------- */
+[data-theme="light"] .donate { background: var(--color-cream); }
+[data-theme="light"] .donate-card { background: transparent; border: 0; box-shadow: none; padding-inline: 0; }
+[data-theme="light"] .donate .section-head h2 { color: var(--color-dark); }
+[data-theme="light"] .donate .section-head p,
+[data-theme="light"] .donate .donate-foot { color: #4d5f54; }
+[data-theme="light"] .donate .mark { color: var(--color-primary); }
+[data-theme="light"] .donate .eyebrow { color: var(--color-primary); background: var(--color-bg-green); border-color: #cfe0cf; }
+[data-theme="light"] .donate .donate-now { color: var(--color-dark) !important; background: #fff; border-color: #d4e3d3; }
+[data-theme="light"] .donate .donate-now b { color: var(--color-primary); }
+[data-theme="light"] .donate .donate-foot a { color: var(--color-primary); }
+[data-theme="light"] .donate-steps li { color: var(--color-dark); }
+[data-theme="light"] .donate-steps b { color: #fff; background: var(--color-primary); }
+[data-theme="light"] .donate-steps li + li::before { background: #b9cfba; }
+[data-theme="light"] .donate .sp-tabs { background: #fff; border-color: #d4e3d3; box-shadow: 0 8px 22px -16px rgba(23, 63, 48, .5); }
+[data-theme="light"] .donate .sp-tabs .chip { color: #4d5f54; }
+[data-theme="light"] .donate .sp-tabs .chip:hover { color: var(--color-dark); }
+[data-theme="light"] .donate .sp-tabs .chip.is-on { color: #fff; background: var(--color-primary); box-shadow: 0 6px 16px -6px rgba(36, 92, 69, .7); }
+[data-theme="light"] .donate .sp-tabs .chip-n { background: rgba(23, 63, 48, .1); }
+[data-theme="light"] .donate .sp-tabs .chip.is-on .chip-n { background: rgba(255, 255, 255, .25); }
+[data-theme="light"] .donate .sp-grid .sp { border-color: rgba(23, 63, 48, .12); box-shadow: 0 14px 30px -18px rgba(23, 63, 48, .6); }
+[data-theme="light"] .donate .sp-grid .sp:hover { border-color: var(--color-primary); box-shadow: 0 24px 40px -18px rgba(23, 63, 48, .65); }
+[data-theme="light"] .donate .sp-grid .sp.is-on { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(36, 92, 69, .35), 0 24px 40px -18px rgba(23, 63, 48, .6); }
+[data-theme="light"] .donate .sp-grid .sp.is-on::before { color: #fff; background: var(--color-primary); }
+[data-theme="light"] .donate .sp-grid .sp:focus-visible { outline-color: var(--color-primary); }
+
+/* ---------- الأشجار المسجلة: أخضر ناعم في النهار ---------- */
+[data-theme="light"] .section-alt { background: var(--color-bg-green); }
+[data-theme="light"] .section-alt .rf { border-color: #d4e3d3; }
+
+/* كرت الشجرة: صورة النوع بحضور أوضح في النهار، تتلاشى جهة النص */
+[data-theme="light"] .section-alt .tree .tree-photo {
+  opacity: .62; filter: saturate(1.08);
+  -webkit-mask-image: linear-gradient(to right, #000 25%, rgba(0, 0, 0, .12) 88%);
+  mask-image: linear-gradient(to right, #000 25%, rgba(0, 0, 0, .12) 88%);
+}
+[data-theme="light"] .section-alt .tree:not(.has-photo) .tree-photo { opacity: .14; filter: none; }
+@media (hover: hover) { [data-theme="light"] .section-alt .tree:hover .tree-photo { opacity: .8; } }
+[data-theme="light"] .section-alt .tree.has-photo .tree-meta,
+[data-theme="light"] .section-alt .tree.has-photo .tree-id { color: #26352d; }
+[data-theme="light"] .section-alt .tree.has-photo h3 { text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
+
+/* ---------- تقدم الحملة ---------- */
+.camp { margin-bottom: 1rem; padding: 1rem 1.2rem; border-radius: 1.3rem; background: var(--color-dark); color: #f8f6f0; }
+.camp-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .7rem; }
+.camp-top span { font-weight: 900; color: #b6f5c6; }
+.camp-top p { margin: 0; font-weight: 700; color: rgba(248, 246, 240, .85); }
+.camp-top b { font-weight: 900; color: #fff; font-size: 1.15em; }
+.camp-bar { height: .6rem; border-radius: 99px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.camp-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #6fd592, #c4f7d1); transition: width 1.4s var(--ease) .3s; }
+[data-theme="dark"] .camp { background: rgba(255, 255, 255, .07); border: 1px solid rgba(164, 195, 162, .22); }
+
+/* ---------- الختام ---------- */
+.th-cta {
+  position: relative; isolation: isolate; overflow: hidden; text-align: center; color: #fff;
+  padding: clamp(3.5rem, 9vw, 6rem) 0;
+  background: radial-gradient(55% 70% at 50% 0%, rgba(120, 220, 150, .22), transparent 70%), linear-gradient(180deg, #173f30, #0f2a20);
+}
+.th-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .1; background: url("../assets/trees-bg-b7.jpg") center / cover no-repeat; }
+.th-cta-in { display: grid; justify-items: center; gap: .9rem; }
+.th-cta h2 { margin: 0; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.2; color: #fff; }
+.th-cta p { margin: 0; max-width: 32rem; font-size: 1.1rem; color: rgba(255, 255, 255, .8); }
+.th-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: .8rem; }
+.th-cta .btn-primary { color: #0f2a20; background: linear-gradient(135deg, #c4f7d1, #6fd592); border: 0; font-weight: 900; box-shadow: 0 10px 28px rgba(111, 213, 146, .3); }
+.th-cta .th-cta-ghost { color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, .4); }
+.th-cta .th-cta-ghost:hover { background: rgba(255, 255, 255, .12); }
+.th-cta-cert { margin-top: .6rem; font-size: .95rem; font-weight: 700; color: #b6f5c6; text-underline-offset: 5px; }
+.th-cta .btn:focus-visible, .th-cta-cert:focus-visible { outline: 3px solid #8ff0ab; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .camp-bar i { transition: none; } }
