@@ -161,24 +161,9 @@
   }
   [data-theme="dark"] .field-note-copy h2 { color: #d8ead8; }
   .field-note-copy p { max-width: 27rem; color: var(--text-soft); font-size: .94rem; line-height: 1.75; }
-  .field-note-photos {
-    display: grid;
-    grid-template-columns: 1.25fr .85fr;
-    grid-template-rows: 7rem 7rem;
-    gap: .55rem;
-  }
-  .field-note-photos img {
-    width: 100%; height: 100%; object-fit: cover;
-    border-radius: 1rem;
-    box-shadow: 0 8px 22px rgba(23,63,48,.12);
-  }
-  .field-note-photos img:first-child { grid-row: 1 / 3; }
-  .field-note-photos img:nth-child(2) { object-position: center; }
-  .field-note-photos img:nth-child(3) { object-position: center 55%; }
 
   /* روابط الأقسام: صور واضحة وبطاقات مرتبة في عمودين */
   #explore { padding-top: 3.2rem; }
-  #explore .cards-4 { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem; }
   #explore .card {
     position: relative;
     overflow: hidden;
@@ -187,12 +172,6 @@
     border-color: var(--line);
     background: var(--surface);
     box-shadow: 0 7px 22px rgba(28,58,40,.07);
-  }
-  #explore .explore-image {
-    width: 100%;
-    height: 7.1rem;
-    object-fit: cover;
-    display: block;
   }
   #explore .card-icon {
     width: 2.5rem; height: 2.5rem;
@@ -234,12 +213,10 @@
 
 @media (max-width: 380px) {
   .hero-card h1 { font-size: 2.05rem; }
-  #explore .explore-image { height: 6.2rem; }
   #explore .card p { font-size: .78rem; }
 }
 
 /* العناصر المصورة الجديدة مخصصة لتجربة الموبايل */
-.explore-image { display: none; }
 
 @media (min-width: 900px) {
   .hero-card h1 br { display: none; }
@@ -247,7 +224,6 @@
 }
 @media (max-width: 899px) {
   .field-note { display: block; }
-  #explore .explore-image { display: block; }
 }
 
 

@@ -10,12 +10,6 @@
 }
 
 /* دائرة دقة الموقع (تضاف عبر JavaScript) */
-.gps-accuracy-circle {
-  stroke: #2ecc71;
-  stroke-width: 1.5;
-  fill: #2ecc71;
-  fill-opacity: 0.1;
-}
 
 /* حالة تتبع GPS */
 .gps-btn.is-tracking {
