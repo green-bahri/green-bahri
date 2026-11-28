@@ -734,8 +734,7 @@
      ======================================================= */
   (function cta() {
     const a = $("#gx-share-btn");
-    if (a && GB.whatsapp) a.href = "https://wa.me/" + GB.whatsapp + "?text=" + encodeURIComponent(SETTINGS.whatsappText);
-    else if (a) a.setAttribute("aria-disabled", "true");
+    if (a) a.href = "#gx-submit";
     const y = $("#gx-year");
     if (y) y.textContent = new Date().getFullYear();
 

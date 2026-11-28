@@ -14,11 +14,13 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/gallery-community.css?v=20261128">
   <!-- يعلّم الصفحة أن الجافاسكربت شغّال، فتُخفى عناصر الظهور التدريجي فقط حين يكون الكشف ممكناً -->
   <script>document.documentElement.classList.add("gx-js");setTimeout(function(){if(!window.__gxReady)document.documentElement.classList.remove("gx-js")},5000);</script>
   <script src="js/main.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/gallery.js" defer></script>
+  <script src="js/gallery-community.js?v=20261128" defer></script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -102,6 +104,50 @@
       <div class="gx-mq-wrap" id="gx-mq" aria-hidden="true"></div>
     </section>
 
+    <!-- ===== H) قبل وبعد ===== -->
+    <section class="gx-compare" id="compare-sec" aria-labelledby="gx-cmp-h">
+      <div class="container">
+        <div class="gx-head gx-reveal">
+          <span class="gx-kicker">التحوّل</span>
+          <h2 id="gx-cmp-h" data-split>المكان كان كيف... <em>وهسع بقى كيف؟</em></h2>
+          <p>صور حقيقية للموقع نفسه، توثّق التغيير الذي صنعته أيدينا في جامعة بحري.</p>
+        </div>
+        <div id="compare" class="gx-compare-list"></div>
+      </div>
+    </section>
+
+
+    <!-- ===== معرض الطلاب والفائزون ===== -->
+    <section class="gxc-winners" id="gx-winners" aria-labelledby="gxc-winners-title">
+      <div class="container">
+        <div class="gx-head gx-reveal">
+          <span class="gx-kicker">مسابقات التصوير</span>
+          <h2 id="gxc-winners-title">نجوم <em>عدسة خضراء</em></h2>
+          <p>ثلاث عدسات، وثلاث رؤى، وأثر يستحق أن يُرى.</p>
+        </div>
+        <div class="gxc-toolbar"><label class="gxc-field"><span>اختر المسابقة</span><select id="gxc-contest-filter"><option value="all">كل المسابقات</option></select></label><span id="gxc-winners-count" class="gxc-muted" aria-live="polite"></span></div>
+        <div id="gxc-winners-grid" class="gxc-winners-grid"><p class="gxc-state">جارٍ تحميل نتائج المسابقات…</p></div>
+      </div>
+    </section>
+
+    <section class="gxc-works" id="gx-student-works" aria-labelledby="gxc-works-title">
+      <div class="container">
+        <div class="gx-head gx-reveal">
+          <span class="gx-kicker">من عدسات طلابنا</span>
+          <h2 id="gxc-works-title">عدسة <em>خضراء</em></h2>
+          <p>أعمال الطلاب التي وصلت إلينا واعتمدها فريق المبادرة.</p>
+        </div>
+        <div class="gxc-toolbar gxc-work-tools">
+          <label class="gxc-field gxc-search"><span>ابحث عن صورة أو مصور</span><input id="gxc-search" type="search" placeholder="عنوان العمل أو اسم المصور…"></label>
+          <label class="gxc-field"><span>الكلية</span><select id="gxc-college-filter"><option value="all">كل الكليات</option></select></label>
+          <label class="gxc-field"><span>نوع المشاركة</span><select id="gxc-type-filter"><option value="all">كل الأعمال</option><option value="competition">مسابقة تصوير</option><option value="general">مساهمات عامة</option></select></label>
+          <label class="gxc-field"><span>الترتيب</span><select id="gxc-sort"><option value="newest">الأحدث أولاً</option><option value="oldest">الأقدم أولاً</option></select></label>
+        </div>
+        <div id="gxc-works-grid" class="gxc-works-grid"><p class="gxc-state">جارٍ تحميل أعمال الطلاب…</p></div>
+        <div class="gxc-more-wrap"><button id="gxc-load-more" class="gxc-more" type="button" hidden>عرض المزيد</button></div>
+      </div>
+    </section>
+
     <!-- ===== E) المعرض: الفلاتر + شبكة Bento ===== -->
     <section class="gx-gallery" id="gx-gallery" aria-labelledby="gx-gal-h">
       <div class="container">
@@ -119,17 +165,42 @@
       </div>
     </section>
 
-    <!-- ===== H) قبل وبعد ===== -->
-    <section class="gx-compare" id="compare-sec" aria-labelledby="gx-cmp-h">
+
+    <section class="gxc-submit" id="gx-submit" aria-labelledby="gxc-submit-title">
       <div class="container">
-        <div class="gx-head gx-reveal">
-          <span class="gx-kicker">التحوّل</span>
-          <h2 id="gx-cmp-h" data-split>قبل <em>وبعد</em></h2>
-          <p>حرّك الشريط يميناً ويساراً وشاهد كيف يتغيّر المكان بعد الزراعة.</p>
+        <div class="gxc-submit-layout">
+          <div class="gxc-submit-intro">
+            <span class="gx-kicker">ساهم في الحكاية</span>
+            <h2 id="gxc-submit-title">خلِّي <em>عدستك تحكي</em></h2>
+            <p>عندك صورة من رحلتنا؟ أرسلها للمعرض. حنراجعها أولاً، وبعد اعتمادها حتظهر هنا باسمك أو بالاسم العام حسب اختيارك.</p>
+            <ul><li>صور مرتبطة بالتشجير والجامعة والمبادرة.</li><li>تقدر تشارك في مسابقة تصوير معلنة.</li><li>ما في صورة بتظهر قبل مراجعة الفريق.</li></ul>
+          </div>
+          <form id="gxc-submission-form" class="gxc-form" novalidate>
+            <div class="gxc-form-grid">
+              <label class="gxc-field"><span>اسم المصور</span><input name="name" maxlength="80" required placeholder="اسمك الكامل"></label>
+              <label class="gxc-field"><span>الكلية</span><select name="college" required><option value="">اختر كليتك</option></select></label>
+              <label class="gxc-field gxc-full"><span>عنوان الصورة</span><input name="title" maxlength="120" required placeholder="مثلاً: أول شتلة في ساحة الكلية"></label>
+              <label class="gxc-field gxc-full"><span>احكِ لينا عن الصورة (اختياري)</span><textarea name="description" rows="3" maxlength="500" placeholder="المكان، المناسبة، أو القصة وراء الصورة"></textarea></label>
+              <label class="gxc-field"><span>نوع المشاركة</span><select name="entryType"><option value="general">مساهمة عامة</option><option value="competition">مسابقة تصوير</option></select></label>
+              <label class="gxc-field" id="gxc-contest-wrap" hidden><span>المسابقة</span><select name="contest"><option value="">اختر المسابقة</option></select></label>
+              <label class="gxc-field gxc-full"><span>الصورة</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required><small>JPG أو PNG أو WebP — الحد الأقصى 8MB قبل الضغط.</small></label>
+              <div class="gxc-preview-wrap gxc-full" id="gxc-preview-wrap" hidden><img id="gxc-preview" alt="معاينة الصورة قبل الإرسال"></div>
+              <label class="gxc-check gxc-full"><input name="publicName" type="checkbox" checked><span>أوافق على عرض اسمي كمصور بجانب الصورة.</span></label>
+              <label class="gxc-check gxc-full"><input name="consent" type="checkbox" required><span>أؤكد أن الصورة من تصويري أو أملك حق مشاركتها، وأوافق على نشرها بعد مراجعتها، وأن لدي موافقة الأشخاص الظاهرين فيها عند الحاجة.</span></label>
+              <p class="gxc-form-msg gxc-full" id="gxc-form-msg" role="status" aria-live="polite"></p>
+              <button class="gxc-submit-btn gxc-full" id="gxc-submit-btn" type="submit">إرسال الصورة للمراجعة <span>←</span></button>
+            </div>
+            <p class="gxc-privacy">لن نعرض رقم هاتفك أو بياناتك الخاصة في المعرض. لا ترفع صوراً لأشخاص دون موافقتهم.</p>
+          </form>
         </div>
-        <div id="compare" class="gx-compare-list"></div>
       </div>
     </section>
+
+    <dialog id="gxc-lightbox" class="gxc-lightbox" aria-label="تفاصيل الصورة">
+      <button type="button" class="gxc-lb-close" aria-label="إغلاق">×</button>
+      <img id="gxc-lb-image" alt="">
+      <div class="gxc-lb-caption"><h3 id="gxc-lb-title"></h3><p id="gxc-lb-meta"></p><p id="gxc-lb-desc"></p></div>
+    </dialog>
 
     <!-- ===== I) شارك لحظتك ===== -->
     <section class="gx-cta-wrap" aria-labelledby="gx-cta-h">
@@ -138,11 +209,11 @@
           <div class="gx-cta-txt">
             <span class="gx-kicker gx-kicker-light">شارك لحظتك</span>
             <h2 id="gx-cta-h" data-split>عندك لقطة من يوم الزراعة؟</h2>
-            <p>أرسلها لنا على واتساب وتظهر هنا في المعرض باسمك.</p>
+            <p>شارك بصورة من رحلتنا، وبعد مراجعتها واعتمادها حتكون جزءاً من أرشيف جرين بحري.</p>
           </div>
-          <a id="gx-share-btn" class="gx-btn" href="#" target="_blank" rel="noopener">
+          <a id="gx-share-btn" class="gx-btn" href="#gx-submit">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10h7M8.5 13.500h4.500"/></svg>
-            <span>شارك صورتك</span>
+            <span>أرسل مشاركتك</span>
           </a>
         </div>
       </div>
