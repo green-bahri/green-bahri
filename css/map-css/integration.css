@@ -113,11 +113,3 @@ body.sheet-open #map-page .search-container {
   #map-page .layer-btn, #map-page .base-layer-btn { width: 40px; height: 40px; }
   .leaflet-tooltip.map-area-label { font-size: 10px; padding: 2px 6px; }
 }
-/* خط ثمانية داخل عناصر Leaflet (النوافذ المنبثقة، التلميحات، الحقوق) */
-.leaflet-container,
-.leaflet-popup-content,
-.leaflet-tooltip,
-.leaflet-control,
-.leaflet-control-attribution {
-  font-family: var(--font);
-}

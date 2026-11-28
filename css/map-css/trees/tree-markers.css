@@ -23,5 +23,5 @@
   position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
   background: rgba(0, 0, 0, 0.78); color: #fff; font-size: 9px;
   padding: 1px 5px; border-radius: 6px; white-space: nowrap;
-  pointer-events: none; font-family: var(--font, system-ui, sans-serif);
+  pointer-events: none; font-family: system-ui, sans-serif;
 }
