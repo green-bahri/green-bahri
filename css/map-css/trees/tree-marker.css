@@ -38,7 +38,7 @@
   border-radius: 6px;
   white-space: nowrap;
   pointer-events: none;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font, system-ui, sans-serif);
 }
 
 

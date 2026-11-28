@@ -56,20 +56,42 @@
     const tag = $("lg-demo-tag");
     if (tag) tag.hidden = !demo;
 
-    const MEDAL = { 1: "🏆", 2: "🥈", 3: "🥉" };
     const LABEL = { 1: "المركز الأول", 2: "المركز الثاني", 3: "المركز الثالث" };
+    const CROWN = '<svg class="lg-crown" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 8l4.6 4L12 5l4.4 7L21 8l-2 11H5L3 8z"/></svg>';
     const podium = $("podium");
     podium.textContent = "";
+    podium.classList.remove("lg-in");
     const top = rows.slice(0, 3);
     [top[1], top[0], top[2]].forEach((c) => {
       if (!c) return;
-      const place = Math.min(1 + rows.filter((x) => x.points > c.points).length, 3);
+      const idx = top.indexOf(c) + 1;                       // موضع العرض حسب الترتيب
+      const rank = Math.min(1 + rows.filter((x) => x.points > c.points).length, 3); // الرقم المعروض (يراعي التعادل)
       const el = document.createElement("article");
-      el.className = "lg-place lg-place-" + place;
-      el.innerHTML = '<div class="lg-medal">' + MEDAL[place] + '</div><small class="lg-place-label">' + LABEL[place] + '</small><h3></h3><p>' + n(c.trees) + ' شجرة</p><strong>' + n(c.points) + ' <small>نقطة</small></strong><div class="lg-step">' + n(place) + '</div>';
+      el.className = "lg-place lg-place-" + idx;
+      el.innerHTML = (idx === 1 ? CROWN : "") + '<div class="lg-disc">' + n(rank) + '</div><h3></h3><strong class="lg-pts"><span class="lg-count" data-to="' + c.points + '">' + n(c.points) + '</span><small>نقطة</small></strong><p class="lg-trees">' + n(c.trees) + ' شجرة</p><div class="lg-step">' + LABEL[rank] + '</div>';
       el.querySelector("h3").textContent = c.name;
       podium.appendChild(el);
     });
+
+    /* ظهور المنصة + عدّ النقاط من الصفر عند الوصول إليها */
+    const runPodium = () => {
+      podium.classList.add("lg-in");
+      if (reduce) return;
+      podium.querySelectorAll(".lg-count").forEach((el) => {
+        const to = Number(el.dataset.to) || 0;
+        if (!to) return;
+        const t0 = performance.now(), dur = 1300;
+        el.textContent = n(0);
+        const step = (t) => {
+          const p = Math.min((t - t0 - 400) / dur, 1);
+          if (p >= 0) el.textContent = n(Math.round(to * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    };
+    if (reduce || !("IntersectionObserver" in window)) podium.classList.add("lg-in");
+    else new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { runPodium(); io.disconnect(); } }), { threshold: 0.25 }).observe(podium);
 
     const ranking = $("ranking");
     ranking.textContent = "";
@@ -78,7 +100,7 @@
       const gap = rows[0].points - c.points;
       const rank = 1 + rows.filter((x) => x.points > c.points).length;
       const el = document.createElement("div");
-      el.className = "lg-rank";
+      el.className = "lg-rank lg-rank-" + Math.min(rank, 4);
       el.innerHTML = '<span class="lg-rankno">' + n(rank) + '</span><div><b></b><small></small><div class="lg-bar"><i data-w="' + Math.round((c.points / max) * 100) + '"></i></div></div><span class="lg-score">' + n(c.points) + '<small>نقطة</small></span>';
       el.querySelector("b").textContent = c.name;
       el.querySelector("small").textContent = n(c.points) + " نقطة · " + n(c.trees) + " شجرة · " + (rank === 1 ? (c.points === 0 ? "ابدأوا بالزراعة!" : "في الصدارة") : "الفارق عن الأولى " + n(gap) + " نقطة");
@@ -137,7 +159,8 @@
     box.textContent = "";
     students.forEach((s) => {
       const el = document.createElement("div");
-      el.innerHTML = "<b></b><small></small>";
+      el.innerHTML = '<span class="lg-av"></span><div><b></b><small></small></div>';
+      el.querySelector(".lg-av").textContent = (s.full_name || "").trim().charAt(0);
       el.querySelector("b").textContent = s.full_name;
       el.querySelector("small").textContent = (names[s.college_id] || "") + " · " + n(s.trees_planted) + " شجرة · " + n(s.points) + " نقطة";
       box.appendChild(el);
