@@ -11,7 +11,7 @@ export const CONFIG = {
   bounds: [[15.7350, 32.5750], [15.7680, 32.6150]]
 };
 
-/* أنواع النباتات: المفاتيح = نفس معرّفات الأنواع المعتمدة في js/data.js (وفي planting_submissions.species).
+/* أنواع النباتات (18 نوعاً): المفاتيح = نفس معرّفات الأنواع المعتمدة في js/data.js (وفي planting_submissions.species).
    أي مفتاح غير موجود هنا يُحسب ضمن «أخرى». acacia قديم (من بيانات منطقة المشتل). */
 export const SPECIES = [
   { key: 'poinciana', ar: 'البونسيانا' },
@@ -32,6 +32,5 @@ export const SPECIES = [
   { key: 'snapdragon', ar: 'حنك السبع' },
   { key: 'portulaca', ar: 'صباح الخير' },
   { key: 'lantana', ar: 'الألانتانا كامارا' },
-  { key: 'acacia', ar: 'أكاسيا' },
   { key: 'other', ar: 'أخرى' }
 ];

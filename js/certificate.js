@@ -63,7 +63,7 @@
     line("«شتلة بتفرق»", 1040, 44, C.primary, 800);
     ctx.textAlign = "right"; ctx.fillStyle = C.text; ctx.font = "500 28px Thmanyah, Tajawal, sans-serif";
     ctx.fillText("التاريخ: " + date, W - 230, H - 112);
-    ctx.textAlign = "left"; ctx.direction = "ltr"; ctx.font = "700 26px Poppins, sans-serif"; ctx.fillStyle = C.primary;
+    ctx.textAlign = "left"; ctx.direction = "ltr"; ctx.font = "700 26px Thmanyah, Tajawal, sans-serif"; ctx.fillStyle = C.primary;
     ctx.fillText("No. " + serial, 230, H - 112);
     ctx.direction = "rtl";
   }

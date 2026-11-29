@@ -321,3 +321,36 @@
   .search-container { transition-duration: 0.01ms !important; }
 }
 
+
+/* ─── 6) مؤشر «غير متصل»: أسفل اليسار بنفس هوية الأزرار العائمة ───────────
+   يتغلب على Base.css (top/left) و integration.css (top + z-index) لأن هذا الملف يُحمَّل أخيراً.
+   z-index = 1004: فوق الخريطة وأزرارها، وتحت البحث (1010) وتعتيم الشيت (1050) والشيت (1200). */
+#offline-indicator {
+  top: auto;
+  right: auto;
+  left: max(1rem, var(--safe-l, 0px));
+  bottom: calc(var(--gap, 0.75rem) + var(--safe-bottom, 0px));
+  z-index: 1004;
+
+  height: var(--btn-size);
+  padding: 0 16px;
+  gap: 8px;
+
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft), var(--highlight);
+
+  color: var(--color-text);
+  font-family: var(--font, "Thmanyah", "Tajawal", system-ui, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+/* النقطة الحمراء النابضة تبقى لونَ الحالة الوحيد */
+#offline-indicator::before {
+  width: 8px;
+  height: 8px;
+  background: #d64545;
+}
