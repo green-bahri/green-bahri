@@ -1,6 +1,8 @@
 FILES TO ADD / REPLACE (copy over the repo, same paths):
-  colleges.html                  -> now links css/championship.css (+ favicon)
-  css/championship.css           -> her stylesheet, renamed (was css/style.css)
+  colleges.html                  -> site navbar + footer (main.js), links css/championship.css
+  css/championship.css           -> her stylesheet, scoped under .champ (was css/style.css)
+  js/colleges.js                 -> her JS, selectors renamed (ch-hero, ch-reveal, data-ch-count)
+  js/main.js                     -> footer text: "تنفيذ طلاب علوم حاسوب 23/24 - جامعة بحري" (affects all pages)
   assets/championship-tree.webp  -> missing image
   assets/bahri-gate.webp         -> missing image
   map.html                       -> friend's original (Poppins font + css/map-css/Base.css)
@@ -19,4 +21,3 @@ FILES TO DELETE (dead copies, nothing references them after map.html is restored
 DO NOT TOUCH / DO NOT REPLACE:
   css/style.css   (site style - her standalone style.css must never replace it)
   js/map-js/api.js and config.js (keep new Supabase URL/key, new tables, 18 species)
-  js/colleges.js  (already identical to hers)
