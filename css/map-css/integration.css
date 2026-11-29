@@ -1,6 +1,5 @@
 /* =========================================================
    integration.css - دمج خريطة أشجار بحري في موقع Green Bahri
-   يستند إلى sudmap (https://sudamap.pages.dev)
    ========================================================= */
 
 :root {
@@ -84,13 +83,182 @@ body.sheet-open #map-page .search-container {
 #offline-indicator { z-index: 9998; top: calc(var(--safe-top) + 5rem); }
 
 /* 8) تحسينات Leaflet */
+#map-page .leaflet-control-attribution { font-family: var(--font); font-size: 10px; background: rgba(255, 255, 255, 0.7); }
+#map-page .leaflet-control-zoom { display: none; }
 
 /* 9) إشعارات (Toast) */
 .sudamap-toast { z-index: 9999; bottom: calc(1.5rem + var(--safe-bottom)) !important; }
 
-/* 10) أسماء المناطق (Tooltips) - متمركزة بدقة ولا تعترض النقر */
+/* 10) أسماء المناطق (Tooltips) */
+.leaflet-tooltip.map-tree-zone-label {
+  background: rgba(255, 255, 255, 0.75);
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  color: #1f2937;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  direction: rtl;
+}
+.leaflet-tooltip.map-tree-zone-label::before { display: none !important; }
 
 /* 11) استجابة الشاشات الصغيرة */
 @media (max-width: 640px) {
   #map-page .layer-btn, #map-page .base-layer-btn { width: 40px; height: 40px; }
+  .leaflet-tooltip.map-tree-zone-label { font-size: 10px; padding: 2px 6px; }
 }
+
+/* =========================================================
+   مناطق الأشجار (Tree Zones) - تسميات وإحصائيات
+   ========================================================= */
+
+/* التسمية البيضاء (كبسولة) أسفل المضلع */
+.tree-zone-label {
+  background: transparent !important;
+  border: none !important;
+  pointer-events: none;
+}
+
+.tree-zone-label-inner {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 20px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0,0,0,0.05);
+  direction: rtl;
+}
+
+/* صندوق العدد الإجمالي في الشيت */
+.tree-zone-total-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #f0fdf4;
+  border-radius: 12px;
+  margin: 16px 0;
+  border: 1px solid #bbf7d0;
+}
+
+.tree-zone-total-num {
+  font-size: 32px;
+  font-weight: 900;
+  color: #166534;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.tree-zone-total-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: #15803d;
+}
+
+/* تفصيل الأنواع داخل الشيت */
+.tree-zone-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  direction: rtl;
+}
+
+.tree-zone-species-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.tz-species-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.tz-species-count {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1f2937;
+  background: #e8f1e9;
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+.tree-zone-empty {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+  font-size: 14px;
+  direction: rtl;
+}
+/* =========================================================
+   أرقام الأشجار داخل المضلعات (Count Labels)
+   ========================================================= */
+
+.tree-zone-count-marker {
+  background: transparent !important;
+  border: none !important;
+  pointer-events: none; /* يمنع اعتراض النقر على المضلع */
+}
+
+.tz-count-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: #ffffff;
+  color: #145a32;
+  border-radius: 20px;
+  padding: 2px 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(20, 90, 50, 0.2);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  direction: ltr; /* الرقم والأيقونة بجانب بعضهما */
+  white-space: nowrap;
+}
+
+/* التأكد من أن الأيقونة تأخذ الحجم الصحيح */
+.tz-count-badge svg {
+  flex-shrink: 0;
+  display: block;
+}
+/* =========================================================
+   إصلاح شكل شريط التنقل في الوضع المظلم لصفحة الخريطة
+   ========================================================= */
+[data-theme="dark"] body.map-page .nav {
+  --glass-bg: rgba(19, 35, 27, 0.85); /* خلفية خضراء داكنة شفافة */
+  --glass-line: rgba(80, 110, 92, 0.4);
+  --nav-link: #f3f6f0; /* نص أبيض واضح */
+  --nav-link-hover: #a4c3a2;
+  --nav-hover: rgba(164, 195, 162, 0.15);
+}
+
+/* إصلاح الحبة الزجاجية المتحركة بين الروابط في الوضع المظلم */
+[data-theme="dark"] body.map-page .glass-pill {
+  background: linear-gradient(180deg, rgba(164, 195, 162, 0.2), rgba(164, 195, 162, 0.05));
+  border-color: rgba(164, 195, 162, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* إصلاح النصوص داخل الـ Nav */
+[data-theme="dark"] body.map-page .brand-text strong { color: #fff; }
+[data-theme="dark"] body.map-page .brand-text small { color: var(--color-natural); }
