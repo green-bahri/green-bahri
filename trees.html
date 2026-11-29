@@ -65,6 +65,34 @@
     </section>
     <!-- ===== مشاركة الكليات (المرحلة 3): مشتل في النص + الكليات على الجنبين + أثر الزراعة ===== -->
     <div class="cc-dim" id="cc-dim" aria-hidden="true"></div>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head"><h2>الأشجار <em class="mark">المسجلة</em></h2><p>بمكانها وكليتها وتاريخ زراعتها.</p></div>
+        <div class="camp" id="camp">
+          <div class="camp-top"><span>تقدّم الحملة</span><p><b id="camp-n">0</b> من <b id="camp-goal">150</b> شجرة مسجلة</p></div>
+          <div class="camp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="150" aria-label="تقدم الحملة"><i id="camp-fill"></i></div>
+        </div>
+        <div class="rf" role="search">
+          <label class="rf-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="f-q" type="search" placeholder="ابحث باسم الشجرة أو رقمها" aria-label="بحث"></label>
+          <select id="f-area" aria-label="المنطقة"><option value="">كل المناطق</option></select>
+          <select id="f-college" aria-label="الكلية"><option value="">كل الكليات</option></select>
+          <div class="rf-status" role="group" aria-label="الحالة" hidden>
+            <button type="button" class="rf-chip is-on" data-status="">الكل</button>
+            <button type="button" class="rf-chip" data-status="planted">مزروعة</button>
+            <button type="button" class="rf-chip" data-status="documented">موثقة</button>
+          </div>
+        </div>
+        <div class="rf-row"><p id="tree-count" class="tree-count" aria-live="polite"></p><button id="f-reset" class="rf-reset" type="button" hidden>مسح الفلاتر</button></div>
+        <div id="tree-grid" class="tree-grid"></div>
+        <div id="tree-empty" class="rf-empty" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <h3>ما في أشجار بهذه المواصفات</h3>
+          <p>جرّب اسماً آخر أو امسح الفلاتر. أو كن أنت أول من يزرع هنا.</p>
+          <div class="rf-empty-actions"><button type="button" class="btn btn-primary" id="empty-reset">مسح الفلاتر</button><a class="btn" href="#donate">اختر غرستك</a></div>
+        </div>
+      </div>
+    </section>
     <section class="section college-participation" id="college-participation">
       <div class="container">
         <div class="section-head">
@@ -94,34 +122,6 @@
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.5a4 4 0 1 1-4 0V3a2 2 0 0 1 4 0Z"/></svg><b>٠٫٥ – ٥٫٨°</b><span>درجة مئوية أبرد في الهواء تحت الأشجار</span></li>
           </ul>
           <p class="cc-note">أرقام تقريبية لأشجار الظل الكبيرة الناضجة، والشتلات تحتاج سنوات لتصل لهذا الأثر. الكربون: ٢٢ كجم للشجرة (متوسط تقريبي، والمدى ١٠ – ٤٠ كجم، حسب وكالة البيئة الأوروبية وAmerican Forests). الأكسجين محسوب من معادلة البناء الضوئي. الظل: بافتراض تاج قطره ٨ أمتار. التبريد: نتائج دراسات على الأشجار الحضرية، ويختلف حسب كثافة التاج والمناخ.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head"><h2>الأشجار <em class="mark">المسجلة</em></h2><p>بمكانها وكليتها وتاريخ زراعتها.</p></div>
-        <div class="camp" id="camp">
-          <div class="camp-top"><span>تقدّم الحملة</span><p><b id="camp-n">0</b> من <b id="camp-goal">150</b> شجرة مسجلة</p></div>
-          <div class="camp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="150" aria-label="تقدم الحملة"><i id="camp-fill"></i></div>
-        </div>
-        <div class="rf" role="search">
-          <label class="rf-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="f-q" type="search" placeholder="ابحث باسم الشجرة أو رقمها" aria-label="بحث"></label>
-          <select id="f-area" aria-label="المنطقة"><option value="">كل المناطق</option></select>
-          <select id="f-college" aria-label="الكلية"><option value="">كل الكليات</option></select>
-          <div class="rf-status" role="group" aria-label="الحالة" hidden>
-            <button type="button" class="rf-chip is-on" data-status="">الكل</button>
-            <button type="button" class="rf-chip" data-status="planted">مزروعة</button>
-            <button type="button" class="rf-chip" data-status="documented">موثقة</button>
-          </div>
-        </div>
-        <div class="rf-row"><p id="tree-count" class="tree-count" aria-live="polite"></p><button id="f-reset" class="rf-reset" type="button" hidden>مسح الفلاتر</button></div>
-        <div id="tree-grid" class="tree-grid"></div>
-        <div id="tree-empty" class="rf-empty" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-          <h3>ما في أشجار بهذه المواصفات</h3>
-          <p>جرّب اسماً آخر أو امسح الفلاتر. أو كن أنت أول من يزرع هنا.</p>
-          <div class="rf-empty-actions"><button type="button" class="btn btn-primary" id="empty-reset">مسح الفلاتر</button><a class="btn" href="#donate">اختر غرستك</a></div>
         </div>
       </div>
     </section>
