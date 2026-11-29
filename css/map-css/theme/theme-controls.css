@@ -321,8 +321,6 @@
   .search-container { transition-duration: 0.01ms !important; }
 }
 
-<<<<<<< Updated upstream
-=======
 
 /* ─── 6) مؤشر «غير متصل»: أسفل اليسار بنفس هوية الأزرار العائمة ───────────
    يتغلب على Base.css (top/left) و integration.css (top + z-index) لأن هذا الملف يُحمَّل أخيراً.
@@ -356,4 +354,3 @@
   height: 8px;
   background: #d64545;
 }
->>>>>>> Stashed changes
