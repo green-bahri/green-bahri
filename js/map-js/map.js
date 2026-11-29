@@ -126,8 +126,14 @@ export function initMap(config) {
     preferCanvas: true
   });
   mapInstance.setMaxBounds(config.bounds);
-  // NOTE: the zones canvas used to be hidden on "movestart" and shown on "moveend", which made the
-  // green zones disappear while panning. Removed: the canvas now stays visible during pan/zoom.
+mapInstance.on("movestart", () => {
+  const canvas = mapInstance.getContainer().querySelector('.leaflet-pane canvas');
+  if (canvas) canvas.style.visibility = 'hidden';
+});
+mapInstance.on("moveend", () => {
+  const canvas = mapInstance.getContainer().querySelector('.leaflet-pane canvas');
+  if (canvas) canvas.style.visibility = 'visible';
+});
 
   // Default padding is 0.1, which forces a re-center/repaint almost immediately during a pan.
   // 0.25 keeps the canvas well under iOS's canvas size limit while removing the visible "jump".
