@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="css/trees-v4.css">
   <link rel="stylesheet" href="css/trees-v5.css">
   <script src="js/main.js" defer></script>
-  <script src="js/data.js" defer></script>
-  <script src="js/trees.js" defer></script>
+  <script src="js/data.js?v=3" defer></script>
+  <script src="js/trees.js?v=2" defer></script>
 </head>
 <body class="has-hero">
   <div id="site-header"></div>
@@ -81,6 +81,7 @@
           </figure>
           <div class="cc-side" id="cp-left"></div>
         </div>
+        <p class="cc-all" style="text-align:center;margin:1.2rem 0 0"><a class="btn" href="colleges.html">شوف ترتيب كل الكليات ←</a></p>
         <div class="cc-impact" id="cc-impact">
           <div class="cc-impact-head">
             <h3>ماذا لو زُرعت <output id="cc-count" for="cc-range">150</output> شجرة؟</h3>
@@ -108,7 +109,7 @@
           <label class="rf-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="f-q" type="search" placeholder="ابحث باسم الشجرة أو رقمها" aria-label="بحث"></label>
           <select id="f-area" aria-label="المنطقة"><option value="">كل المناطق</option></select>
           <select id="f-college" aria-label="الكلية"><option value="">كل الكليات</option></select>
-          <div class="rf-status" role="group" aria-label="الحالة">
+          <div class="rf-status" role="group" aria-label="الحالة" hidden>
             <button type="button" class="rf-chip is-on" data-status="">الكل</button>
             <button type="button" class="rf-chip" data-status="planted">مزروعة</button>
             <button type="button" class="rf-chip" data-status="documented">موثقة</button>
