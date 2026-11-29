@@ -648,3 +648,30 @@
 .vision .mark, .cta .mark { color: var(--sun-soft); }
 .hl, .mark { font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+
+
+/* =========================================================
+   المرحلة 2: ترتيب الصفحة (فاتح ← غامق ← فاتح ← غامق) + «كيف تشارك» كمسار واحد
+   ========================================================= */
+.how-step .how-num {
+  background: linear-gradient(145deg, #2f6b4c, var(--color-dark)); color: var(--sand);
+  box-shadow: 0 0 0 5px rgba(232,176,74,.22), 0 8px 18px -8px rgba(8,40,25,.6);
+}
+@media (min-width: 900px) {
+  .how-list { position: relative; gap: 1rem; }
+  /* الخط الذي يربط الخطوات الثلاث من دائرة لدائرة */
+  .how-list::before {
+    content: ""; position: absolute; top: 1.7rem; inset-inline: 16.6%; height: 0;
+    border-top: 2px dashed color-mix(in srgb, var(--sun) 70%, transparent);
+  }
+  .how-step { background: none; border: 0; padding: 0 1.2rem; position: relative; gap: 1rem; }
+  .how-num { width: 3.4rem; height: 3.4rem; font-size: 1.35rem; }
+  .how-step h3 { font-size: 1.3rem; }
+}
+@media (max-width: 899px) {
+  .how-list { position: relative; gap: .8rem; }
+  /* خط رأسي يمر بدوائر الأرقام */
+  .how-list::before { content: ""; position: absolute; inset-block: 1.6rem; inset-inline-start: 2.35rem; border-inline-start: 2px dashed color-mix(in srgb, var(--sun) 70%, transparent); }
+  .how-step { position: relative; z-index: 1; }
+}
+.how { background: linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--sun) 7%, var(--bg))); }
