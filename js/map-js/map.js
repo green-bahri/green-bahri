@@ -1,481 +1,201 @@
 "use strict";
 /*
- * map.js - map setup, tree-zone polygons, count labels and species filtering
+ * main.js - map entry point
+ *
+ * Debug flags (URL query):
+ *   ?debug=1  exposes the Leaflet map as window.__map for console experiments
+ *   ?snap=1   rounds map-pane dragging to whole device pixels (pan-jitter experiment)
  */
 
+import { CONFIG } from "./config.js";
+import {
+  initMap,
+  destroyMap,
+  renderTreeZonesFromData,
+  renderAreasFromData,
+  enablePixelSnappedPanning
+} from "./map.js";
+import { loadTreeZonesData, loadAreasData, getZonesLoadSource, stopAllSync } from "./api.js";
+import { initAnalytics } from "./analytics.js";
+import { readZoneParam } from "./url-state.js";
+import { initUI } from "./ui/index.js";
+import { initTreeZoneSheet, openTreeZoneSheet, openZoneById } from "./ui/tree-zone-sheet.js";
 import { showToast } from "./ui/toast.js";
-import { SPECIES } from "./config.js";
+import { initOffline } from "./offline.js";
 
-/* ═══════════════════════════════════════════════════════════
-   Constants
-   ═══════════════════════════════════════════════════════════ */
-const LABEL_MIN_ZOOM = 17;       // zone tree-count labels
-const AREA_LABEL_MIN_ZOOM = 16;  // building / place name labels (from the `areas` table)
-const FALLBACK_SPECIES_KEY = "other";
-const ALL_SPECIES_KEYS = SPECIES.map((s) => s.key);
+const RESIZE_DEBOUNCE_MS = 150;
 
-const ZONE_STYLE = Object.freeze({
-  color: "#1e8449",
-  fillColor: "#2ecc71",
-  fillOpacity: 0.35,
-  weight: 2,
-  opacity: 0.9
-});
-const ZONE_STYLE_HOVER = Object.freeze({ ...ZONE_STYLE, fillOpacity: 0.5 });
-const ZONE_STYLE_SELECTED = Object.freeze({
-  ...ZONE_STYLE,
-  color: "#145a32",
-  fillOpacity: 0.6,
-  weight: 3
-});
-
-const TREE_SVG =
-  '<svg viewBox="0 0 24 24" width="12" height="12" fill="#145a32" aria-hidden="true"><path d="M12 2L4 14h5v5h6v-5h5L12 2z"/></svg>';
-
-/* ═══════════════════════════════════════════════════════════
-   Module state
-   ═══════════════════════════════════════════════════════════ */
-const treeZonesLayer = L.layerGroup();
-const treeZoneLabelsLayer = L.layerGroup(); // separate group so labels can be toggled by zoom
-const areaLabelsLayer = L.layerGroup();     // building / place names, toggled by zoom
-
-/** zoneId -> { id, zone, polygon, label, keys:Set<string>, visible:boolean } */
-const zoneEntries = new Map();
-
-let osmLayer = null;
-let satelliteLayer = null;
-let currentBaseLayer = null;
-let baseLayerBtn = null;
-let zoomHandler = null;
-let zoneRenderer = null; // shared canvas renderer with extra padding (fewer edge repaints while panning)
-
-let selectedZoneId = null;
-let lastAreasSignature = null;
-let lastSignature = null; // skips re-rendering identical data (cache -> fresh refresh)
-
-let activeSpecies = null; // Set<string> | null
-let filterActive = false;
-
-function escapeHtml(str) {
-  return String(str ?? "").replace(/[&<>"']/g, (m) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[m]));
-}
-
-/**
- * Leaflet's canvas renderer scales the bitmap by 2 on ANY retina screen. On phones with a
- * devicePixelRatio of 2.625 / 3 the browser then resamples the canvas, which makes thin polygon
- * edges blur and shimmer against the crisp tiles. This renderer uses the real device ratio.
- * Written against Leaflet 1.9.x internals (L.Canvas._update).
- */
-function createHiDpiRenderer(options) {
-  const HiDpiCanvas = L.Canvas.extend({
-    _update() {
-      if (this._map._animatingZoom && this._bounds) return;
-      L.Renderer.prototype._update.call(this);
-
-      const b = this._bounds;
-      const container = this._container;
-      const size = b.getSize();
-      const ratio = Math.min(window.devicePixelRatio || 1, 3); // cap: keeps the bitmap under iOS limits
-
-      L.DomUtil.setPosition(container, b.min);
-      container.width = Math.round(size.x * ratio);
-      container.height = Math.round(size.y * ratio);
-      container.style.width = `${size.x}px`;
-      container.style.height = `${size.y}px`;
-      this._ctx.setTransform(ratio, 0, 0, ratio, -b.min.x * ratio, -b.min.y * ratio);
-
-      this.fire("update");
-    }
+function relocateMapControls() {
+  const host = document.getElementById("map-page");
+  if (!host) return;
+  const selectors = [".gps-btn", ".center-btn", ".zoom-container", ".menu-btn", ".base-layer-btn", ".search-container"];
+  selectors.forEach((sel) => {
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el.parentElement !== host) host.appendChild(el);
+    });
   });
-  return new HiDpiCanvas(options);
+}
+
+function measureNav() {
+  const navWrap = document.querySelector(".nav-wrap");
+  if (!navWrap) return;
+  const h = Math.ceil(navWrap.getBoundingClientRect().height);
+  document.documentElement.style.setProperty("--nav-h", `${h}px`);
+}
+
+function hideSkeleton() {
+  const skeleton = document.getElementById("skeleton-loader");
+  if (!skeleton) return;
+  skeleton.classList.add("hidden");
+  setTimeout(() => skeleton.remove(), 600);
 }
 
 /**
- * EXPERIMENT (enabled with ?snap=1 in main.js): while dragging, Leaflet translates the map pane by
- * fractional CSS pixels, so thin canvas lines get resampled differently from tiles. This rounds the
- * drag offset to whole DEVICE pixels. Overrides L.Draggable#_updatePosition (Leaflet 1.9.x).
+ * Keeps Leaflet's cached container size in sync (mobile keyboard, rotation, resize).
+ * One debounced handler; never resizes mid-pan/zoom (that causes visible shaking).
+ * invalidateSize() is a cheap no-op when the container size did not actually change.
  */
-export function enablePixelSnappedPanning() {
-  if (L.Draggable.prototype.__pixelSnapped) return;
-  L.Draggable.prototype._updatePosition = function () {
-    const e = { originalEvent: this._lastEvent };
-    this.fire("predrag", e);
-    if (this._element.classList.contains("leaflet-map-pane")) {
-      const dpr = window.devicePixelRatio || 1;
-      this._newPos.x = Math.round(this._newPos.x * dpr) / dpr;
-      this._newPos.y = Math.round(this._newPos.y * dpr) / dpr;
-    }
-    L.DomUtil.setPosition(this._element, this._newPos);
-    this.fire("drag", e);
+function bindMapResize(mapInstance, signal) {
+  let timer = null;
+  let moving = false;
+  let pending = false;
+
+  const apply = () => {
+    if (moving) { pending = true; return; }
+    mapInstance.invalidateSize({ pan: false });
   };
-  L.Draggable.prototype.__pixelSnapped = true;
+  const refresh = () => {
+    clearTimeout(timer);
+    timer = setTimeout(apply, RESIZE_DEBOUNCE_MS);
+  };
+  const onMoveStart = () => { moving = true; };
+  const onMoveEnd = () => {
+    moving = false;
+    if (pending) { pending = false; mapInstance.invalidateSize({ pan: false }); }
+  };
+
+  mapInstance.on("movestart zoomstart", onMoveStart);
+  mapInstance.on("moveend zoomend", onMoveEnd);
+  window.addEventListener("resize", refresh, { signal });
+  window.addEventListener("orientationchange", refresh, { signal });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", refresh, { signal });
+
+  signal.addEventListener(
+    "abort",
+    () => {
+      clearTimeout(timer);
+      mapInstance.off("movestart zoomstart", onMoveStart);
+      mapInstance.off("moveend zoomend", onMoveEnd);
+    },
+    { once: true }
+  );
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Map initialisation
-   ═══════════════════════════════════════════════════════════ */
-export function initMap(config) {
-  const mapInstance = L.map("map", {
-    center: config.center,
-    zoom: config.zoom,
-    minZoom: config.minZoom,
-    maxZoom: config.maxZoom,
-    zoomControl: false,
-    preferCanvas: true
-  });
-  mapInstance.setMaxBounds(config.bounds);
-  // NOTE: the zones canvas used to be hidden on "movestart" and shown on "moveend", which made the
-  // green zones disappear while panning. Removed: the canvas now stays visible during pan/zoom.
+async function start() {
+  console.log("🌳 أشجار بحري — بدء التهيئة");
+  document.body.classList.add("on-map-page");
 
-  // Default padding is 0.1, which forces a re-center/repaint almost immediately during a pan.
-  // 0.25 keeps the canvas well under iOS's canvas size limit while removing the visible "jump".
-  zoneRenderer = createHiDpiRenderer({ padding: 0.25 });
+  const params = new URLSearchParams(window.location.search);
+  if (params.has("snap")) enablePixelSnappedPanning(); // must run before the map is created
 
-  osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: config.maxZoom,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  });
+  const lifecycle = new AbortController();
+  const { signal } = lifecycle;
+  const teardown = [initOffline(), initAnalytics()];
 
-  satelliteLayer = L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.esri.com">Esri</a>'
+  measureNav();
+  window.addEventListener("load", measureNav, { signal });
+  window.addEventListener("resize", measureNav, { signal });
+  if ("ResizeObserver" in window) {
+    const navWrap = document.querySelector(".nav-wrap");
+    if (navWrap) {
+      const observer = new ResizeObserver(measureNav);
+      observer.observe(navWrap);
+      teardown.push(() => observer.disconnect());
     }
+  }
+
+  let mapInstance = null;
+
+  // Full teardown only when the page is really going away (not when it enters the bfcache)
+  window.addEventListener(
+    "pagehide",
+    (e) => {
+      if (e.persisted) return;
+      lifecycle.abort();
+      stopAllSync();
+      teardown.forEach((fn) => { try { fn(); } catch (_) { /* best effort */ } });
+      if (mapInstance) destroyMap(mapInstance);
+    },
+    { signal }
   );
 
-  currentBaseLayer = satelliteLayer;
-  currentBaseLayer.addTo(mapInstance);
+  // Arrays are mutated in place on refresh, so the search bar (which holds the references) stays current
+  const zonesData = [];
+  const areasData = [];
 
-  treeZonesLayer.addTo(mapInstance);
-  // The labels group is added/removed by updateLabelsVisibility, not here.
-
-  zoomHandler = () => updateLabelsVisibility(mapInstance);
-  mapInstance.on("zoomend", zoomHandler);
-  updateLabelsVisibility(mapInstance);
-
-  addBaseLayerToggle(mapInstance);
-  return mapInstance;
-}
-
-/** Tears everything down (listeners, layers, DOM we created). Safe to call once per page lifetime. */
-export function destroyMap(mapInstance) {
-  if (mapInstance && zoomHandler) mapInstance.off("zoomend", zoomHandler);
-  zoomHandler = null;
-
-  clearZones();
-  treeZonesLayer.remove();
-  treeZoneLabelsLayer.remove();
-  areaLabelsLayer.clearLayers();
-  areaLabelsLayer.remove();
-  lastAreasSignature = null;
-
-  if (baseLayerBtn) baseLayerBtn.remove();
-  baseLayerBtn = null;
-
-  if (window.applyTreeZoneFilters === applyTreeZoneFilters) {
-    delete window.applyTreeZoneFilters;
-  }
-  if (mapInstance) mapInstance.remove();
-}
-
-function addBaseLayerToggle(mapInstance) {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.innerHTML =
-    '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>';
-  btn.className = "map-btn base-layer-btn satellite-active";
-  btn.title = "تبديل الخريطة";
-  btn.setAttribute("aria-label", "تبديل الخريطة");
-  document.body.appendChild(btn);
-  baseLayerBtn = btn;
-
-  let satelliteOn = true;
-  btn.addEventListener("click", () => {
-    satelliteOn = !satelliteOn;
-    mapInstance.removeLayer(currentBaseLayer);
-    currentBaseLayer = satelliteOn ? satelliteLayer : osmLayer;
-    btn.classList.toggle("satellite-active", satelliteOn);
-    showToast(satelliteOn ? "🛰️ أقمار صناعية" : "🗺️ وضع الخريطة العادية", 2000);
-    currentBaseLayer.addTo(mapInstance);
-  });
-}
-
-/* ═══════════════════════════════════════════════════════════
-   Helpers
-   ═══════════════════════════════════════════════════════════ */
-function normalizeSpeciesKey(key) {
-  return ALL_SPECIES_KEYS.includes(key) ? key : FALLBACK_SPECIES_KEY;
-}
-
-function createCountIcon(total) {
-  return L.divIcon({
-    className: "tree-zone-count-marker",
-    html: `<div class="tz-count-badge">${TREE_SVG}<span>${total}</span></div>`,
-    iconSize: [40, 24],
-    iconAnchor: [20, 12]
-  });
-}
-
-function entryStyle(entry) {
-  return entry.id === selectedZoneId ? ZONE_STYLE_SELECTED : ZONE_STYLE;
-}
-
-function setEntryVisible(entry, visible) {
-  if (entry.visible === visible) return;
-  entry.visible = visible;
-  if (visible) {
-    treeZonesLayer.addLayer(entry.polygon);
-    if (entry.label) treeZoneLabelsLayer.addLayer(entry.label);
-  } else {
-    treeZonesLayer.removeLayer(entry.polygon);
-    if (entry.label) treeZoneLabelsLayer.removeLayer(entry.label);
-  }
-}
-
-function matchesFilter(entry) {
-  if (!filterActive || !activeSpecies) return true;
-  for (const key of entry.keys) {
-    if (activeSpecies.has(key)) return true;
-  }
-  return false;
-}
-
-function clearZones() {
-  zoneEntries.forEach((entry) => entry.polygon.off());
-  treeZonesLayer.clearLayers();
-  treeZoneLabelsLayer.clearLayers();
-  zoneEntries.clear();
-  lastSignature = null;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   Rendering: polygons + count labels
-   ═══════════════════════════════════════════════════════════ */
-export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
-  const zones = Array.isArray(zonesArray) ? zonesArray : [];
-
-  // Cache-first loading renders twice (cache, then fresh). Skip if nothing changed.
-  const signature = zones
-    .map((z) => (z && z.updated_at ? `${z.id}@${z.updated_at}` : JSON.stringify(z)))
-    .join("|");
-  if (signature === lastSignature) return;
-
-  clearZones();
-  lastSignature = signature;
-
-  const canHover = !!(window.matchMedia && window.matchMedia("(hover: hover)").matches);
-
-  // Draw large zones first so small zones nested inside/over them end up on top (and stay tappable)
-  const boxArea = (z) => {
-    const pts = z && Array.isArray(z.polygon) ? z.polygon : [];
-    if (pts.length < 3) return 0;
-    let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
-    for (const [lat, lng] of pts) {
-      if (lat < minLat) minLat = lat;
-      if (lat > maxLat) maxLat = lat;
-      if (lng < minLng) minLng = lng;
-      if (lng > maxLng) maxLng = lng;
+  // ?zone=<uuid> deep link: open once the zone exists in the loaded data
+  let pendingZoneId = readZoneParam();
+  const tryOpenPendingZone = () => {
+    if (!pendingZoneId) return;
+    const exists = zonesData.some((z) => String(z.id) === pendingZoneId);
+    if (exists) {
+      const id = pendingZoneId;
+      pendingZoneId = null;
+      openZoneById(id, { animate: false });
+    } else if (getZonesLoadSource() === "network") {
+      // Server data is authoritative: the zone really isn't there (deleted / deactivated)
+      pendingZoneId = null;
+      showToast("⚠️ المنطقة المطلوبة غير موجودة", 3000);
     }
-    return (maxLat - minLat) * (maxLng - minLng);
+    // else: cache only -> wait for the fresh data
   };
-  const ordered = zones
-    .map((zone, index) => ({ zone, index, area: boxArea(zone) }))
-    .sort((a, b) => b.area - a.area);
 
-  ordered.forEach(({ zone, index }) => {
-    const latlngs = zone && zone.polygon;
-    if (!Array.isArray(latlngs) || latlngs.length < 3) return;
+  let syncErrorShown = false;
+  const onSyncError = () => {
+    if (syncErrorShown) return;
+    syncErrorShown = true;
+    showToast("تعذّر تحديث البيانات، يتم عرض آخر نسخة محفوظة", 3500);
+  };
 
-    const id = String(zone.id ?? `zone-${index}`);
+  try {
+    mapInstance = initMap(CONFIG);
+    if (params.has("debug")) window.__map = mapInstance;
+    bindMapResize(mapInstance, signal);
+    initTreeZoneSheet(mapInstance);
 
-    // Total + set of species present (count > 0)
-    const counts =
-      zone.species_counts && typeof zone.species_counts === "object" ? zone.species_counts : {};
-    let total = 0;
-    const keys = new Set();
-    for (const [key, raw] of Object.entries(counts)) {
-      const n = Number(raw) || 0;
-      if (n > 0) {
-        total += n;
-        keys.add(normalizeSpeciesKey(key));
-      }
-    }
+    // Building / place names load independently; they are non-critical
+    const applyAreas = (items) => {
+      areasData.splice(0, areasData.length, ...items);
+      renderAreasFromData(mapInstance, areasData);
+    };
+    loadAreasData(applyAreas).then(applyAreas).catch((err) => console.warn("[Areas]", err));
 
-    const polygon = L.polygon(latlngs, {
-      ...ZONE_STYLE,
-      renderer: zoneRenderer || undefined,
-      // Leaflet re-clips and re-simplifies polygons after every pan; for campus-sized zones that
-      // can nudge vertices by ~1px. Zones are small, so draw the exact geometry every time.
-      noClip: true,
-      smoothFactor: 0
-    });
-    polygon._zone = zone;
+    // Cache-first, then a background refresh (the renderer skips identical data)
+    const applyZones = (items) => {
+      zonesData.splice(0, zonesData.length, ...items);
+      window._currentTreeZones = zonesData;
+      renderTreeZonesFromData(mapInstance, zonesData, openTreeZoneSheet);
+      relocateMapControls();
+      tryOpenPendingZone();
+    };
 
-    // Non-interactive count label at the centroid (falls back to polygon centre)
-    let label = null;
-    if (total > 0) {
-      const lat = parseFloat(zone.lat);
-      const lng = parseFloat(zone.lng);
-      const center =
-        Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : polygon.getBounds().getCenter();
-      label = L.marker(center, {
-        icon: createCountIcon(total),
-        interactive: false,
-        keyboard: false,
-        zIndexOffset: 500
-      });
-    }
+    const initial = await loadTreeZonesData(applyZones, { onSyncError });
+    zonesData.splice(0, zonesData.length, ...initial);
+    window._currentTreeZones = zonesData;
+    renderTreeZonesFromData(mapInstance, zonesData, openTreeZoneSheet);
 
-    const entry = { id, zone, polygon, label, keys, visible: false };
-    zoneEntries.set(id, entry);
-
-    // Hover is mouse-only: touch devices would leave the polygon "stuck" highlighted after a tap
-    if (canHover) {
-      polygon.on("mouseover", () => {
-        if (entry.id !== selectedZoneId) polygon.setStyle(ZONE_STYLE_HOVER);
-      });
-      polygon.on("mouseout", () => polygon.setStyle(entryStyle(entry)));
-    }
-
-    if (typeof onZoneClick === "function") {
-      polygon.on("click", () => onZoneClick(zone, polygon, mapInstance));
-    }
-
-    if (entry.id === selectedZoneId) polygon.setStyle(ZONE_STYLE_SELECTED);
-    setEntryVisible(entry, matchesFilter(entry));
-  });
-
-  updateLabelsVisibility(mapInstance);
-}
-
-/** Highlights one zone (by id) and clears the previous highlight. Pass null to clear. */
-export function highlightZone(zoneId) {
-  const previous = zoneEntries.get(selectedZoneId);
-  selectedZoneId = zoneId == null ? null : String(zoneId);
-
-  if (previous) previous.polygon.setStyle(entryStyle(previous));
-
-  const next = zoneEntries.get(selectedZoneId);
-  if (next) {
-    next.polygon.setStyle(ZONE_STYLE_SELECTED);
-    if (next.visible) next.polygon.bringToFront();
+    teardown.push(initUI(mapInstance, zonesData, areasData));
+    relocateMapControls();
+    tryOpenPendingZone();
+  } catch (error) {
+    console.error("❌ خطأ حرج:", error);
+  } finally {
+    hideSkeleton();
   }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Zone lookups (deep links, search, GPS "which zone am I in")
-   ═══════════════════════════════════════════════════════════ */
-export function getZoneEntry(zoneId) {
-  const entry = zoneEntries.get(String(zoneId));
-  return entry ? { zone: entry.zone, polygon: entry.polygon, visible: entry.visible } : null;
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", start);
+} else {
+  start();
 }
-
-// Ray casting; ring items are [lat, lng]
-function pointInRing(lat, lng, ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [yi, xi] = ring[i];
-    const [yj, xj] = ring[j];
-    if (xi > lng !== xj > lng && lat < ((yj - yi) * (lng - xi)) / (xj - xi) + yi) inside = !inside;
-  }
-  return inside;
-}
-
-/** Returns the zone containing the point (the smallest one if zones overlap), or null. */
-export function findZoneAt(latlng) {
-  if (!latlng) return null;
-  const { lat, lng } = L.latLng(latlng);
-  let best = null;
-  let bestArea = Infinity;
-
-  zoneEntries.forEach((entry) => {
-    const bounds = entry.polygon.getBounds();
-    if (!bounds.contains([lat, lng])) return;
-    if (!pointInRing(lat, lng, entry.zone.polygon)) return;
-    const size = bounds.getNorthEast();
-    const sw = bounds.getSouthWest();
-    const area = Math.abs((size.lat - sw.lat) * (size.lng - sw.lng));
-    if (area < bestArea) { best = entry.zone; bestArea = area; }
-  });
-  return best;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   Labels: hidden below zoom 17, shown at zoom >= 17
-   Adding/removing the whole group only happens when the threshold
-   is crossed, so panning and in-range zooming cost nothing extra.
-   ═══════════════════════════════════════════════════════════ */
-export function updateLabelsVisibility(mapInstance) {
-  if (!mapInstance) return;
-  const zoom = mapInstance.getZoom();
-  toggleLayer(mapInstance, treeZoneLabelsLayer, zoom >= LABEL_MIN_ZOOM);
-  toggleLayer(mapInstance, areaLabelsLayer, zoom >= AREA_LABEL_MIN_ZOOM);
-}
-
-function toggleLayer(mapInstance, layer, shouldShow) {
-  const isShown = mapInstance.hasLayer(layer);
-  if (shouldShow && !isShown) mapInstance.addLayer(layer);
-  else if (!shouldShow && isShown) mapInstance.removeLayer(layer);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   Areas: building / place name labels from the `areas` table (name, lat, lng).
-   Non-interactive text markers shown from zoom 16.
-   ═══════════════════════════════════════════════════════════ */
-export function renderAreasFromData(mapInstance, areasArray) {
-  const areas = Array.isArray(areasArray) ? areasArray : [];
-  const signature = JSON.stringify(areas);
-  if (signature === lastAreasSignature) return;
-  lastAreasSignature = signature;
-
-  areaLabelsLayer.clearLayers();
-
-  areas.forEach((area) => {
-    const name = area && (area.name || area.name_ar);
-    const lat = parseFloat(area && area.lat);
-    const lng = parseFloat(area && area.lng);
-    if (!name || !Number.isFinite(lat) || !Number.isFinite(lng)) return;
-
-    L.marker([lat, lng], {
-      icon: L.divIcon({
-        className: "map-area-label",
-        html: `<span class="map-area-label__text">${escapeHtml(name)}</span>`,
-        iconSize: [0, 0] // text is centered/styled in CSS around the point
-      }),
-      interactive: false,
-      keyboard: false,
-      zIndexOffset: -100
-    }).addTo(areaLabelsLayer);
-  });
-
-  updateLabelsVisibility(mapInstance);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   Filtering by species
-   - All species selected  -> everything is visible (including zones with no counts)
-   - Otherwise             -> only zones with count > 0 for at least one selected species
-   - Nothing selected      -> everything is hidden
-   The filter is remembered, so background data refreshes keep it applied.
-   ═══════════════════════════════════════════════════════════ */
-export function applyTreeZoneFilters(filters) {
-  const species = filters && filters.species;
-  const selected = new Set(Array.isArray(species) ? species : ALL_SPECIES_KEYS);
-
-  activeSpecies = selected;
-  filterActive = ALL_SPECIES_KEYS.some((key) => !selected.has(key));
-
-  zoneEntries.forEach((entry) => setEntryVisible(entry, matchesFilter(entry)));
-
-  // Let the sheet close itself if the open zone was just filtered out
-  const openEntry = zoneEntries.get(selectedZoneId);
-  if (openEntry && !openEntry.visible) {
-    document.dispatchEvent(new CustomEvent("treezone:selected-hidden", { detail: { id: selectedZoneId } }));
-  }
-}
-
-// Backwards-compatible global used by older code paths
-window.applyTreeZoneFilters = applyTreeZoneFilters;
