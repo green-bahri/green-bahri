@@ -170,7 +170,3 @@
   margin-top: 4px;
 }
 .sheet-form .form-submit:disabled { opacity: 0.6; cursor: default; }
-
-/* تخصيص لون زر الإرسال حسب نوع الشيت */
-.bs--adopt .form-submit { background: #2ecc71; }
-.bs--report .form-submit { background: #f1c40f; color: #222; }
