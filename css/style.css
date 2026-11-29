@@ -577,7 +577,7 @@ input, select, textarea, optgroup { font-family: inherit; }
   white-space: nowrap;
   /* الحجم يُضبط بالجافاسكربت (home.js) ليملأ العرض، وهذا بديل */
   font-size: 14.5vw;
-  font-family: "Poppins", var(--font);
+  font-family: var(--font);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: 0;
