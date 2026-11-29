@@ -113,6 +113,8 @@
   const photos = SHOTS.filter((s) => s.approved !== false);
   const byId = (id) => photos.find((p) => p.id === id) || null;
   const photographerOf = (p) => p.photographer || SETTINGS.defaultPhotographer || "";
+  /* واجهة صغيرة يستخدمها كتاب الصور (gallery-book.js) */
+  window.GXBook = { visible: () => visiblePhotos(), open: (id, el) => openLightbox(id, el), photographerOf: photographerOf };
 
   function h(tag, cls, html) {
     const e = document.createElement(tag);
@@ -228,7 +230,6 @@
     if (!box) return;
     const items = [];
     if (photos.length) items.push({ n: photos.length, l: photos.length === 1 ? "صورة موثّقة" : "صور موثّقة" });
-    if (GB.species && GB.species.length) items.push({ n: GB.species.length, l: "نوعاً من النباتات" });
     if (STORY.length) items.push({ n: STORY.length, l: "فصول للحكاية" });
     box.style.gridTemplateColumns = "repeat(" + (items.length || 1) + ", 1fr)";
     items.forEach((it) => {
@@ -403,6 +404,7 @@
       }
     });
     if (countEl) countEl.textContent = countLabel(vis.length);
+    document.dispatchEvent(new Event("gx:filter"));
     const old = $(".gx-empty", grid);
     if (old) old.remove();
     if (!vis.length) grid.appendChild(h("p", "gx-empty", "لا توجد صور في هذا القسم بعد."));
@@ -734,8 +736,7 @@
      ======================================================= */
   (function cta() {
     const a = $("#gx-share-btn");
-    if (a && GB.whatsapp) a.href = "https://wa.me/" + GB.whatsapp + "?text=" + encodeURIComponent(SETTINGS.whatsappText);
-    else if (a) a.setAttribute("aria-disabled", "true");
+    if (a) a.href = "#gx-submit";
     const y = $("#gx-year");
     if (y) y.textContent = new Date().getFullYear();
 

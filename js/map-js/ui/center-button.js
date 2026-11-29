@@ -1,7 +1,6 @@
 "use strict";
 /* 
  * center-button.js - زر العودة لمركز الخريطة الافتراضي
- * يستند إلى sudmap (https://sudamap.pages.dev)
  */
 
 import { CONFIG } from "../config.js";
@@ -14,9 +13,6 @@ export function createCenterButton(mapInstance) {
   document.body.appendChild(centerBtn);
 
   centerBtn.addEventListener('click', () => {
-    const labels = document.querySelectorAll('.tree-marker, .tree-dot');
-    labels.forEach(l => l.style.opacity = '0');
     mapInstance.flyTo(CONFIG.center, CONFIG.zoom, { duration: 0.5 });
-    setTimeout(() => { labels.forEach(l => l.style.opacity = '1'); }, 600);
   });
 }

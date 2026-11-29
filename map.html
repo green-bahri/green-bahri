@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>خريطة الأشجار | جرين بحري</title>
-  <meta name="description" content="خريطة تفاعلية لأشجار جامعة بحري: مواقعها، حالتها، وإمكانية تبنّيها.">
+  <meta name="description" content="خريطة تفاعلية لمناطق أشجار جامعة بحري: مواقعها، أنواعها، وإمكانية استكشافها.">
   <meta name="theme-color" content="#245c45">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 
   <link rel="stylesheet" href="css/style.css">
@@ -25,16 +25,12 @@
   <link rel="stylesheet" href="css/map-css/components/temp-marker.css">
   <link rel="stylesheet" href="css/map-css/components/bottom-sheet.css">
   <link rel="stylesheet" href="css/map-css/components/zoom-buttons.css">
-  
-  <!-- أنماط الأشجار والنماذج -->
-  <link rel="stylesheet" href="css/map-css/trees/tree-markers.css">
-  <link rel="stylesheet" href="css/map-css/trees/status-badges.css">
-  <link rel="stylesheet" href="css/map-css/trees/tree-sheet-extras.css">
-  <link rel="stylesheet" href="css/map-css/forms/sheet-forms.css">
-  <link rel="stylesheet" href="css/map-css/components/tree-sheet.css">
 
-  <!-- أنماط الدمج (يجب أن تكون الأخيرة) -->
+  <!-- أنماط الدمج -->
   <link rel="stylesheet" href="css/map-css/integration.css">
+<link rel="stylesheet" href="css/map-css/theme/theme-controls.css">
+<link rel="stylesheet" href="css/map-css/theme/theme-badges.css">
+<link rel="stylesheet" href="css/map-css/theme/theme-sheet.css">
 
   <script src="js/main.js" defer></script>
 </head>
@@ -43,7 +39,7 @@
 
   <main>
     <section id="map-page" class="page">
-      <div id="map" role="application" aria-label="خريطة أشجار جامعة بحري"></div>
+      <div id="map" role="application" aria-label="خريطة مناطق أشجار جامعة بحري"></div>
 
       <!-- شاشة التحميل الهيكلية -->
       <div id="skeleton-loader" class="skeleton-loader" role="status" aria-live="polite" aria-label="جارٍ التحميل">

@@ -6,6 +6,8 @@
 
 import { CONFIG } from "../config.js";
 import { showToast } from "./toast.js";
+import { copyText } from "../utils.js";
+import { hasZoneParam } from "../url-state.js";
 
 let tempMarker = null;
 let currentTempLatLng = null;
@@ -66,12 +68,12 @@ async function copyShareLocation(mapInstance) {
   if (!currentTempLatLng) { showToast('⚠️ لا يوجد موقع للمشاركة'); return; }
   const zoom = mapInstance.getZoom();
   const url = new URL(window.location.href);
-  url.searchParams.delete('tree');
   url.searchParams.set('lat', currentTempLatLng.lat.toFixed(6));
   url.searchParams.set('lng', currentTempLatLng.lng.toFixed(6));
   url.searchParams.set('z', zoom);
+  url.searchParams.delete('zone'); // a position link must not also carry a zone link
   try {
-    await navigator.clipboard.writeText(url.toString());
+    if (!(await copyText(url.toString()))) throw new Error('copy failed');
     const btn = bottomSheet.querySelector('.share-location-btn');
     btn.classList.add('copied');
     btn.innerHTML = `<svg class="share-btn-icon" viewBox="0 0 24 24" width="18" height="18"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="white"/></svg> تم النسخ ✓`;
@@ -88,16 +90,14 @@ async function copyShareLocation(mapInstance) {
 }
 
 function setupLongPress(mapInstance, onLongPress) {
-  mapInstance.on('contextmenu', (e) => {
+  const handler = (e) => {
     e.originalEvent?.preventDefault();
     const target = e.originalEvent?.target;
-    if (target) {
-      const isTreeMarker = target.closest?.('.tree-marker, .tree-dot');
-      const isMarkerIcon = target.closest?.('.leaflet-marker-icon');
-      if (isTreeMarker || isMarkerIcon) return;
-    }
+    if (target && target.closest?.('.leaflet-marker-icon')) return;
     onLongPress({ lat: e.latlng.lat, lng: e.latlng.lng });
-  });
+  };
+  mapInstance.on('contextmenu', handler);
+  return () => mapInstance.off('contextmenu', handler);
 }
 
 function getCoordinatesFromURL() {
@@ -110,28 +110,52 @@ function getCoordinatesFromURL() {
 }
 
 export function initShareFeature(mapInstance) {
+  const lifecycle = new AbortController();
+  const timers = new Set();
+  const later = (fn, ms) => {
+    const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
+    timers.add(id);
+  };
+
   bottomSheet = createBottomSheet();
   const copyBtn = bottomSheet.querySelector('#shareLocationBtn');
-  copyBtn.addEventListener('click', () => copyShareLocation(mapInstance));
-  setupLongPress(mapInstance, (coords) => { addTemporaryMarker(mapInstance, coords); showBottomSheet(); });
-  
-  mapInstance.on('click', (e) => {
+  copyBtn.addEventListener('click', () => copyShareLocation(mapInstance), { signal: lifecycle.signal });
+
+  const stopLongPress = setupLongPress(mapInstance, (coords) => {
+    addTemporaryMarker(mapInstance, coords);
+    showBottomSheet();
+  });
+
+  const onMapClick = (e) => {
     if (bottomSheet && bottomSheet.contains(e.originalEvent?.target)) return;
     if (isBottomSheetVisible) { hideBottomSheet(); removeTemporaryMarker(mapInstance); }
     else if (tempMarker) { removeTemporaryMarker(mapInstance); }
-  });
-  
-  const urlCoords = getCoordinatesFromURL();
+  };
+  mapInstance.on('click', onMapClick);
+
+  // A ?zone= deep link wins over lat/lng: main.js opens the zone once data is loaded
+  const urlCoords = hasZoneParam() ? null : getCoordinatesFromURL();
   if (urlCoords) {
     const { lat, lng, zoom } = urlCoords;
     const targetZoom = (zoom && zoom >= CONFIG.minZoom && zoom <= CONFIG.maxZoom) ? zoom : 16;
     mapInstance.flyTo([lat, lng], targetZoom, { duration: 1.2 });
-    setTimeout(() => {
+    later(() => {
       addTemporaryMarker(mapInstance, { lat, lng });
       showToast('📍 تم استعراض الموقع المُشارَك', 3000);
-      mapInstance.fire('zoomend');
     }, 500);
   }
+
+  return function destroyShareFeature() {
+    lifecycle.abort();
+    timers.forEach(clearTimeout);
+    timers.clear();
+    stopLongPress();
+    mapInstance.off('click', onMapClick);
+    removeTemporaryMarker(mapInstance);
+    if (bottomSheet) bottomSheet.remove();
+    bottomSheet = null;
+    isBottomSheetVisible = false;
+  };
 }
 
 export { addTemporaryMarker };
