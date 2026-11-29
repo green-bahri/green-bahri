@@ -67,7 +67,7 @@
 
 .th-giant {
   position: absolute; inset: auto 0 .2em; z-index: 0; text-align: center; pointer-events: none; user-select: none;
-  font-family: "Poppins", sans-serif; font-weight: 800; line-height: .9; white-space: nowrap;
+  font-family: var(--font); font-weight: 800; line-height: .9; white-space: nowrap;
   font-size: clamp(2.6rem, 12.5vw, 13rem); letter-spacing: -.02em;
 }
 .th-giant span {
