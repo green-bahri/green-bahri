@@ -1,37 +1,36 @@
 "use strict";
-/* 
+/*
  * config.js - الثوابت والإعدادات الأساسية للخريطة
- * يستند إلى sudmap (https://sudamap.pages.dev)
  */
 
 export const CONFIG = {
   center: [15.7515, 32.5950],  // منتصف جامعة بحري
-  zoom: 17,                    // مستوى التكبير الافتراضي (تظهر الأشجار كأيقونات)
+  zoom: 17,
   minZoom: 15,
   maxZoom: 19,
-  bounds: [[15.7350, 32.5750], [15.7680, 32.6150]] // حدود الخريطة لمنع الخروج عن الجامعة
+  bounds: [[15.7350, 32.5750], [15.7680, 32.6150]]
 };
 
-// ألوان حالات الأشجار
-export const STATUS_COLORS = {
-  healthy: '#2ecc71',
-  needs_water: '#f39c12',
-  sick: '#e74c3c',
-  dead: '#95a5a6'
-};
-
-// أنواع الأشجار المتاحة
+/* أنواع النباتات (18 نوعاً): المفاتيح = نفس معرّفات الأنواع المعتمدة في js/data.js (وفي planting_submissions.species).
+   أي مفتاح غير موجود هنا يُحسب ضمن «أخرى». acacia قديم (من بيانات منطقة المشتل). */
 export const SPECIES = [
-  { key: 'neem', ar: 'نيم' },
-  { key: 'acacia', ar: 'أكاسيا' },
-  { key: 'sabbagh', ar: 'صبّاغ' },
+  { key: 'poinciana', ar: 'البونسيانا' },
+  { key: 'neem', ar: 'النيم السعودي' },
+  { key: 'khuf', ar: 'خف الجمل' },
+  { key: 'ficus', ar: 'فاينسيس بينجامين' },
+  { key: 'fol', ar: 'الفل' },
+  { key: 'yasmin', ar: 'الياسمين' },
+  { key: 'hibiscus', ar: 'الهيبسكوس' },
+  { key: 'rose', ar: 'الورد البلدي' },
+  { key: 'bougainvillea', ar: 'الجهنمية' },
+  { key: 'oleander', ar: 'الدفلة' },
+  { key: 'araucaria', ar: 'الأوركاري' },
+  { key: 'cordyline', ar: 'الكوردلين' },
+  { key: 'narcissus', ar: 'النرجس' },
+  { key: 'pothos', ar: 'البوتس' },
+  { key: 'coleus', ar: 'الكوليوس' },
+  { key: 'snapdragon', ar: 'حنك السبع' },
+  { key: 'portulaca', ar: 'صباح الخير' },
+  { key: 'lantana', ar: 'الألانتانا كامارا' },
   { key: 'other', ar: 'أخرى' }
 ];
-
-// التسميات العربية لحالات الأشجار
-export const STATUS_LABELS = {
-  healthy: 'صحية',
-  needs_water: 'تحتاج رعاية',
-  sick: 'مريضة',
-  dead: 'ميتة'
-};

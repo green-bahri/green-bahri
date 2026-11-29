@@ -161,24 +161,9 @@
   }
   [data-theme="dark"] .field-note-copy h2 { color: #d8ead8; }
   .field-note-copy p { max-width: 27rem; color: var(--text-soft); font-size: .94rem; line-height: 1.75; }
-  .field-note-photos {
-    display: grid;
-    grid-template-columns: 1.25fr .85fr;
-    grid-template-rows: 7rem 7rem;
-    gap: .55rem;
-  }
-  .field-note-photos img {
-    width: 100%; height: 100%; object-fit: cover;
-    border-radius: 1rem;
-    box-shadow: 0 8px 22px rgba(23,63,48,.12);
-  }
-  .field-note-photos img:first-child { grid-row: 1 / 3; }
-  .field-note-photos img:nth-child(2) { object-position: center; }
-  .field-note-photos img:nth-child(3) { object-position: center 55%; }
 
   /* روابط الأقسام: صور واضحة وبطاقات مرتبة في عمودين */
   #explore { padding-top: 3.2rem; }
-  #explore .cards-4 { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem; }
   #explore .card {
     position: relative;
     overflow: hidden;
@@ -187,12 +172,6 @@
     border-color: var(--line);
     background: var(--surface);
     box-shadow: 0 7px 22px rgba(28,58,40,.07);
-  }
-  #explore .explore-image {
-    width: 100%;
-    height: 7.1rem;
-    object-fit: cover;
-    display: block;
   }
   #explore .card-icon {
     width: 2.5rem; height: 2.5rem;
@@ -234,12 +213,10 @@
 
 @media (max-width: 380px) {
   .hero-card h1 { font-size: 2.05rem; }
-  #explore .explore-image { height: 6.2rem; }
   #explore .card p { font-size: .78rem; }
 }
 
 /* العناصر المصورة الجديدة مخصصة لتجربة الموبايل */
-.explore-image { display: none; }
 
 @media (min-width: 900px) {
   .hero-card h1 br { display: none; }
@@ -247,7 +224,6 @@
 }
 @media (max-width: 899px) {
   .field-note { display: block; }
-  #explore .explore-image { display: block; }
 }
 
 
@@ -335,10 +311,10 @@
    ========================================================= */
 
 /* كلمة مميّزة في عنوان الهيرو مع خط منحني تحتها */
-.hero-card h1 .hl { position: relative; display: inline-block; font-style: normal; color: #39e75f; white-space: nowrap; text-shadow: 0 0 18px rgba(57,231,95,.35); }
+.hero-card h1 .hl { position: relative; display: inline-block; font-style: normal; color: #1b8f3f; white-space: nowrap; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
 .hero-card h1 .hl::after {
   content: ""; position: absolute; inset-inline: -.04em; bottom: -.2em; height: .32em; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C 45 2, 100 2, 197 7' fill='none' stroke='%2339e75f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C 45 2, 100 2, 197 7' fill='none' stroke='%231b8f3f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   opacity: .9;
 }
 
@@ -556,7 +532,7 @@
    بطاقتا الرسالة والهدف: رمز أخضر + عنوان أخضر مميز (بدون زينة على الحافة)
    ========================================================= */
 .vision .cards-2 .card {
-  --accent: #39e75f;
+  --accent: #a4c3a2;
   background-color: rgba(255,255,255,.08);
   background-image: linear-gradient(var(--accent), var(--accent));
   background-size: 100% 4px; background-repeat: no-repeat; background-position: top;
@@ -564,7 +540,7 @@
   box-shadow: 0 10px 26px rgba(0,0,0,.22);
   transition: transform .3s var(--ease), border-color .3s;
 }
-.vision .cards-2 .card:hover { transform: translateY(-3px); border-color: rgba(139,255,166,.55); }
+.vision .cards-2 .card:hover { transform: translateY(-3px); border-color: rgba(164,195,162,.55); }
 .vision .cards-2 .card::before { display: none; }
 .vision .cards-2 .card-icon {
   width: 3.4rem; height: 3.4rem; border-radius: 50%; color: #fff;
@@ -572,7 +548,7 @@
   box-shadow: 0 0 0 5px rgba(57,231,95,.14), 0 6px 14px rgba(20,150,60,.35);
 }
 .vision .cards-2 .card-icon svg { width: 1.6rem; height: 1.6rem; stroke-width: 2.2; }
-.vision .cards-2 .card h3 { color: #8bffa6; font-weight: 900; font-size: 1.35rem; }
+.vision .cards-2 .card h3 { color: #c5ddc2; font-weight: 900; font-size: 1.35rem; }
 @media (max-width: 899px) {
   .vision .cards-2 .card { grid-template-columns: 3.2rem 1fr; column-gap: .9rem; padding: 1.05rem 1.1rem; }
   .vision .cards-2 .card-icon { width: 3rem; height: 3rem; box-shadow: 0 0 0 4px rgba(57,231,95,.14), 0 5px 12px rgba(20,150,60,.3); }
@@ -580,3 +556,21 @@
   .vision .cards-2 .card h3 { font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .vision .cards-2 .card { transition: none; } .vision .cards-2 .card:hover { transform: none; } }
+
+/* رؤيتنا: شارة الرسالة والهدف بنفس ليكويد جلاس "اكتشف المبادرة" وبنفس شعار الورقة */
+.vision .cards-2 .card-icon.liquid-glass {
+  position: relative; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.6); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 4px 10px -4px rgba(0,0,0,.35);
+}
+.vision .cards-2 .card-icon.liquid-glass img { width: 1.7rem; height: 1.7rem; object-fit: contain; transition: transform .45s var(--ease); }
+.vision .cards-2 .card:hover .card-icon.liquid-glass { background: rgba(255,255,255,.2); }
+.vision .cards-2 .card:hover .card-icon.liquid-glass img { transform: rotate(-12deg) scale(1.1); }
+@media (max-width: 899px) { .vision .cards-2 .card-icon.liquid-glass { width: 3rem; height: 3rem; } .vision .cards-2 .card-icon.liquid-glass img { width: 1.5rem; height: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .vision .cards-2 .card-icon.liquid-glass img { transition: none; } }
+
+
+/* رسالتنا وهدفنا: إيموجي (شتلة مغروسة / هدف) داخل نفس ليكويد جلاس */
+.vision .cards-2 .card-icon.liquid-glass .vi-emoji { font-size: 1.7rem; line-height: 1; display: block; transition: transform .45s var(--ease); }
+.vision .cards-2 .card:hover .card-icon.liquid-glass .vi-emoji { transform: rotate(-12deg) scale(1.1); }
+@media (max-width: 899px) { .vision .cards-2 .card-icon.liquid-glass .vi-emoji { font-size: 1.45rem; } }
