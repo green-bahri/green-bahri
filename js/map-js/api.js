@@ -11,8 +11,14 @@ import {
   loadAreasCacheEntry
 } from "./offline.js";
 
-const SUPABASE_URL = "https://wyvoqclkymuszcxsbdmt.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_GafF1GnPIVtM60oqXidcDA_Cz49GEiv";
+/* مشروع الدوري الموحّد (نفس مشروع data.js). المفتاح publishable علني بطبيعته، والحماية من RLS.
+   المشروع القديم للخريطة (wyvoqclkymuszcxsbdmt) لم يعد مستخدماً. */
+const SUPABASE_URL = "https://upxaghqmrdpxbfdsdpri.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_s2VnDDA68dKbQCsPNXFosA__bNssB2Z";
+
+/* الخريطة تقرأ من view يحسب عدد الأشجار تلقائياً من التوثيقات المعتمدة */
+const ZONES_SOURCE = "tree_zones_live";
+const PLACES_SOURCE = "map_places";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -98,7 +104,7 @@ async function fetchTreeZonesOnce() {
     return (
       (await runQuery((signal) =>
         supabase
-          .from("tree_zones")
+          .from(ZONES_SOURCE)
           .select("*")
           .or("is_active.is.null,is_active.eq.true") // skip deactivated zones
           .abortSignal(signal)
@@ -108,13 +114,13 @@ async function fetchTreeZonesOnce() {
     // Older schema without is_active: fall back to an unfiltered query
     if (err.code !== PG_UNDEFINED_COLUMN) throw err;
     return (
-      (await runQuery((signal) => supabase.from("tree_zones").select("*").abortSignal(signal))) || []
+      (await runQuery((signal) => supabase.from(ZONES_SOURCE).select("*").abortSignal(signal))) || []
     );
   }
 }
 
 async function fetchAreasOnce() {
-  return (await runQuery((signal) => supabase.from("areas").select("*").abortSignal(signal))) || [];
+  return (await runQuery((signal) => supabase.from(PLACES_SOURCE).select("id,name,lat,lng").abortSignal(signal))) || [];
 }
 
 /**

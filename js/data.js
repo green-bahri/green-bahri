@@ -32,23 +32,21 @@ window.GB = {
     { id: "portulaca", kind: "ornamental", name: "صباح الخير", img: "portulaca" },
     { id: "lantana", kind: "ornamental", name: "الألانتانا كامارا", img: "lantana" },
   ],
-  /* lat و lng = إحداثيات كل منطقة على الخريطة.
-     القيم الحالية مؤقتة حول مركز الجامعة. اضبطها من الصفحة: map.html?edit=1 */
-  areas: [
-    { id: "library", name: "محيط المكتبة", lat: 15.75340, lng: 32.59460 },
-    { id: "eng-labs", name: "ساحة لابات الهندسة", lat: 15.75360, lng: 32.59610 },
-    { id: "zaqqum", name: "حديقة الزقوم", lat: 15.75270, lng: 32.59530 },
-    { id: "g10", name: "محيط قاعة G10", lat: 15.75190, lng: 32.59450 },
-    { id: "hurriya", name: "محيط قاعة الحرية", lat: 15.75210, lng: 32.59620 },
-    { id: "central-lib", name: "محيط المكتبة المركزية", lat: 15.75290, lng: 32.59400 },
-  ],
-  /* آخر زراعة: عدّل التاريخ والعدد كل مرة تُزرع فيها أشجار جديدة */
-  lastPlanting: { date: "2026-11-26", count: 3 },
+  /* مناطق الزراعة: تُحمَّل من الداتابيز (view اسمه tree_zones_live) وتُحفظ هنا في GB.areas بعد التحميل.
+     id = كود المنطقة (مثل Z-02)، وهو نفس القيمة المخزّنة في planting_submissions.area_id.
+     لإضافة منطقة: استخدم zone-editor.html ثم شغّل الـ SQL. GB.zonesReady وعد ينتهي بعد التحميل. */
+  areas: [],
+
+  /* آخر زراعة وأرقام الموقع: تُحمَّل من الداتابيز (view اسمه site_stats) في GB.stats و GB.lastPlanting.
+     GB.statsReady وعد ينتهي بعد التحميل. */
+  lastPlanting: null,
+  stats: null,
 
   /* صور قبل/بعد للمعرض. أضف عنصراً لكل مكان (تظهر في صفحة المعرض تلقائياً):
      { title: "حديقة الزقوم", before: "assets/before1.jpg", after: "assets/after1.jpg" } */
   compare: [],
 
+  /* colleges و trees أدناه بيانات تجريبية للاحتياط فقط (صفحة مساهمة الكليات لو انقطعت القاعدة). الموقع كله يقرأ من الداتابيز. */
   colleges: [
     { id: "eng", name: "كلية الهندسة" },
     { id: "agri", name: "كلية الزراعة" },
@@ -69,3 +67,30 @@ window.GB = {
     { id: "T-008", name: "الورد البلدي", area: "zaqqum", college: "eng", date: "2026-11-16", status: "planted" },
   ],
 };
+
+/* قراءة REST عامة (anon) من مشروع الدوري. ترجع مصفوفة أو ترمي خطأ. */
+window.GB.rest = function (path) {
+  const c = window.GB.supabase || {};
+  if (!c.url || !c.key) return Promise.reject(new Error("no supabase config"));
+  return fetch(c.url + "/rest/v1/" + path, { headers: { apikey: c.key, Authorization: "Bearer " + c.key } })
+    .then((r) => { if (!r.ok) throw new Error(path.split("?")[0] + " " + r.status); return r.json(); });
+};
+
+/* مناطق الزراعة (تعديل المصفوفة في مكانها حتى ترى كل الملفات القيم الجديدة) */
+window.GB.zonesReady = window.GB.rest("tree_zones_live?select=code,name,lat,lng&order=code.asc")
+  .then((list) => {
+    window.GB.areas.splice(0, window.GB.areas.length, ...list.map((z) => ({ id: z.code, name: z.name, lat: z.lat, lng: z.lng })));
+    return window.GB.areas;
+  })
+  .catch(() => window.GB.areas);
+
+/* أرقام الموقع: ترجع null لو فشل التحميل (والصفحات تخفي أرقامها بدل ما تعرض أرقاماً وهمية) */
+window.GB.statsReady = window.GB.rest("site_stats?select=*")
+  .then((rows) => {
+    const r = rows && rows[0];
+    if (!r) return null;
+    window.GB.stats = r;
+    window.GB.lastPlanting = r.last_planting_date ? { date: r.last_planting_date, count: r.last_planting_count } : null;
+    return r;
+  })
+  .catch((e) => { console.warn("[site_stats]", e); return null; });

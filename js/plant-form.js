@@ -39,6 +39,7 @@
     if (collegesLoaded) return Promise.resolve();
     return rest("colleges?select=id,name&is_active=eq.true&order=sort_order.asc", { headers: H })
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((list) => (GB.zonesReady || Promise.resolve()).then(() => list))
       .then((list) => {
         if (!list.length) throw new Error("empty");
         fillSelects(list); collegesLoaded = true;

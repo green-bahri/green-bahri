@@ -58,37 +58,51 @@
     setTimeout(() => (toast.hidden = true), 3500);
   });
 
-  /* آخر زراعة (من data.js → lastPlanting) */
-  (function () {
-    const lp = window.GB && window.GB.lastPlanting, el = document.getElementById("today-pill");
-    if (!lp || !el || !lp.count) return;
-    const n = (v) => v.toLocaleString("ar-EG");
-    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
-    const days = Math.round((d0 - new Date(lp.date + "T00:00:00")) / 864e5);
-    const what = lp.count === 1 ? "شجرة واحدة" : lp.count === 2 ? "شجرتان" : n(lp.count) + (lp.count <= 10 ? " أشجار" : " شجرة");
-    el.innerHTML = '<i class="live-dot"></i><span></span>';
-    el.lastChild.textContent = days <= 0 ? "زُرعت اليوم " + what : days === 1 ? "آخر زراعة أمس: " + what : "آخر زراعة قبل " + n(days) + " يوم: " + what;
-    el.hidden = false;
-  })();
-  /* أرقام الأثر: تُقرأ من data.js، والعدّاد يشغّله main.js عبر data-count */
+  /* آخر زراعة + أرقام الأثر: من الداتابيز (GB.statsReady). لو ما رجعت بيانات نخفي الشارة ونعرض ٠ بدل أرقام وهمية. */
   (function () {
     const GB = window.GB || {};
-    const vals = {
-      trees: (GB.trees || []).length,
-      colleges: (GB.colleges || []).length,
-      seedlings: typeof GB.seedlings === "number" ? GB.seedlings : 150, /* أضف seedlings: 150 في data.js لتغييره */
+    const n = (v) => v.toLocaleString("ar-EG");
+    const countUp = (el, to) => {
+      const run = () => {
+        const t0 = performance.now();
+        const step = (t) => { const p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("ar-EG"); if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      };
+      if (!("IntersectionObserver" in window)) { el.textContent = n(to); return; }
+      const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.2 });
+      io.observe(el);
     };
-    document.querySelectorAll("[data-stat]").forEach((el) => { el.dataset.count = vals[el.dataset.stat] || 0; });
     /* تطابق العدد والمعدود في العربية: 1 مفرد، 2 مثنى، 3–10 جمع، 11 وأكثر مفرد (13 شجرة، 8 أشجار) */
     const FORMS = {
       trees:     { one: "شجرة موثّقة",  two: "شجرتان موثّقتان",       few: "أشجار موثّقة",  many: "شجرة موثّقة" },
       colleges:  { one: "كلية مشاركة",  two: "كليتان مشاركتان",       few: "كليات مشاركة",  many: "كلية مشاركة" },
       seedlings: { one: "شتلة جاهزة للزراعة", two: "شتلتان جاهزتان للزراعة", few: "شتلات جاهزة للزراعة", many: "شتلة جاهزة للزراعة" },
     };
-    document.querySelectorAll("[data-stat-label]").forEach((el) => {
-      const f = FORMS[el.dataset.statLabel], v = vals[el.dataset.statLabel] || 0;
-      if (!f) return;
-      el.textContent = v === 2 ? f.two : v >= 3 && v <= 10 ? f.few : v === 1 || v === 0 ? f.one : f.many;
+    const label = (key, v) => {
+      const f = FORMS[key]; if (!f) return;
+      document.querySelectorAll('[data-stat-label="' + key + '"]').forEach((el) => {
+        el.textContent = v === 2 ? f.two : v >= 3 && v <= 10 ? f.few : v === 1 || v === 0 ? f.one : f.many;
+      });
+    };
+    document.querySelectorAll("[data-stat]").forEach((el) => { el.textContent = n(0); });
+    ["trees", "colleges", "seedlings"].forEach((k) => label(k, 0));
+
+    (GB.statsReady || Promise.resolve(null)).then((st) => {
+      const vals = {
+        trees: st ? st.trees : 0,
+        colleges: st ? st.colleges : 0,
+        seedlings: typeof GB.seedlings === "number" ? GB.seedlings : 150, /* رقم تحدده الإدارة: أضف seedlings في data.js لتغييره */
+      };
+      document.querySelectorAll("[data-stat]").forEach((el) => { const v = vals[el.dataset.stat] || 0; label(el.dataset.stat, v); countUp(el, v); });
+
+      const lp = GB.lastPlanting, el = document.getElementById("today-pill");
+      if (!lp || !el || !lp.count) return;
+      const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+      const days = Math.round((d0 - new Date(lp.date + "T00:00:00")) / 864e5);
+      const what = lp.count === 1 ? "شجرة واحدة" : lp.count === 2 ? "شجرتان" : n(lp.count) + (lp.count <= 10 ? " أشجار" : " شجرة");
+      el.innerHTML = '<i class="live-dot"></i><span></span>';
+      el.lastChild.textContent = days <= 0 ? "زُرعت اليوم " + what : days === 1 ? "آخر زراعة أمس: " + what : "آخر زراعة قبل " + n(days) + " يوم: " + what;
+      el.hidden = false;
     });
   })();
 
