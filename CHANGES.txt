@@ -1,0 +1,22 @@
+FILES TO ADD / REPLACE (copy over the repo, same paths):
+  colleges.html                  -> now links css/championship.css (+ favicon)
+  css/championship.css           -> her stylesheet, renamed (was css/style.css)
+  assets/championship-tree.webp  -> missing image
+  assets/bahri-gate.webp         -> missing image
+  map.html                       -> friend's original (Poppins font + css/map-css/Base.css)
+  js/map-js/README.md            -> friend's original
+
+FILES TO DELETE (dead copies, nothing references them after map.html is restored):
+  css/map-css/base.css           (lowercase duplicate of Base.css - breaks on Windows/Git)
+  css/map-css/components/more-options.css
+  css/map-css/components/tree-sheet.css
+  css/map-css/forms/            (whole folder)
+  css/map-css/trees/            (whole folder)
+  js/map-js/ui/adopt-sheet.js
+  js/map-js/ui/report-sheet.js
+  js/map-js/ui/tree-sheet.js
+
+DO NOT TOUCH / DO NOT REPLACE:
+  css/style.css   (site style - her standalone style.css must never replace it)
+  js/map-js/api.js and config.js (keep new Supabase URL/key, new tables, 18 species)
+  js/colleges.js  (already identical to hers)
