@@ -1,63 +1,154 @@
-/* لوحة صدارة الكليات: تُحسب من data.js (عدد الأشجار لكل كلية) */
-(function () {
-  const { colleges, trees } = window.GB;
-  const rows = colleges
-    .map((c) => ({ ...c, total: trees.filter((t) => t.college === c.id).length, doc: trees.filter((t) => t.college === c.id && t.status === "documented").length }))
-    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "ar"));
-  const max = Math.max(...rows.map((r) => r.total), 1);
-  const n = (v) => v.toLocaleString("ar-EG");
-  const set = (id, v) => (document.getElementById(id).textContent = n(v));
-  set("sum-colleges", rows.length);
-  set("sum-trees", trees.length);
-  set("sum-doc", trees.filter((t) => t.status === "documented").length);
+/* Green Bahri Championship
+   Data-first renderer: consumes the existing window.GB object when supplied.
+   No fictional colleges, student names, scores, trees or mission points are created here.
+*/
+(() => {
+  'use strict';
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const fmt = value => Number(value || 0).toLocaleString('en-US');
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const source = window.GB || {};
+  const approved = item => String(item?.status || '').toLowerCase() === 'approved' || String(item?.status || '').toLowerCase() === 'documented';
+  const collegeId = item => item.collegeId ?? item.college_id ?? item.college;
+  const contributionRows = Array.isArray(source.contributions) ? source.contributions.filter(approved) : [];
+  const treesSource = Array.isArray(source.trees) ? source.trees.filter(approved) : [];
+  const collegesSource = Array.isArray(source.colleges) ? source.colleges : [];
+  const missionSource = Array.isArray(source.missions) ? source.missions : (Array.isArray(source.tasks) ? source.tasks : []);
+  const studentsSource = Array.isArray(source.students) ? source.students : [];
 
-  const CROWN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18 2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11H3Zm0 2h18v2H3v-2Z"/></svg>';
-  rows.forEach((r) => (r.rank = 1 + rows.filter((x) => x.total > r.total).length)); // التعادل = نفس المركز
-  const top = rows.slice(0, 3);
-  /* ترتيب العرض: الثاني، الأول، الثالث */
-  const order = [top[1], top[0], top[2]].filter(Boolean);
-  const podium = document.getElementById("podium");
-  order.forEach((r) => {
-    const place = r.rank;
-    const el = document.createElement("div");
-    el.className = "pod pod-" + place;
-    el.innerHTML = `${place === 1 ? '<span class="pod-crown">' + CROWN + "</span>" : ""}
-      <span class="pod-name"></span>
-      <strong class="pod-num" data-to="${r.total}">0</strong><small>شجرة</small>
-      <div class="pod-step"><b>${n(place)}</b></div>`;
-    el.querySelector(".pod-name").textContent = r.name;
-    el.style.setProperty("--h", Math.max(28, Math.round((r.total / max) * 100)) + "%");
-    podium.appendChild(el);
+  const isContributionMode = contributionRows.length > 0 || Array.isArray(source.contributions);
+  const getId = c => String(c.id ?? c.college_id ?? c.name);
+  const nameById = new Map(collegesSource.map(c => [String(c.id), c.name]));
+  const metrics = new Map();
+  collegesSource.forEach(c => metrics.set(getId(c), {college:c, points:0, trees:0, students:new Set(), contributions:0}));
+
+  // Approved records only. Deduplicate by stable record id to prevent double counting.
+  const records = isContributionMode ? contributionRows : treesSource;
+  const seen = new Set();
+  records.forEach(record => {
+    const key = record.id != null ? String(record.id) : null;
+    if (key && seen.has(key)) return;
+    if (key) seen.add(key);
+    const id = String(collegeId(record) ?? '');
+    if (!metrics.has(id)) return;
+    const row = metrics.get(id);
+    const treeCount = Number(record.treesPlanted ?? record.trees_planted ?? (isContributionMode ? 0 : 1)) || 0;
+    row.trees += treeCount;
+    row.contributions += 1;
+    const people = Number(record.studentsParticipated ?? record.students_participated ?? 0) || 0;
+    row.studentsCount = (row.studentsCount || 0) + people;
+    if (record.studentId || record.student_id) row.students.add(String(record.studentId ?? record.student_id));
+    row.points += Number(record.points ?? record.score ?? 0) || 0;
   });
 
-  const board = document.getElementById("board");
-  rows.forEach((r, i) => {
-    const li = document.createElement("li");
-    li.className = "row" + (r.rank === 1 ? " is-first" : "");
-    const above = rows.filter((x) => x.total > r.total).map((x) => x.total);
-    const ahead = above.length ? Math.min(...above) - r.total : 0;
-    const gap = r.rank === 1 ? "في الصدارة، حافظوا عليها!" : "تبعد " + (ahead === 1 ? "شجرة واحدة" : ahead === 2 ? "شجرتين" : n(ahead) + (ahead <= 10 ? " أشجار" : " شجرة")) + " عن المركز الأعلى";
-    li.innerHTML = `<span class="rank">${n(r.rank)}</span>
-      <div class="row-main"><div class="row-top"><h3></h3><strong data-to="${r.total}">0</strong></div>
-      <div class="bar" role="img" aria-label="نسبة المساهمة"><i data-w="${Math.round((r.total / max) * 100)}"></i></div>
-      <small></small></div>`;
-    li.querySelector("h3").textContent = r.name;
-    li.querySelector("small").textContent = gap + " · " + n(r.doc) + " موثّقة";
-    board.appendChild(li);
+  const rows = [...metrics.values()].map(row => ({...row, studentsCount: Math.max(row.studentsCount || 0, row.students.size)}));
+  rows.sort((a,b) => b.points-a.points || b.trees-a.trees || b.studentsCount-a.studentsCount || String(a.college.name).localeCompare(String(b.college.name),'ar'));
+  const participating = rows.filter(r => r.contributions > 0);
+  const totalTrees = rows.reduce((sum,r)=>sum+r.trees,0);
+  const totalStudents = rows.reduce((sum,r)=>sum+r.studentsCount,0);
+  const maxMissionPoints = missionSource.reduce((max,m)=>Math.max(max,Number(m.points ?? m.maxPoints ?? m.max_points ?? 0)||0),0);
+  const maxPointTaskExists = missionSource.some(m => Number(m.points ?? m.maxPoints ?? m.max_points) === 50);
+
+  // Stats
+  const collegeStat = $('.stat-main .counter');
+  if (collegeStat) collegeStat.dataset.chCount = '16'; // fixed competition configuration supplied by the project brief
+  const studentStat = $$('.stats .counter')[1];
+  if (studentStat) studentStat.dataset.chCount = fmt(totalStudents);
+  const maxEl = $('#max-points');
+  if (maxEl) maxEl.textContent = maxPointTaskExists ? fmt(50) : (maxMissionPoints ? fmt(maxMissionPoints) : '—');
+  const caption = $('#points-caption');
+  if (caption) caption.textContent = maxPointTaskExists ? 'أعلى قيمة معتمدة في إعدادات المهام' : 'لا توجد قيمة مؤكدة في إعدادات المهام';
+  const status = $('#data-status');
+  if (status) status.textContent = collegesSource.length ? `تم تحميل ${fmt(collegesSource.length)} كلية من بيانات المشروع؛ الإحصائيات تعتمد على السجلات المعتمدة.` : 'لم يتم العثور على بيانات الكليات في هذه النسخة؛ لن نعرض أسماء أو نتائج افتراضية.';
+
+  // Mission points are rendered only when a matching real mission record exists.
+  const missionAliases = {plant:['plant','planting','ازرع ووثق'],water:['water','channel','stream','مجرى'],camera:['camera','photo','photography','عدسة'],video:['video','awareness','فيديو']};
+  const missionKey = m => String(m.id ?? m.slug ?? m.key ?? m.title ?? m.name ?? '').toLowerCase();
+  $$('[data-task-points]').forEach(el => {
+    const key = el.dataset.taskPoints;
+    const match = missionSource.find(m => missionAliases[key].some(alias => missionKey(m).includes(alias)));
+    if (match) el.textContent = `${fmt(match.points ?? match.maxPoints ?? match.max_points ?? 0)} نقطة`;
   });
 
-  /* حركة: تعبئة الأشرطة والعدّ التصاعدي لما تظهر اللوحة */
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function count(el) {
-    const to = +el.dataset.to; if (reduce || !to) { el.textContent = n(to); return; }
-    const t0 = performance.now(), d = 1100;
-    (function step(t) { const p = Math.min(1, (t - t0) / d); el.textContent = n(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); })(t0);
+  // Empty podium until actual scored participation exists.
+  const podium = $('#podium');
+  if (participating.some(r => r.points > 0 || r.trees > 0)) {
+    const podiumRows = [participating[1], participating[0], participating[2]];
+    const medals = {1:'gold',2:'silver',3:'bronze'};
+    podium.innerHTML = podiumRows.map((r,i) => {
+      if (!r) return '';
+      const rank = [2,1,3][i];
+      return `<article class="pod-place ${rank===1?'first':rank===2?'second':'third'}"><div class="medal ${medals[rank]}"><span>${rank===1?'★':rank===2?'Ⅱ':'Ⅲ'}</span></div><small>المركز ${rank===1?'الأول':rank===2?'الثاني':'الثالث'}</small><b>${safe(r.college.name)}</b><p>${fmt(r.trees)} شجرة · ${fmt(r.studentsCount)} طالب</p><strong>${fmt(r.points)} نقطة</strong><div class="ch-pod-step">0${rank}</div></article>`;
+    }).join('');
   }
-  function play(root) {
-    root.querySelectorAll("[data-to]").forEach(count);
-    root.querySelectorAll("[data-w]").forEach((b) => (b.style.width = b.dataset.w + "%"));
-    root.classList.add("is-in");
+
+  // Ranking shows only the college records actually supplied by administration.
+  const ranking = $('#ranking');
+  if (ranking && collegesSource.length) {
+    ranking.innerHTML = rows.map((r,index) => {
+      const rank = index+1;
+      const statusText = r.contributions ? 'لديها مساهمة معتمدة' : 'لم تشارك بعد';
+      const competition = r.college.is_competing === false || r.college.isCompeting === false ? 'خارج المنافسة' : 'ضمن المنافسة';
+      return `<article class="rank-row"><span class="rank-no">${fmt(rank)}</span><div class="rank-info"><div class="rank-title"><b>${safe(r.college.name)}</b><span class="competition-state">${competition}</span></div><div class="rank-details"><span>${fmt(r.points)} نقطة</span><span>${fmt(r.trees)} شجرة</span><span>${fmt(r.studentsCount)} طالب</span><span class="participation ${r.contributions?'has-contribution':''}">${statusText}</span></div></div><span class="rank-state">${r.contributions?'●':'○'}</span></article>`;
+    }).join('');
   }
-  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), { threshold: 0.25 }) : null;
-  [podium, board].forEach((r) => (io ? io.observe(r) : play(r)));
+
+  // Top creators are derived only from supplied, approved student records.
+  const approvedStudents = studentsSource.filter(approved);
+  const creators = $('#creators');
+  if (creators && approvedStudents.length) {
+    const unique = new Map();
+    approvedStudents.forEach(s => {
+      const id = String(s.id ?? s.studentId ?? s.student_id ?? s.name ?? '');
+      const entry = unique.get(id) || {name:s.name ?? s.studentName ?? 'طالب', college:s.collegeName ?? nameById.get(String(s.collegeId ?? s.college_id)) ?? '—', points:0, count:0};
+      entry.points += Number(s.points ?? s.score ?? 0)||0; entry.count += Number(s.contributionsCount ?? s.contributions_count ?? 1)||1; unique.set(id,entry);
+    });
+    const top = [...unique.values()].sort((a,b)=>b.points-a.points || b.count-a.count).slice(0,6);
+    if (top.length) creators.innerHTML = top.map((s,i)=>`<article class="creator-card ${i===0?'creator-first':''}"><span class="creator-rank">${fmt(i+1)}</span><b>${safe(s.name)}</b><small>${safe(s.college)}</small><strong>${fmt(s.points)} <small>نقطة</small></strong></article>`).join('');
+  }
+
+  // Collective impact counters
+  const impactCounters = $$('.impact-metrics .counter');
+  [totalTrees,totalStudents,participating.length].forEach((value,i)=>{if(impactCounters[i])impactCounters[i].dataset.chCount=fmt(value)});
+
+  // Motion system: scroll reveal + counters + stagger; respect reduced motion.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animateCounter = el => {
+    const target = Number(String(el.dataset.chCount || '0').replace(/,/g,'')) || 0;
+    if (reduced || target === 0) { el.textContent = fmt(target); return; }
+    const start = performance.now(), duration = 1250;
+    const tick = now => { const p=Math.min(1,(now-start)/duration); const eased=1-Math.pow(1-p,3); el.textContent=fmt(Math.round(target*eased)); if(p<1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const reveal = el => { el.classList.add('is-visible'); $$('.counter',el).forEach(animateCounter); };
+  const revealEls = $$('.ch-reveal');
+  if ('IntersectionObserver' in window && !reduced) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){reveal(entry.target);observer.unobserve(entry.target);}}),{threshold:.12});
+    revealEls.forEach(el=>observer.observe(el));
+  } else revealEls.forEach(reveal);
+  // Hero counters are visible without waiting for scroll.
+  $$('.stats .counter').forEach(animateCounter);
+
+  // Very subtle hero-tree parallax; disabled for reduced-motion preferences.
+  const hero = $('.ch-hero');
+  const treeStage = $('.tree-stage');
+  if (hero && treeStage && !reduced) {
+    let parallaxQueued = false;
+    const updateHeroParallax = () => {
+      const rect = hero.getBoundingClientRect();
+      const offset = Math.max(-12, Math.min(12, -rect.top * 0.035));
+      treeStage.style.setProperty('--hero-parallax', `${offset.toFixed(1)}px`);
+      parallaxQueued = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!parallaxQueued) {
+        parallaxQueued = true;
+        requestAnimationFrame(updateHeroParallax);
+      }
+    }, {passive:true});
+    updateHeroParallax();
+  }
+
+  if (reduced) document.documentElement.classList.add('reduce-motion');
 })();

@@ -1,0 +1,122 @@
+/* =========================================================
+   Green Bahri — trees-v4.css  (ازرع أثر — المرحلة 4)
+   الأشجار المسجلة: فلاتر أنظف، كروت أوضح، وحالة «لا توجد نتائج».
+   يُحمَّل بعد trees-v3.css.
+   ========================================================= */
+
+/* ---------- شريط الفلاتر ---------- */
+.section-alt .rf {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: .6rem; margin-bottom: .9rem;
+  border-radius: 1.4rem; background: #fff; border: 1px solid #dfe9dd;
+  box-shadow: 0 14px 34px -22px rgba(23, 63, 48, .5);
+}
+.rf-search { grid-column: 1 / -1; position: relative; display: block; margin: 0; }
+.rf-search svg {
+  position: absolute; inset-inline-start: 1rem; top: 50%; width: 1.2rem; height: 1.2rem; transform: translateY(-50%);
+  fill: none; stroke: var(--color-primary); stroke-width: 2; stroke-linecap: round; pointer-events: none;
+}
+.section-alt .rf input, .section-alt .rf select {
+  width: 100%; min-height: 3rem; padding: .7rem 1rem; border-radius: .95rem; font: inherit; font-weight: 700;
+  color: var(--color-text); background: var(--color-cream); border: 1px solid transparent;
+}
+.section-alt .rf-search input { padding-inline-start: 2.9rem; }
+.section-alt .rf input:focus, .section-alt .rf select:focus { outline: 2px solid var(--color-primary); background: #fff; }
+.rf-status { grid-column: 1 / -1; display: flex; gap: .3rem; padding: .25rem; border-radius: .95rem; background: var(--color-cream); }
+.rf-chip {
+  flex: 1; min-height: 2.5rem; padding: 0 1rem; border: 0; border-radius: .75rem; cursor: pointer;
+  font: inherit; font-weight: 800; color: #5b6b61; background: transparent; transition: background .25s ease, color .25s ease;
+}
+.rf-chip:hover { color: var(--color-dark); }
+.rf-chip.is-on { color: #fff; background: var(--color-primary); }
+.rf-chip:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+@media (min-width: 900px) {
+  .section-alt .rf { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .rf-search { grid-column: auto; }
+  .rf-status { grid-column: auto; }
+}
+.rf-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.2rem; margin-bottom: 1rem; }
+.rf-row .tree-count { margin: 0; font-weight: 800; }
+.rf-reset { border: 0; background: none; cursor: pointer; font: inherit; font-weight: 800; color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
+.rf-reset[hidden] { display: none; }
+
+/* ---------- كروت الأشجار ---------- */
+.section-alt .tree { padding: 1.2rem 1.1rem 1rem; }
+.section-alt .tree::before { display: none; }
+/* شريط جانبي يدل على الحالة */
+.section-alt .tree { --st: var(--color-natural); box-shadow: inset -5px 0 0 var(--st), 0 8px 22px -14px rgba(23, 63, 48, .35); }
+.section-alt .tree.is-documented { --st: var(--color-primary); }
+.section-alt .tree.is-planted { --st: #c9a24a; }
+.section-alt .tree-meta { list-style: none; padding: 0; margin: 0 0 .8rem; display: grid; gap: .45rem; }
+.section-alt .tree-meta li { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+.section-alt .tree-meta svg { flex: none; width: 1.05rem; height: 1.05rem; color: var(--color-primary); }
+.section-alt .tree-meta span { min-width: 0; overflow-wrap: anywhere; }
+.section-alt .tree-id { font-variant-numeric: tabular-nums; }
+.section-alt .badge-planted { background: #f6ecd0; color: #7a5a12; }
+.section-alt .badge-documented { background: var(--color-primary); color: #fff; }
+@media (hover: hover) { .section-alt .tree:hover { transform: translateY(-3px); } }
+@media (max-width: 639px) {
+  .section-alt .tree { aspect-ratio: auto; min-height: 0; padding: .9rem .8rem .7rem; }
+  .section-alt .tree-meta { gap: .35rem; }
+  .section-alt .tree-meta svg { width: .9rem; height: .9rem; }
+}
+
+/* ---------- لا توجد نتائج ---------- */
+.rf-empty {
+  display: grid; justify-items: center; gap: .5rem; padding: 2.6rem 1.2rem; text-align: center;
+  border-radius: 1.6rem; border: 2px dashed #c9d9c8; background: rgba(255, 255, 255, .6);
+}
+.rf-empty[hidden] { display: none; }
+.rf-empty svg {
+  width: 4rem; height: 4rem; padding: 1rem; border-radius: 50%; fill: none; stroke: var(--color-primary);
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; background: var(--color-bg-green);
+}
+.rf-empty h3 { margin: .4rem 0 0; font-size: 1.3rem; color: var(--color-dark); }
+.rf-empty p { margin: 0; max-width: 28rem; color: #5b6b61; }
+.rf-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: .8rem; }
+.rf-empty-actions .btn:not(.btn-primary) { color: var(--color-primary); background: #fff; border: 1px solid #c9d9c8; }
+
+/* ---------- الوضع الليلي ---------- */
+[data-theme="dark"] .section-alt .rf { background: rgba(255, 255, 255, .06); border-color: rgba(164, 195, 162, .22); box-shadow: none; }
+[data-theme="dark"] .section-alt .rf input, [data-theme="dark"] .section-alt .rf select { color: #f8f6f0; background: rgba(255, 255, 255, .08); }
+[data-theme="dark"] .section-alt .rf input:focus, [data-theme="dark"] .section-alt .rf select:focus { background: rgba(255, 255, 255, .14); outline-color: #8ff0ab; }
+[data-theme="dark"] .rf-search svg { stroke: #8ff0ab; }
+[data-theme="dark"] .rf-status { background: rgba(255, 255, 255, .08); }
+[data-theme="dark"] .rf-chip { color: rgba(248, 246, 240, .75); }
+[data-theme="dark"] .rf-chip.is-on { color: #0f2a20; background: linear-gradient(135deg, #c4f7d1, #78d99a); }
+[data-theme="dark"] .section-alt .tree-count, [data-theme="dark"] .rf-empty p { color: rgba(248, 246, 240, .75); }
+[data-theme="dark"] .rf-reset { color: #8ff0ab; }
+[data-theme="dark"] .section-alt .tree-meta svg { color: #8ff0ab; }
+[data-theme="dark"] .section-alt .tree.is-documented { --st: #8ff0ab; }
+[data-theme="dark"] .rf-empty { background: rgba(255, 255, 255, .04); border-color: rgba(164, 195, 162, .3); }
+[data-theme="dark"] .rf-empty h3 { color: #f8f6f0; }
+[data-theme="dark"] .rf-empty svg { stroke: #8ff0ab; background: rgba(143, 240, 171, .12); }
+[data-theme="dark"] .rf-empty-actions .btn:not(.btn-primary) { color: #f8f6f0; background: transparent; border-color: rgba(164, 195, 162, .4); }
+[data-theme="dark"] .section-alt .tree-meta { color: rgba(248, 246, 240, .88); }
+[data-theme="dark"] .section-alt .tree-id { color: rgba(248, 246, 240, .6); border-color: rgba(164, 195, 162, .22); }
+[data-theme="dark"] .section-alt .tree .card-icon { background: rgba(143, 240, 171, .14); color: #8ff0ab; }
+
+/* ---------- لمسات أخيرة (المرحلة 5) ---------- */
+#donate, #college-participation { scroll-margin-top: 5rem; }          /* الرابط لا يختبئ تحت شريط التنقل */
+.th-cue:focus-visible, .rf-reset:focus-visible, .rf-empty .btn:focus-visible { outline: 3px solid #8ff0ab; outline-offset: 3px; }
+.section-alt .tree, .cc-card { -webkit-tap-highlight-color: transparent; }
+.rf-chip, .section-alt .rf select { touch-action: manipulation; }
+
+/* ---------- كرت الشجرة بصورة نوعها باهتة في الخلفية ---------- */
+.section-alt .tree { min-height: 12.5rem; gap: .15rem; isolation: isolate; }
+.section-alt .tree > * { position: relative; z-index: 1; }
+.section-alt .tree .tree-photo {
+  position: absolute; inset: 0; z-index: 0; display: grid; place-items: center;
+  background-size: cover; background-position: center; opacity: .2; filter: saturate(.9);
+  -webkit-mask-image: linear-gradient(to left, #000 35%, rgba(0, 0, 0, .45)); mask-image: linear-gradient(to left, #000 35%, rgba(0, 0, 0, .45));
+  transition: opacity .35s ease, transform .6s var(--ease);
+}
+.section-alt .tree:not(.has-photo) .tree-photo { opacity: .12; color: var(--color-primary); }
+.section-alt .tree:not(.has-photo) .tree-photo svg { width: 55%; height: 55%; }
+@media (hover: hover) { .section-alt .tree:hover .tree-photo { opacity: .32; transform: scale(1.05); } }
+.section-alt .tree .badge { align-self: flex-start; margin-bottom: .8rem; padding: .3rem .9rem; font-size: .85rem; font-weight: 900; }
+.section-alt .tree h3 { font-size: 1.35rem; }
+[data-theme="dark"] .section-alt .tree .tree-photo { opacity: .28; filter: saturate(.85) brightness(.85); }
+[data-theme="dark"] .section-alt .tree:not(.has-photo) .tree-photo { color: #8ff0ab; opacity: .12; }
+@media (max-width: 639px) { .section-alt .tree { min-height: 11rem; } .section-alt .tree .badge { margin-bottom: .55rem; font-size: .78rem; } .section-alt .tree h3 { font-size: 1.15rem; } }
+.section-alt .tree.has-photo .tree-meta, .section-alt .tree.has-photo .tree-id { color: #33443a; font-weight: 700; }
+[data-theme="dark"] .section-alt .tree.has-photo .tree-meta { color: #f8f6f0; }
