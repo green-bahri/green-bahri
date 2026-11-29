@@ -1,0 +1,10 @@
+/* =========================================================
+   tree-sheet-extras.css - تفاصيل إضافية داخل شيت الشجرة
+   يستند إلى sudmap (https://sudamap.pages.dev)
+   ========================================================= */
+
+.action-btn.report {
+  display: flex; background: #fff3cd; color: #856404; width: 100%;
+  justify-content: center; padding: 11px; font-size: 0.9rem;
+  border-radius: 30px; margin-bottom: 12px; flex-shrink: 0; border: none; cursor: pointer; font-family: inherit;
+}
