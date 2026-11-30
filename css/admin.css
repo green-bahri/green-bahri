@@ -1,8 +1,12 @@
 /* خط ثمانية — نفس خط الصفحة الرئيسية */
+@font-face { font-family: "Thmanyah"; src: url("../assets/fonts/Thmanyah-Regular.woff2") format("woff2"), url("../assets/fonts/Thmanyah-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Thmanyah"; src: url("../assets/fonts/Thmanyah-Medium.woff2") format("woff2"), url("../assets/fonts/Thmanyah-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Thmanyah"; src: url("../assets/fonts/Thmanyah-Bold.woff2") format("woff2"), url("../assets/fonts/Thmanyah-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Thmanyah"; src: url("../assets/fonts/Thmanyah-Black.woff2") format("woff2"), url("../assets/fonts/Thmanyah-Black.otf") format("opentype"); font-weight: 900; font-style: normal; font-display: swap; }
 :root { --g: #245c45; --d: #173f30; --l: #e8f1e9; --bg: #f8f6f0; --card: #fff; --line: #dfe5dc; --ink: #26352d; --mute: #718078; --red: #b3382c; }
 @media (prefers-color-scheme: dark) { :root { --g: #a4c3a2; --d: #e4efe2; --l: #1c2a22; --bg: #101712; --card: #17211b; --line: #2a3a31; --ink: #e6eee8; --mute: #94a69b; --red: #ff8a7c; } }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: "thmanyah", "Thmanyah", "IBM Plex Sans Arabic", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+body { margin: 0; font-family: "Thmanyah", "Tajawal", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
 [hidden] { display: none !important; }
 .ad-center { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
 .ad-card { width: min(22rem, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.4rem; }
