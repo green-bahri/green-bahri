@@ -1,13 +1,9 @@
-# ملاحظات النسخة (آخر تنظيف)
+# النسخة الموحدة
 
-- قاعدة البيانات: مشروع Supabase واحد (إعداداته في js/data.js). الصفحات تقرأ بالمفتاح العام والحماية من RLS.
-- صفحة الكليات (colleges.html + js/colleges.js): مربوطة بالداتابيز. الكليات من جدول colleges، والترتيب من view اسمه college_leaderboard.
-  - ازرع ووثّق ← participants + gallery-photos + gallery_photos + planting_submissions (pending)
-  - عدسة ← جولة lens مفتوحة + gallery_photos + competition_entries (pending)
-  - فيديو ← جولة video مفتوحة + competition_entries (يحتاج supabase/migrations/20261130_video_entries.sql)
-  - إحياء المجرى ← غير مربوطة بعد (تحتاج أعمدة جدول service_submissions)
-  - أبرز صُنّاع الأثر ← فارغ حتى يتوفر view عام للطلاب.
-- لا توجد بيانات تجريبية للكليات أو الأشجار في data.js بعد الآن.
-- الخط: Tajawal. لكل صفحة ملف CSS واحد: home / trees / gallery / colleges / map / admin / certificate، فوقها style.css المشترك وtheme-colors.css. كل ملف مقسّم بتعليقات `/* ===== اسم الجزء ===== */` بنفس ترتيب التحميل القديم. وكذلك gallery.js وadmin.js ملف واحد لكل صفحة.
-- مجلد assets/ (صور وفيديوهات) غير مضمّن هنا؛ انسخ assets-to-merge/ داخله (بوابة بحري + شجرة البطولة).
-- supabase/CHECK_DB.sql: فحص للقراءة فقط، شغّله في SQL Editor.
+- الأساس: آخر نسخة من الموقع (green-bahri.zip) المربوطة بقاعدة بيانات الموقع الأصلية (upxaghqmrdpxbfdsdpri).
+- من نسخة صاحب الخريطة (green-bahri-mu): `css/map-css/theme/theme-badges.css` (كان ناقصاً) و`theme-controls.css` (فيه مؤشر «غير متصل»).
+- اسم ملف الخريطة صار `css/map-css/Base.css` بحرف B كبير، مطابقاً لـ map.html (مهم على GitHub Pages).
+- أُزيلت ملفات خريطة قديمة غير مستخدمة (adopt-sheet, report-sheet, tree-sheet، وcss/map-css/trees وforms وmore-options وtree-sheet.css) لأن نسخة صاحب الخريطة لا تحتويها.
+- قائمة أنواع الخريطة (config.js): الـ18 نوعاً + «أخرى» فقط (أُزيلت acacia). الفتنة تُضاف لاحقاً.
+- الخط: Thmanyah أولاً ثم Tajawal بديلاً في كل الصفحات؛ أُزيل Poppins من كل مكان.
+- `supabase/CHECK_DB.sql`: فحص للقراءة فقط، شغّله في SQL Editor.
