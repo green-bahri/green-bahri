@@ -6,31 +6,47 @@
   <title>ازرع أثر | جرين بحري</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/trees.css">
+  <link rel="stylesheet" href="css/trees-v2.css">
+  <link rel="stylesheet" href="css/trees-v3.css">
+  <link rel="stylesheet" href="css/trees-v4.css">
+  <link rel="stylesheet" href="css/trees-v5.css">
   <script src="js/main.js" defer></script>
-  <script src="js/data.js" defer></script>
-  <script src="js/trees.js" defer></script>
+  <script src="js/data.js?v=3" defer></script>
+  <script src="js/trees.js?v=2" defer></script>
 </head>
-<body>
+<body class="has-hero">
   <div id="site-header"></div>
   <main>
-    <header class="page-head">
-      <div class="container">
-        <span class="eyebrow">ازرع أثر</span>
-        <h1>ازرع أثراً في جامعة بحري</h1>
-        <p>ساهم بشجرة تبقى أثراً. اختر النوع الذي تحبه، وتواصل معنا لنرتب الزراعة.</p>
+    <header class="th-hero">
+      <div class="th-bg" aria-hidden="true"></div>
+      <div class="container th-in">
+        <span class="th-eyebrow">ازرع أثر</span>
+        <h1>ازرع <em>أثراً</em> في جامعة بحري</h1>
+        <p>تخيّل جامعتك كما تحبها، واختر <strong>غرستك</strong>.</p>
+        <div class="th-last" id="th-last" hidden>
+          <small>آخر زراعة</small><b id="th-last-date"></b><span id="th-last-count"></span>
+        </div>
+        <a class="th-cue" href="#donate" aria-label="انزل لاختيار الشجرة"><span>اختر غرستك</span><i aria-hidden="true"></i></a>
       </div>
+      <div class="th-giant" dir="ltr" lang="en" aria-hidden="true"><span>PLANT IMPACT</span></div>
     </header>
     <section class="section donate" id="donate">
       <div class="container">
         <div class="card donate-card">
           <div class="section-head">
             <span class="eyebrow">ساهم بشجرة</span>
-            <h2>اختر الشجرة التي تحب أن تزرعها</h2>
+            <h2>اختر <em class="mark">الشجرة</em> التي تحب أن تزرعها</h2>
             <p>اضغط على النوع الذي يعجبك، ثم أرسل طلبك لنا على واتساب. أو سلّم شتلاتك مباشرة لمشتل كلية الزراعة – جامعة بحري.</p>
+            <p class="donate-now"><b>المطلوب حالياً:</b> التبرع بالشتلات فقط. وقت الزراعة يحضر الطلاب الشتلات من المشتل ويزرعونها.</p>
+          <ol class="donate-steps">
+              <li><b>1</b><span>اختر النبات</span></li>
+              <li><b>2</b><span>أرسل الطلب</span></li>
+              <li><b>3</b><span>نرتب الزراعة</span></li>
+            </ol>
           </div>
           <div class="sp-tabs" role="tablist" aria-label="نوع الشجرة">
             <button class="chip is-on" role="tab" type="button" data-kind="shade">أشجار الظل</button>
@@ -38,6 +54,7 @@
           </div>
           <div id="sp-grid" class="sp-grid"></div>
           <div class="pick-bar" id="pick-bar">
+            <img id="pick-img" class="pick-img" alt="" hidden>
             <label class="pick-name"><span>اسمك (اختياري)</span><input id="pick-name" type="text" maxlength="40" placeholder="ليُكتب في رسالتك وشهادتك"></label>
             <p id="pick-text" class="pick-text">لم تختر شجرة بعد</p>
             <a id="pick-go" class="btn btn-primary is-disabled" href="#" target="_blank" rel="noopener" aria-disabled="true">أرسل الطلب على واتساب</a>
@@ -46,22 +63,77 @@
         </div>
       </div>
     </section>
+    <!-- ===== مشاركة الكليات (المرحلة 3): مشتل في النص + الكليات على الجنبين + أثر الزراعة ===== -->
+    <div class="cc-dim" id="cc-dim" aria-hidden="true"></div>
+    <section class="section college-participation" id="college-participation">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">مشاركة الكليات</span>
+          <h2>كل كلية تزرع <em class="mark">أثراً</em></h2>
+          <p>من المشتل تبدأ الغرسة، وكل كلية تزرع جزءاً من الحملة.</p>
+        </div>
+        <div class="cc-stage">
+          <div class="cc-side" id="cp-right"></div>
+          <figure class="cc-nursery">
+            <div class="cc-halo" aria-hidden="true"></div>
+            <div class="cc-arch"><img src="assets/species/ficus-real.jpg" alt="غرسة في مشتل كلية الزراعة"></div>
+            <figcaption><b>المشتل</b><span>كلية الزراعة – جامعة بحري</span></figcaption>
+          </figure>
+          <div class="cc-side" id="cp-left"></div>
+        </div>
+        <p class="cc-all" style="text-align:center;margin:1.2rem 0 0"><a class="btn" href="colleges.html">شوف ترتيب كل الكليات ←</a></p>
+        <div class="cc-impact" id="cc-impact">
+          <div class="cc-impact-head">
+            <h3>ماذا لو زُرعت <output id="cc-count" for="cc-range">150</output> شجرة؟</h3>
+            <input id="cc-range" type="range" min="10" max="500" step="10" value="150" aria-label="عدد الأشجار">
+          </div>
+          <ul class="cc-impact-list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18c0-5 3-9 7-9s7 4 7 9M12 3v3M4.5 7.5l2 2M19.5 7.5l-2 2"/></svg><b id="cc-shade">0</b><span>متر مربع من الظل</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14ZM5 19c2-4 5-7 9-9"/></svg><b id="cc-co2">0</b><span>كجم ثاني أكسيد الكربون تمتصه في السنة</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h11a3 3 0 1 0-3-3M4 17h14a3 3 0 1 1-3 3M4 7h6"/></svg><b id="cc-o2">0</b><span>كجم أكسجين تطلقه في السنة</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.5a4 4 0 1 1-4 0V3a2 2 0 0 1 4 0Z"/></svg><b>٠٫٥ – ٥٫٨°</b><span>درجة مئوية أبرد في الهواء تحت الأشجار</span></li>
+          </ul>
+          <p class="cc-note">أرقام تقريبية لأشجار الظل الكبيرة الناضجة، والشتلات تحتاج سنوات لتصل لهذا الأثر. الكربون: ٢٢ كجم للشجرة (متوسط تقريبي، والمدى ١٠ – ٤٠ كجم، حسب وكالة البيئة الأوروبية وAmerican Forests). الأكسجين محسوب من معادلة البناء الضوئي. الظل: بافتراض تاج قطره ٨ أمتار. التبريد: نتائج دراسات على الأشجار الحضرية، ويختلف حسب كثافة التاج والمناخ.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-alt">
       <div class="container">
-        <div class="section-head"><h2>الأشجار المسجلة</h2><p>بمكانها وكليتها وتاريخ زراعتها.</p></div>
-        <div class="filters">
-          <input id="f-q" type="search" placeholder="ابحث باسم الشجرة أو رقمها" aria-label="بحث">
+        <div class="section-head"><h2>الأشجار <em class="mark">المسجلة</em></h2><p>بمكانها وكليتها وتاريخ زراعتها.</p></div>
+        <div class="camp" id="camp">
+          <div class="camp-top"><span>تقدّم الحملة</span><p><b id="camp-n">0</b> من <b id="camp-goal">150</b> شجرة مسجلة</p></div>
+          <div class="camp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="150" aria-label="تقدم الحملة"><i id="camp-fill"></i></div>
+        </div>
+        <div class="rf" role="search">
+          <label class="rf-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="f-q" type="search" placeholder="ابحث باسم الشجرة أو رقمها" aria-label="بحث"></label>
           <select id="f-area" aria-label="المنطقة"><option value="">كل المناطق</option></select>
           <select id="f-college" aria-label="الكلية"><option value="">كل الكليات</option></select>
-          <select id="f-status" aria-label="الحالة">
-            <option value="">كل الحالات</option>
-            <option value="planted">مزروعة</option>
-            <option value="documented">موثقة</option>
-          </select>
+          <div class="rf-status" role="group" aria-label="الحالة" hidden>
+            <button type="button" class="rf-chip is-on" data-status="">الكل</button>
+            <button type="button" class="rf-chip" data-status="planted">مزروعة</button>
+            <button type="button" class="rf-chip" data-status="documented">موثقة</button>
+          </div>
         </div>
-        <p id="tree-count" class="tree-count"></p>
+        <div class="rf-row"><p id="tree-count" class="tree-count" aria-live="polite"></p><button id="f-reset" class="rf-reset" type="button" hidden>مسح الفلاتر</button></div>
         <div id="tree-grid" class="tree-grid"></div>
-        <p id="tree-empty" class="tree-empty" hidden>لا توجد أشجار تطابق البحث.</p>
+        <div id="tree-empty" class="rf-empty" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <h3>ما في أشجار بهذه المواصفات</h3>
+          <p>جرّب اسماً آخر أو امسح الفلاتر. أو كن أنت أول من يزرع هنا.</p>
+          <div class="rf-empty-actions"><button type="button" class="btn btn-primary" id="empty-reset">مسح الفلاتر</button><a class="btn" href="#donate">اختر غرستك</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="th-cta">
+      <div class="container th-cta-in">
+        <h2>شجرتك تبدأ برسالة واحدة</h2>
+        <p>اختر النوع الذي يعجبك وأرسل طلبك، ونحن نرتب الزراعة معك.</p>
+        <div class="th-cta-actions">
+          <a class="btn btn-primary" id="cta-wa" href="#" target="_blank" rel="noopener">أرسل طلبك على واتساب</a>
+          <a class="btn th-cta-ghost" href="#donate">اختر غرستك</a>
+        </div>
+        <a class="th-cta-cert" href="certificate.html">بعد الزراعة تصلك شهادة زراعة باسمك</a>
       </div>
     </section>
   </main>

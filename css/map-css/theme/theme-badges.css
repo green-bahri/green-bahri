@@ -1,0 +1,67 @@
+/* =========================================================
+   theme-badges.css — شارات عدد الأشجار وتسميات المناطق على الخريطة
+   تستبدل أقسام ".tree-zone-label" و".tree-zone-count-marker" و".tz-count-badge" في integration.css
+   ========================================================= */
+
+/* حاوية الـ divIcon: flex مع centering يوسّط الشارة تماماً على نقطة الإحداثية
+   حتى لو كان iconSize صغيراً أو [0,0] (الفائض يتوزّع بالتساوي على الجهتين) */
+.tree-zone-count-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  background: transparent !important;
+  border: none !important;
+  pointer-events: none; /* لا تعترض النقر على المضلع */
+}
+
+.tz-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: none;
+  padding: 3px 9px;
+  min-height: 24px;
+  background: rgba(255, 255, 255, 0.97);
+  color: var(--color-dark);
+  border: 1px solid rgba(36, 92, 69, 0.22);
+  border-radius: 999px;
+  /* حلقة بيضاء خارجية + ظل داكن ناعم = مقروءة فوق صور الأقمار الصناعية */
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55),
+              0 3px 8px rgba(0, 0, 0, 0.28);
+  font-family: var(--font, "Thmanyah", "Tajawal", system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;       /* الرقم بجانب الأيقونة دون انعكاس */
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tz-count-badge svg {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 480px) {
+  .tz-count-badge { padding: 2px 7px; min-height: 22px; font-size: 11px; }
+  .tz-count-badge svg { width: 12px; height: 12px; }
+}
+
+/* كبسولة اسم المنطقة (تتناغم مع الشارة) */
+.tree-zone-label-inner {
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.97);
+  color: var(--color-dark);
+  border: 1px solid rgba(36, 92, 69, 0.16);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(0, 0, 0, 0.25);
+  font-family: var(--font, "Thmanyah", "Tajawal", system-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+}
+
