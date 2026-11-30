@@ -13,21 +13,26 @@
   <link rel="preload" as="image" href="assets/hero-desktop.webp" media="(min-width: 900px)" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css?v=12">
   <link rel="stylesheet" href="css/home.css?v=24">
+  <link rel="stylesheet" href="css/hero-names.css?v=1">
+  <link rel="stylesheet" href="css/grow-tree.css?v=1">
   <script src="js/main.js?v=3" defer></script>
   <script src="js/data.js?v=3" defer></script>
-  <script src="js/home.js?v=7" defer></script>
+  <script src="js/home.js?v=8" defer></script>
+  <script src="js/hero-names.js?v=1" defer></script>
+  <script src="js/grow-tree.js?v=1" defer></script>
 </head>
 <body class="has-hero">
   <div id="site-header"></div>
   <main>
     <section id="home" class="hero">
       <video class="hero-video" data-src="assets/hero.mp4" poster="assets/hero-poster.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="leaf-shade" aria-hidden="true"><i></i><i></i></div>
       <div class="hero-content">
         <div class="hero-card">
           <h1>لا شجرة تُنسى في <em class="hl">جامعة بحري</em></h1>
           <p>كل غرسة مُسجَّلة، وكل رعاية مُنسَّقة، وكل مشاركة محسوبة. ابدأ رحلتك مع <strong class="key">خضرة الجامعة</strong>.</p>
           <div class="hero-actions">
-            <a class="btn btn-white liquid-glass" data-liquid href="trees.html">ازرع أثر</a>
+            <a class="btn btn-white liquid-glass" data-liquid href="trees.html">احجز مكان شجرتك</a>
             <a class="btn btn-ghost liquid-glass" data-liquid href="#vision">رؤيتنا</a>
           </div>
         </div>
@@ -35,16 +40,17 @@
       <div class="hero-giant" dir="ltr" lang="en" aria-hidden="true"><span>GREEN BAHRI</span></div>
     </section>
 
-    <!-- المرحلة 1: شريط أرقام الأثر (الأرقام تُقرأ من js/data.js) -->
-    <section class="stats" aria-label="أرقام المبادرة">
-      <div class="container">
-        <div class="stats-grid reveal">
-          <div class="stat"><i class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-6"/><path d="M12 16a5 5 0 0 0 5-5c0-2-1.2-3.4-2.6-4.4A3.5 3.5 0 0 0 12 2a3.5 3.5 0 0 0-2.4 4.6C8.2 7.6 7 9 7 11a5 5 0 0 0 5 5Z"/></svg></i><b data-stat="trees">0</b><span data-stat-label="trees">شجرة موثّقة</span></div>
-          <div class="stat"><i class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></i><b data-stat="colleges">0</b><span data-stat-label="colleges">كليات مشاركة</span></div>
-          <div class="stat"><i class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9"/><path d="M12 13c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5Z"/></svg></i><b data-stat="seedlings">0</b><span data-stat-label="seedlings">شتلة جاهزة للزراعة</span></div>
-          <div id="today-pill" class="today-pill" hidden></div>
+    <!-- المرحلة 2: شجرة تكبر مع السكرول (الأرقام تُملأ من home.js) -->
+    <section class="grow" aria-label="أرقام المبادرة">
+      <div class="grow-stage">
+        <div class="grow-beats">
+          <div class="gb"><small class="k">البداية</small><b class="n" data-stat="seedlings">0</b><span class="lbl" data-stat-label="seedlings">شتلة تنتظر مكاناً</span><p>كل شجرة في جامعة بحري بدأت شتلة صغيرة في مشتل كلية الزراعة. هذه تنتظر من يعطيها اسماً ومكاناً.</p></div>
+          <div class="gb"><small class="k">الظل</small><b class="n" data-stat="trees">0</b><span class="lbl" data-stat-label="trees">شجرة موثّقة</span><div id="today-pill" class="today-pill" hidden></div><p>كل واحدة لها موقع على الخريطة وتاريخ زراعة، وليست رقماً في تقرير.</p></div>
+          <div class="gb"><small class="k">الاسم</small><b class="n" data-stat="colleges">0</b><span class="lbl" data-stat-label="colleges">كليات مشاركة</span><p>والمكان القادم باسمك أنت.</p><a class="btn btn-primary" href="trees.html">احجز مكان شجرتك</a></div>
         </div>
+        <div class="grow-tree"><canvas aria-label="شجرة تنمو من بذرة" role="img"></canvas><div class="gr-tag"><span>باسمك</span></div></div>
       </div>
+      <div class="grow-progress" aria-hidden="true"><i></i></div>
     </section>
 
     <section class="field-note section" aria-label="من أرض الجامعة">
@@ -74,8 +80,8 @@
           <h2>جامعة <em class="mark">تنبض بالحياة</em> دائماً</h2>
         </div>
         <div class="cards cards-2">
-          <div class="card reveal"><div class="card-icon liquid-glass" data-liquid aria-hidden="true"><span class="vi-emoji">🌱</span></div><h3>الرسالة</h3><p>توثيق جهود التشجير ومتابعة أثرها وتحويل كل مساهمة إلى إنجاز ملموس.</p></div>
-          <div class="card reveal"><div class="card-icon liquid-glass" data-liquid aria-hidden="true"><span class="vi-emoji">🎯</span></div><h3>الهدف</h3><p>تعزيز مشاركة الكليات وخلق تنافس إيجابي نحو جامعة أكثر اخضراراً.</p></div>
+          <div class="card reveal"><div class="card-icon liquid-glass" data-liquid aria-hidden="true"><img src="assets/leaf.png" alt="" width="26" height="26"></div><h3>الرسالة</h3><p>توثيق جهود التشجير ومتابعة أثرها وتحويل كل مساهمة إلى إنجاز ملموس.</p></div>
+          <div class="card reveal"><div class="card-icon liquid-glass" data-liquid aria-hidden="true"><img src="assets/leaf.png" alt="" width="26" height="26"></div><h3>الهدف</h3><p>تعزيز مشاركة الكليات وخلق تنافس إيجابي نحو جامعة أكثر اخضراراً.</p></div>
         </div>
       </div>
     </section>
