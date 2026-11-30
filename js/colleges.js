@@ -52,9 +52,9 @@
 
   // Stats
   const collegeStat = $('.stat-main .counter');
-  if (collegeStat) collegeStat.dataset.chCount = '16'; // fixed competition configuration supplied by the project brief
+  if (collegeStat) collegeStat.dataset.count = '16'; // fixed competition configuration supplied by the project brief
   const studentStat = $$('.stats .counter')[1];
-  if (studentStat) studentStat.dataset.chCount = fmt(totalStudents);
+  if (studentStat) studentStat.dataset.count = fmt(totalStudents);
   const maxEl = $('#max-points');
   if (maxEl) maxEl.textContent = maxPointTaskExists ? fmt(50) : (maxMissionPoints ? fmt(maxMissionPoints) : '—');
   const caption = $('#points-caption');
@@ -79,7 +79,7 @@
     podium.innerHTML = podiumRows.map((r,i) => {
       if (!r) return '';
       const rank = [2,1,3][i];
-      return `<article class="pod-place ${rank===1?'first':rank===2?'second':'third'}"><div class="medal ${medals[rank]}"><span>${rank===1?'★':rank===2?'Ⅱ':'Ⅲ'}</span></div><small>المركز ${rank===1?'الأول':rank===2?'الثاني':'الثالث'}</small><b>${safe(r.college.name)}</b><p>${fmt(r.trees)} شجرة · ${fmt(r.studentsCount)} طالب</p><strong>${fmt(r.points)} نقطة</strong><div class="ch-pod-step">0${rank}</div></article>`;
+      return `<article class="pod-place ${rank===1?'first':rank===2?'second':'third'}"><div class="medal ${medals[rank]}"><span>${rank===1?'★':rank===2?'Ⅱ':'Ⅲ'}</span></div><small>المركز ${rank===1?'الأول':rank===2?'الثاني':'الثالث'}</small><b>${safe(r.college.name)}</b><p>${fmt(r.trees)} شجرة · ${fmt(r.studentsCount)} طالب</p><strong>${fmt(r.points)} نقطة</strong><div class="pod-step">0${rank}</div></article>`;
     }).join('');
   }
 
@@ -110,19 +110,19 @@
 
   // Collective impact counters
   const impactCounters = $$('.impact-metrics .counter');
-  [totalTrees,totalStudents,participating.length].forEach((value,i)=>{if(impactCounters[i])impactCounters[i].dataset.chCount=fmt(value)});
+  [totalTrees,totalStudents,participating.length].forEach((value,i)=>{if(impactCounters[i])impactCounters[i].dataset.count=fmt(value)});
 
   // Motion system: scroll reveal + counters + stagger; respect reduced motion.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animateCounter = el => {
-    const target = Number(String(el.dataset.chCount || '0').replace(/,/g,'')) || 0;
+    const target = Number(String(el.dataset.count || '0').replace(/,/g,'')) || 0;
     if (reduced || target === 0) { el.textContent = fmt(target); return; }
     const start = performance.now(), duration = 1250;
     const tick = now => { const p=Math.min(1,(now-start)/duration); const eased=1-Math.pow(1-p,3); el.textContent=fmt(Math.round(target*eased)); if(p<1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   };
   const reveal = el => { el.classList.add('is-visible'); $$('.counter',el).forEach(animateCounter); };
-  const revealEls = $$('.ch-reveal');
+  const revealEls = $$('.reveal');
   if ('IntersectionObserver' in window && !reduced) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){reveal(entry.target);observer.unobserve(entry.target);}}),{threshold:.12});
     revealEls.forEach(el=>observer.observe(el));
@@ -131,7 +131,7 @@
   $$('.stats .counter').forEach(animateCounter);
 
   // Very subtle hero-tree parallax; disabled for reduced-motion preferences.
-  const hero = $('.ch-hero');
+  const hero = $('.hero');
   const treeStage = $('.tree-stage');
   if (hero && treeStage && !reduced) {
     let parallaxQueued = false;
