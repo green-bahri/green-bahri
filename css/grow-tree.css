@@ -1,29 +1,31 @@
 /* ===== المرحلة 2: شجرة تكبر مع السكرول (بديل شريط الأرقام) ===== */
-.grow{position:relative;height:320vh;background:var(--grow-bg,#e8f1e9);color:var(--grow-ink,#26352d)}
+.grow{position:relative;background:var(--grow-bg,#e8f1e9);color:var(--grow-ink,#26352d);padding:clamp(3.5rem,8vw,6rem) 0}
 [data-theme="dark"] .grow{--grow-bg:#0f2a20;--grow-ink:#e8f1e9}
-.grow-stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;max-width:var(--container,72rem);margin-inline:auto;padding:5rem 2rem 2rem;overflow:hidden}
-.grow-tree{position:relative;width:100%;height:min(80svh,42rem);justify-self:center}
+/* شاشة واحدة: الشجرة في جهة والأرقام الثلاثة في الجهة الأخرى (بدل القسم الطويل اللاصق) */
+.grow-stage{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);max-width:var(--container,72rem);margin-inline:auto;padding-inline:2rem}
+.grow-tree{position:relative;width:100%;height:min(70svh,36rem);justify-self:center}
 .grow-tree canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.grow-beats{position:relative;min-height:15rem}
-.gb{position:absolute;inset-inline:0;top:50%;translate:0 -50%;opacity:0;transform:translateY(1.2rem);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
-.gb.on{opacity:1;transform:none;pointer-events:auto}
-.gb small.k{display:block;font-size:.95rem;letter-spacing:.02em;color:#8b6347;margin-bottom:.6rem;font-weight:700}
-.gb b.n{display:block;font-size:clamp(3.4rem,9vw,6.5rem);line-height:1;font-weight:800;color:var(--grow-num,#245c45)}
+.grow-beats{position:relative;display:grid;gap:0}
+.gb{position:relative;padding:1.3rem 0 1.3rem 0;border-bottom:1px solid rgba(36,92,69,.14);opacity:0;transform:translateY(1rem);transition:opacity .7s ease,transform .7s ease}
+.gb:last-child{border-bottom:0}
+.gb.on{opacity:1;transform:none}
+.gb:nth-child(2){transition-delay:.15s}.gb:nth-child(3){transition-delay:.3s}
+[data-theme="dark"] .gb{border-color:rgba(232,241,233,.12)}
+.gb small.k{display:block;font-size:.85rem;letter-spacing:.02em;color:#8b6347;margin-bottom:.35rem;font-weight:700}
+[data-theme="dark"] .gb small.k{color:#c9a385}
+.gb b.n{display:inline-block;font-size:clamp(2.6rem,5.2vw,4.2rem);line-height:1;font-weight:800;color:var(--grow-num,#245c45);margin-inline-end:.6rem;vertical-align:baseline}
 [data-theme="dark"] .gb b.n{--grow-num:#c8e6b8}
-.gb .lbl{display:block;font-size:1.35rem;font-weight:700;margin:.4rem 0 .7rem}
-.gb p{margin:0 0 1.1rem;max-width:26rem;line-height:1.9;opacity:.85}
-.grow .today-pill{display:flex;width:fit-content;max-width:100%;gap:.5rem;align-items:center;margin:0 0 1.1rem;padding:.4rem .9rem;border-radius:99px;background:rgba(36,92,69,.1);font-size:.86rem}
+.gb .lbl{display:inline-block;font-size:1.2rem;font-weight:700;vertical-align:baseline}
+.gb p{margin:.45rem 0 0;max-width:28rem;line-height:1.8;opacity:.8;font-size:.97rem}
+.gb .btn{margin-top:1rem}
+.grow .today-pill{display:flex;width:fit-content;max-width:100%;gap:.5rem;align-items:center;margin:.6rem 0 0;padding:.35rem .85rem;border-radius:99px;background:rgba(36,92,69,.1);font-size:.85rem}
+[data-theme="dark"] .grow .today-pill{background:rgba(200,230,184,.1)}
 .grow .today-pill[hidden]{display:none}
-.grow-progress{position:absolute;inset-inline-start:1rem;top:50%;translate:0 -50%;width:3px;height:6rem;background:rgba(36,92,69,.18);border-radius:3px;overflow:hidden}
-.grow-progress i{display:block;width:100%;height:calc(var(--p,0)*100%);background:#245c45}
 @media (max-width:899px){
-  .grow{height:300vh}
-  .grow-stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:.2rem;padding:6.8rem 1.2rem 4.8rem;align-items:stretch}
-  .grow-tree{order:-1;height:100%;min-height:0}
-  .grow-beats{min-height:12.5rem}
-  .gb{top:0;translate:none}
-  .gb b.n{font-size:3.2rem}.gb .lbl{font-size:1.15rem}
-  .grow-progress{display:none}
+  .grow-stage{grid-template-columns:1fr;padding-inline:1.2rem;gap:.5rem}
+  .grow-tree{height:min(52svh,24rem)}
+  .gb{padding:1rem 0}
+  .gb b.n{font-size:2.6rem}.gb .lbl{font-size:1.08rem}
 }
 @media (prefers-reduced-motion:reduce){.gb,.grow-tree .gr-lf{transition:none}}
 
@@ -36,5 +38,3 @@
 @keyframes tag-swing{from{rotate:-7deg}to{rotate:7deg}}
 @media (prefers-reduced-motion:reduce){.gr-tag span{animation:none}}
 
-/* زر «ازرع أثر الآن» الثابت يختفي أثناء قسم الشجرة (فيه زر خاص به) */
-.in-grow .sticky-cta{display:none!important}
