@@ -427,3 +427,40 @@ body { font-size: var(--gb-readable-base); line-height: 1.75; }
   .points-dialog .points-table th, .points-dialog .points-table td { font-size: 12px; }
   .awards-section .award-card p { font-size: 12px; }
 }
+
+
+/* Final visual cleanup requested: Arabic-first labels, clear awards and points CTA */
+.eyebrow, .mission-no, .guide-kicker, .hero-bottom { display:none !important; }
+.hero-actions .button-light { border:2px solid #d8e7d6; box-shadow:0 10px 26px rgba(8,35,23,.22); cursor:pointer; font-size:18px; font-weight:900; padding:17px 26px; }
+.hero-actions .button-light:hover { background:#e4efdc; color:#173f30; transform:translateY(-2px); }
+.missions-heading .heading-actions { gap:12px; }
+.points-trigger { background:#245c45; color:#fff; border:2px solid #b8d1ae; border-radius:14px; padding:13px 21px; font-size:17px; font-weight:900; box-shadow:0 7px 18px rgba(23,63,48,.18); }
+.points-trigger:hover, .points-trigger:focus-visible { background:#8b6347; color:#fff; border-color:#8b6347; outline:3px solid #e8f1e9; outline-offset:2px; }
+.awards-section .award-card { align-items:center; }
+.awards-section .award-copy h3 { font-size:23px; line-height:1.5; color:#173f30; }
+.awards-section .award-copy p { font-size:17px; line-height:1.9; color:#344b3a; }
+.awards-section .award-copy small { font-size:15px; line-height:1.85; color:#5b6b61; }
+.awards-section .award-status { font-size:14px; font-weight:900; color:#8b6347; }
+.points-dialog h2 { font-size:29px; }
+.points-intro { font-size:17px; line-height:1.9; }
+.points-dialog .points-table th,.points-dialog .points-table td { font-size:15px; line-height:1.8; }
+.points-dialog .points-table td:first-child small { font-size:13px; }
+.points-dialog .points-note { font-size:15px; line-height:1.9; }
+@media(max-width:700px){
+ .hero-actions .button-light { font-size:16px; padding:14px 18px; }
+ .points-trigger { font-size:15px; padding:11px 15px; }
+ .awards-section .award-card h3 { font-size:18px; }
+ .awards-section .award-card p { font-size:14px; line-height:1.8; }
+ .awards-section .award-card small { font-size:13px; line-height:1.8; }
+ .awards-section .award-status { font-size:12px; }
+ .points-dialog h2 { font-size:24px; }
+ .points-intro { font-size:15px; }
+ .points-dialog .points-table th,.points-dialog .points-table td { font-size:12px; padding:9px 6px; }
+ .points-dialog .points-table td:first-child small { font-size:11px; }
+ .points-dialog .points-note { font-size:12px; }
+}
+@media(max-width:370px){
+ .awards-section .award-card p { font-size:13px; }
+ .awards-section .award-card small { font-size:12px; }
+ .points-trigger { font-size:13px; padding:9px 11px; }
+}
