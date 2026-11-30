@@ -550,33 +550,6 @@
 @media (min-width: 900px) { .hero-card p.hero-sub { font-size: 1.6rem; line-height: 1.5; max-width: none; } }
 @media (max-width: 899px) { .hero-card p.hero-sub { font-size: 1.15rem; } }
 
-
-/* 2026-11: بطاقة الأرقام تعبر حدّ الهيرو والقسم التالي دون شريط أبيض زائد */
-.stats {
-  margin-top: -3.4rem;
-  padding: 0;
-  position: relative;
-  z-index: 6;
-  background: transparent;
-}
-.stats-grid {
-  position: relative;
-  margin-inline: auto;
-  transform: translateY(0);
-}
-#vision.section {
-  padding-top: clamp(3.5rem, 6vw, 5.5rem);
-}
-@media (min-width: 900px) {
-  .stats { margin-top: -3.8rem; }
-  .stats-grid { max-width: 46rem; }
-}
-@media (max-width: 899px) {
-  .stats { margin-top: -2.7rem; }
-  .stats-grid { border-radius: 1rem; }
-  #vision.section { padding-top: 3.25rem; }
-}
-
 /* ---- فواصل ذهبية ومسافات متوازنة بين أقسام الصفحة الرئيسية ---- */
 #vision.vision,
 #explore.vision {
@@ -610,52 +583,4 @@
   #explore.vision { padding-top: 2.8rem; }
   #vision.vision .section-head,
   #explore.vision .section-head { margin-bottom: 1.65rem; }
-}
-
-/* 2026-11: وصل الهيرو بالرؤية دون أي شريط أبيض، مع إظهار بطاقة الأرقام دون حجب المحتوى */
-.stats {
-  /* نفس أجواء خلفية قسم الرؤية حتى لا يظهر لون الصفحة الأبيض خلف البطاقة */
-  background:
-    linear-gradient(rgba(3,30,14,.68), rgba(3,30,14,.72)),
-    url("../assets/forest.webp") center 48% / cover no-repeat;
-  margin-top: calc(var(--ov, 4.6rem) * -1);
-  margin-bottom: calc(var(--ov, 4.6rem) * -1);
-  padding: 0;
-}
-#vision.vision {
-  padding-top: 7.4rem;
-  padding-bottom: clamp(4rem, 6vw, 5.5rem);
-}
-#vision.vision .container { position: relative; z-index: 1; }
-
-@media (max-width: 899px) {
-  .stats {
-    --ov: 3.45rem;
-    background-position: center 52%;
-  }
-  .stats-grid {
-    width: min(100% - 2rem, 29rem);
-    padding: .72rem .25rem;
-    border-radius: .9rem;
-    gap: 0;
-  }
-  .stat { padding: .1rem .2rem; }
-  .stat-ico { width: 1.75rem; height: 1.75rem; margin-bottom: .35rem; }
-  .stat-ico svg { width: 1rem; height: 1rem; }
-  .stat b { font-size: 1.45rem; line-height: 1.1; }
-  .stat span { font-size: .68rem; line-height: 1.35; }
-  #vision.vision {
-    padding-top: 6.25rem;
-    padding-bottom: 4.25rem;
-  }
-  #vision.vision .section-head { margin-bottom: 2rem; }
-  #vision.vision .cards-2 { gap: .9rem; }
-  #vision.vision .cards-2 .card { padding: 1.1rem 1rem; }
-}
-
-@media (max-width: 380px) {
-  .stats-grid { width: calc(100% - 1.4rem); padding-inline: .1rem; }
-  .stat span { font-size: .63rem; }
-  .stat b { font-size: 1.3rem; }
-  .stat-ico { width: 1.55rem; height: 1.55rem; }
 }
