@@ -128,24 +128,26 @@
     if (tag) tag.classList.toggle("on", p >= CFG.tagAt);
   }
 
-  /* ---- السكرول: تقدّم مُنعَّم (lerp) + رسم عند الحاجة فقط ---- */
-  function progress() { const r = sec.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
-  function beat(p) { const i = p < 0.33 ? 0 : p < 0.7 ? 1 : 2; beats.forEach((b, k) => b.classList.toggle("on", k === i)); }
+  /* ---- النمو: يبدأ لما القسم يظهر، ويكتمل خلال ~٤.٥ ثانية (بدون سكرول طويل) ---- */
+  const DUR = 4500;
   size();
-  if (reduce) { sec.style.height = "auto"; draw(1, 0); beats.forEach((b) => { b.style.cssText = "position:static;opacity:1;transform:none;translate:none;margin-bottom:2rem"; }); if (tag) tag.classList.add("on"); addEventListener("resize", () => { size(); draw(1, 0); }); return; }
-  let target = progress(), cur = target, last = performance.now(), lastDraw = 0, raf = 0, visible = false;
-  function render(now) { sec.style.setProperty("--p", cur.toFixed(3)); beat(cur); draw(cur, now / 1000); lastDraw = now; }
+  beats.forEach((b) => b.classList.add("on"));
+  if (reduce) { draw(1, 0); if (tag) tag.classList.add("on"); addEventListener("resize", () => { size(); draw(1, 0); }); return; }
+  let cur = 0, t0 = 0, lastDraw = 0, raf = 0, visible = false;
+  function render(now) { sec.style.setProperty("--p", cur.toFixed(3)); draw(cur, now / 1000); lastDraw = now; }
   function tick(now) {
     raf = 0; if (!visible) return;
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; target = progress();
-    const d = target - cur; cur = Math.abs(d) < 0.0004 ? target : cur + d * (1 - Math.exp(-dt * 7));
-    const moving = cur !== target, alive = cur >= 0.45 || document.documentElement.getAttribute("data-theme") === "dark" && cur > 0.5;
-    if (moving || (alive && now - lastDraw > 33)) render(now);
-    if (moving || alive) raf = requestAnimationFrame(tick);
+    if (!t0) t0 = now;
+    const growing = cur < 1;
+    if (growing) cur = ease(clamp((now - t0) / DUR));
+    if (growing || now - lastDraw > 33) render(now); /* بعد الاكتمال: الأوراق تتمايل بهدوء */
+    raf = requestAnimationFrame(tick);
   }
-  function kick() { if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-  addEventListener("scroll", kick, { passive: true });
-  addEventListener("resize", () => { size(); target = progress(); cur = target; render(performance.now()); });
-  new IntersectionObserver((es) => { visible = es[0].isIntersecting; document.body.classList.toggle("in-grow", visible); if (visible) { target = progress(); cur = target; render(performance.now()); kick(); } }).observe(sec);
+  function kick() { if (visible && !raf) raf = requestAnimationFrame(tick); }
+  addEventListener("resize", () => { size(); render(performance.now()); });
+  new IntersectionObserver((es) => {
+    visible = es[0].isIntersecting;
+    if (visible) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  }, { threshold: 0.3 }).observe(sec);
   render(performance.now());
 })();
