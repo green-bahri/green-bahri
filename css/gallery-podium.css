@@ -1,0 +1,38 @@
+/* أول 3 فائزين داخل هيرو المعرض (فوق الفيديو): بطاقات زجاجية */
+.gx-podium { margin-top: 1.6rem; text-align: right; }
+.gx-podium-title {
+  display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1rem; padding: .45rem .95rem;
+  border-radius: 999px; font-size: .85rem; font-weight: 800; color: #f4e3b8;
+  background: rgba(9, 29, 20, .45); border: 1px solid rgba(215, 185, 130, .45);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.gx-podium .gxc-winners-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch; max-width: 56rem; }
+.gx-podium .gxc-winner-card {
+  display: flex; flex-direction: column; width: 100%; padding: 0; overflow: hidden; text-align: start; color: #fff; font: inherit; cursor: pointer;
+  border-radius: 1.1rem; background: rgba(9, 29, 20, .5); border: 1px solid rgba(255, 255, 255, .22);
+  backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .18);
+  transform: none; transition: transform .35s, box-shadow .35s, border-color .35s;
+}
+.gx-podium .gxc-winner-card:hover, .gx-podium .gxc-winner-card.rank-1:hover { transform: translateY(-5px); border-color: rgba(215, 185, 130, .7); }
+.gx-podium .gxc-winner-card.rank-1 { transform: none; border-color: rgba(215, 185, 130, .75); box-shadow: 0 22px 46px -22px rgba(0, 0, 0, .75), 0 0 0 1px rgba(215, 185, 130, .3), 0 0 36px rgba(215, 185, 130, .22); }
+.gx-podium .gxc-winner-photo { aspect-ratio: 16 / 10; background: #173f30; }
+.gx-podium .gxc-winner-photo::after { background: linear-gradient(0deg, rgba(8, 24, 15, .55), transparent 55%); }
+.gx-podium .gxc-rank { right: .7rem; bottom: .7rem; font-size: .74rem; padding: .38rem .7rem; background: rgba(244, 249, 244, .92); color: #173f30; border: 0; }
+.gx-podium .rank-1 .gxc-rank { background: #d7b982; color: #2b2210; }
+.gx-podium .gxc-winner-info { padding: .8rem .95rem 1rem; background: transparent; color: #fff; }
+.gx-podium .gxc-winner-info > small { display: none; }
+.gx-podium .gxc-winner-info h3 { margin: 0 0 .25rem; font-size: 1rem; color: #fff; line-height: 1.4; }
+.gx-podium .gxc-winner-info p { margin: 0; font-size: .8rem; font-weight: 700; color: rgba(255, 255, 255, .8); }
+.gx-podium .gxc-winner-info > span { display: none; }
+.gx-podium .gxc-state { margin: 0; padding: .9rem 1.1rem; border-radius: 1rem; font-size: .88rem; color: rgba(255, 255, 255, .85); background: rgba(9, 29, 20, .45); border: 1px dashed rgba(255, 255, 255, .3); grid-column: 1 / -1; }
+@media (max-width: 700px) {
+  .gx-podium { margin-top: 1.5rem; }
+  .gx-podium .gxc-winners-grid { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .gx-podium .gxc-winner-card.rank-1 { grid-column: 1 / -1; }
+  .gx-podium .gxc-winner-card.rank-1 .gxc-winner-photo { aspect-ratio: 16 / 9; }
+  .gx-podium .gxc-winner-photo { aspect-ratio: 1 / 1; }
+  .gx-podium .gxc-winner-info { padding: .6rem .7rem .75rem; }
+  .gx-podium .gxc-winner-info h3 { font-size: .86rem; }
+  .gx-podium .gxc-winner-info p { font-size: .7rem; }
+}

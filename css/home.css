@@ -144,24 +144,6 @@
   /* ورقة الزينة كانت تلمس النص في بطاقات الموبايل */
   .vision .card::before, #explore .card::before { display: none; }
 
-  /* فقرة مصورة من أرض الجامعة */
-  .field-note {
-    position: relative;
-    overflow: hidden;
-    background: #edf3e9;
-  }
-  [data-theme="dark"] .field-note { background: #102219; }
-  .field-note .container { display: grid; gap: 1.35rem; }
-  .field-note-copy .eyebrow { font-size: .75rem; letter-spacing: .08em; }
-  .field-note-copy h2 {
-    margin: .45rem 0 .65rem;
-    color: #1c4d38;
-    font-size: 1.85rem;
-    line-height: 1.28;
-  }
-  [data-theme="dark"] .field-note-copy h2 { color: #d8ead8; }
-  .field-note-copy p { max-width: 27rem; color: var(--text-soft); font-size: .94rem; line-height: 1.75; }
-
   /* روابط الأقسام: صور واضحة وبطاقات مرتبة في عمودين */
   #explore { padding-top: 3.2rem; }
   #explore .card {
@@ -191,20 +173,6 @@
     color: var(--text-soft);
   }
 
-  /* دعوة المشاركة */
-  #join { padding-top: 1.5rem; }
-  .cta {
-    padding: 2.2rem 1.15rem;
-    border-radius: 1.35rem;
-    background:
-      linear-gradient(135deg, rgba(20,70,47,.92), rgba(36,92,69,.96)),
-      url("../assets/leaves-dark.webp") center / cover;
-    box-shadow: 0 15px 32px rgba(20,65,40,.16);
-  }
-  .cta h2 { font-size: 1.75rem; margin-bottom: .55rem; }
-  .cta p { font-size: .92rem; line-height: 1.7; margin-bottom: 1.2rem; color: #e0eee0; }
-  .cta .btn { min-height: 2.9rem; padding: .7rem 1.35rem; font-size: .95rem; }
-
   /* dialog مريح للموبايل */
   #join-dialog { width: calc(100% - 1.5rem); max-width: 28rem; padding: 1.2rem; border-radius: 1.2rem; }
   .join-form { gap: .9rem; }
@@ -221,9 +189,6 @@
 @media (min-width: 900px) {
   .hero-card h1 br { display: none; }
   .hero-card h1 { text-wrap: balance; }
-}
-@media (max-width: 899px) {
-  .field-note { display: block; }
 }
 
 
@@ -261,27 +226,6 @@
 .hero-actions .btn-ghost { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .hero-actions .btn-ghost:hover { background: rgba(255,255,255,.24); }
 .hero-actions .btn-primary, .hero-actions .btn-white { border: 1px solid rgba(255,255,255,.22); }
-
-/* =========================================================
-   المرحلة 3: كيف تشارك (3 خطوات)
-   ========================================================= */
-.how-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; counter-reset: s; }
-.how-step {
-  display: flex; align-items: flex-start; gap: .9rem; padding: 1.05rem 1.1rem;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 1.1rem;
-}
-.how-num {
-  flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center;
-  background: var(--color-primary); color: #fff; font-weight: 900; font-size: 1.1rem;
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-natural) 35%, transparent);
-}
-.how-step h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
-.how-step p { margin: 0; color: var(--text-soft); font-size: .9rem; line-height: 1.65; }
-@media (min-width: 900px) {
-  .how-list { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  .how-step { flex-direction: column; align-items: center; text-align: center; padding: 2rem 1.5rem; }
-  .how-step p { font-size: 1rem; }
-}
 
 /* =========================================================
    المرحلة 2: زر ثابت أسفل الشاشة (موبايل فقط)
@@ -328,77 +272,7 @@
 [data-theme="dark"] .stat-ico { background: rgba(164,195,162,.14); color: var(--color-natural); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
 @media (min-width: 900px) { .stat-ico { width: 2.8rem; height: 2.8rem; } .stat-ico svg { width: 1.4rem; height: 1.4rem; } }
 
-/* قسم «من أرض الجامعة»: يظهر في كل الشاشات الآن، والصور في كاروسيل */
-.field-note { display: block; position: relative; overflow: hidden; background: #edf3e9; padding-bottom: 2.6rem; }
-[data-theme="dark"] .field-note { background: #102219; }
-.field-note .container { display: block; }
-.field-note-copy { max-width: 36rem; margin: 0 auto 1.4rem; text-align: center; }
-.field-note-copy p { margin-inline: auto; }
-.field-note-copy h2 { font-size: clamp(1.7rem, 6.5vw, 2.4rem); }
 
-.cf { position: relative; outline: none; }
-.cf:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 6px; border-radius: 1.5rem; }
-.cf-ambient {
-  position: absolute; inset: 8% 6%; z-index: 0; border-radius: 2rem; pointer-events: none;
-  background: center / cover no-repeat; filter: blur(50px) saturate(1.4); opacity: .4;
-  transition: background-image .6s ease;
-}
-[data-theme="dark"] .cf-ambient { opacity: .28; }
-.cf-stage {
-  position: relative; z-index: 1; height: clamp(22rem, 112vw, 31rem);
-  perspective: 1300px; perspective-origin: 50% 45%;
-  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
-}
-.cf-stage:active { cursor: grabbing; }
-.cf-card {
-  --x: 0%; --z: 0px; --r: 0deg; --s: 1;
-  position: absolute; top: 50%; left: 50%;
-  width: min(66vw, 21rem); aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 1.3rem;
-  background: var(--surface, #fff); overflow: hidden; cursor: pointer;
-  transform: translate(-50%, -50%) translateX(var(--x)) translateZ(var(--z)) rotateY(var(--r)) scale(var(--s));
-  transition: transform .75s cubic-bezier(.22, 1, .36, 1), opacity .45s ease, filter .45s ease;
-  box-shadow: 0 22px 44px -18px rgba(8, 40, 25, .55), 0 0 0 1px rgba(255,255,255,.22);
-  -webkit-tap-highlight-color: transparent; will-change: transform;
-}
-.cf-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-.cf-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,0) 38%); }
-.cf-card.is-active { box-shadow: 0 30px 60px -20px rgba(8,40,25,.7), 0 0 0 1px rgba(255,255,255,.4), 0 0 38px rgba(164,195,162,.35); }
-.cf-card:focus-visible { outline: 3px solid var(--color-natural); outline-offset: 3px; }
-
-.cf-nav {
-  position: absolute; z-index: 20; top: 50%; translate: 0 -50%;
-  width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
-  color: #fff; background: rgba(13,42,29,.42); border: 1px solid rgba(255,255,255,.35);
-  backdrop-filter: blur(12px) saturate(1.6); -webkit-backdrop-filter: blur(12px) saturate(1.6);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 10px 24px -10px rgba(0,0,0,.5);
-  transition: transform .25s, background-color .25s;
-}
-.cf-nav svg { width: 1.3rem; height: 1.3rem; }
-.cf-nav:hover { background: rgba(36,92,69,.75); transform: scale(1.08); }
-.cf-nav:active { transform: scale(.94); }
-.cf-prev { inset-inline-start: .2rem; }
-.cf-next { inset-inline-end: .2rem; }
-
-.cf-meta { display: flex; flex-direction: column; align-items: center; gap: .9rem; margin-top: 1.2rem; }
-.cf-dots { display: flex; gap: .45rem; padding: .45rem .7rem; border-radius: 999px; background: rgba(255,255,255,.65); border: 1px solid var(--line); }
-[data-theme="dark"] .cf-dots { background: rgba(255,255,255,.06); }
-.cf-dot { width: .55rem; height: .55rem; padding: 0; border: 0; border-radius: 999px; background: var(--color-natural); cursor: pointer; transition: width .35s, background-color .35s; position: relative; }
-.cf-dot::before { content: ""; position: absolute; inset: -.5rem -.25rem; }
-.cf-dot.on { width: 1.5rem; background: var(--color-primary); }
-[data-theme="dark"] .cf-dot { background: rgba(164,195,162,.35); }
-[data-theme="dark"] .cf-dot.on { background: var(--color-natural); }
-.cf-more { font-weight: 800; font-size: .95rem; color: var(--color-primary); padding: .5rem .2rem; border-bottom: 2px solid color-mix(in srgb, var(--color-primary) 35%, transparent); }
-[data-theme="dark"] .cf-more { color: var(--color-natural); }
-.cf-more:hover { border-bottom-color: currentColor; }
-
-@media (min-width: 900px) {
-  .cf-stage { height: 33rem; }
-  .cf-card { width: 23rem; }
-  .cf-nav { width: 3.3rem; height: 3.3rem; }
-  .cf-prev { inset-inline-start: 8%; }
-  .cf-next { inset-inline-end: 8%; }
-}
-@media (prefers-reduced-motion: reduce) { .cf-card, .cf-ambient { transition: none; } }
 
 
 /* =========================================================
@@ -452,32 +326,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .tile, .tile-img, .tile-arrow { transition: none; } }
 
-/* =========================================================
-   بطاقة «تبنَّ شجرة»: خلفية الغابة + فيديو الرسوم
-   ========================================================= */
-.cta.cta-forest {
-  position: relative; overflow: hidden; isolation: isolate;
-  display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
-  padding: 2.4rem 1.3rem 2.5rem; border-radius: 1.5rem; text-align: center;
-  background:
-    linear-gradient(180deg, rgba(9,40,27,.66) 0%, rgba(9,40,27,.9) 100%),
-    url("../assets/forest-mist.webp") center 38% / cover;
-  box-shadow: 0 22px 44px -20px rgba(8,40,25,.7), inset 0 1px 0 rgba(255,255,255,.14);
-}
-.cta-media {
-  flex: none; width: min(46vw, 10.5rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff;
-  box-shadow: 0 0 0 7px rgba(255,255,255,.14), 0 20px 44px rgba(0,0,0,.45);
-}
-.cta-video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); }
-.cta-copy h2 { margin: 0 0 .5rem; }
-.cta-copy p { margin: 0 auto 1.3rem; }
-@media (min-width: 900px) {
-  .cta.cta-forest { flex-direction: row-reverse; justify-content: center; gap: 4rem; padding: 3.2rem 3rem; text-align: right; }
-  .cta-media { width: 14rem; }
-  .cta-copy { max-width: 30rem; }
-  .cta-copy p { margin-inline: 0; }
-}
-
 /* ليكويد جلاس: زرّا الهيرو + الدائرة الصغيرة في بطاقات الاستكشاف */
 .hero-actions .btn.liquid-glass { color: #fff; border: 1px solid rgba(255,255,255,.36); text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 .hero-actions .btn-white.liquid-glass { background: rgba(70,160,110,.2); }
@@ -499,15 +347,15 @@
 }
 
 /* ---------- «آخر زراعة» داخل بطاقة الأرقام ---------- */
-/* البطاقة تتداخل مع آخر الهيرو (--ov مقدار التداخل). الجزء اللي فوق حافة الهيرو شفاف (يظهر الهيرو)،
-   وتحت الحافة طوالي أخضر «من أرض الجامعة» الفاتح، فمافي أخضر غامق ولا أبيض بينهم. */
+/* بطاقة الأرقام عايمة في منتصف الدرزة بين الهيرو و«رؤيتنا»: نصفها فوق ونصفها تحت، بدون أي فراغ أبيض.
+   --ov = نصف ارتفاع البطاقة تقريباً (الهيرو و«رؤيتنا» ملتصقان خلفها). */
 .stats {
-  --ov: 1.6rem; --band: #edf3e9;
-  margin-top: calc(var(--ov) * -1); margin-bottom: 0; padding: 0;
-  background: linear-gradient(to bottom, transparent var(--ov), var(--band) var(--ov));
+  --ov: 4.6rem;
+  margin-top: calc(var(--ov) * -1); margin-bottom: calc(var(--ov) * -1); padding: 0;
+  background: none;
 }
-[data-theme="dark"] .stats { --band: #102219; }
-@media (min-width: 900px) { .stats { --ov: 2.6rem; } }
+#vision.vision { padding-top: 7.4rem; }
+@media (max-width: 899px) { .stats { --ov: 5.2rem; } #vision.vision { padding-top: 8rem; } }
 .stats .today-pill[hidden] { display: none; }
 .stats .stats-grid .today-pill {
   grid-column: 1 / -1; justify-self: stretch; width: auto; max-width: none;
@@ -516,8 +364,6 @@
   background: none; color: var(--text-soft); font-size: .82rem; font-weight: 700;
 }
 [data-theme="dark"] .stats .stats-grid .today-pill { background: none; color: var(--text-soft); }
-.field-note.section { padding-top: 3rem; }
-@media (min-width: 900px) { .field-note.section { padding-top: 4.5rem; } }
 
 /* ---------- خلفية الهيرو في اللابتوب: صورة عريضة بدل الفيديو العمودي ---------- */
 @media (min-width: 900px) {
@@ -639,64 +485,15 @@
 }
 .stats .stats-grid .today-pill, [data-theme="dark"] .stats .stats-grid .today-pill { color: rgba(255,255,255,.78); border-top-color: rgba(255,255,255,.14); }
 
-/* ---- الكلمة المميزة في عناوين الأقسام: قلم تحديد ذهبي بدل أخضر ساطع ---- */
-.field-note .mark, .how .mark {
-  color: var(--color-primary); padding: 0 .14em; border-radius: .2em;
-  background: linear-gradient(transparent 60%, rgba(232,176,74,.5) 60%, rgba(232,176,74,.5) 92%, transparent 92%);
-}
-[data-theme="dark"] .field-note .mark, [data-theme="dark"] .how .mark { color: var(--sand); }
-.vision .mark, .cta .mark { color: var(--sun-soft); }
+.vision .mark { color: var(--sun-soft); }
 .hl, .mark { font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
 
 
 /* =========================================================
-   المرحلة 2: ترتيب الصفحة (فاتح ← غامق ← فاتح ← غامق) + «كيف تشارك» كمسار واحد
+   «اكتشف المبادرة» بطاقات موحّدة + رؤيتنا بأرقام كبيرة
    ========================================================= */
-.how-step .how-num {
-  background: linear-gradient(145deg, #2f6b4c, var(--color-dark)); color: var(--sand);
-  box-shadow: 0 0 0 5px rgba(232,176,74,.22), 0 8px 18px -8px rgba(8,40,25,.6);
-}
-@media (min-width: 900px) {
-  .how-list { position: relative; gap: 1rem; }
-  /* الخط الذي يربط الخطوات الثلاث من دائرة لدائرة */
-  .how-list::before {
-    content: ""; position: absolute; top: 1.7rem; inset-inline: 16.6%; height: 0;
-    border-top: 2px dashed color-mix(in srgb, var(--sun) 70%, transparent);
-  }
-  .how-step { background: none; border: 0; padding: 0 1.2rem; position: relative; gap: 1rem; }
-  .how-num { width: 3.4rem; height: 3.4rem; font-size: 1.35rem; }
-  .how-step h3 { font-size: 1.3rem; }
-}
-@media (max-width: 899px) {
-  .how-list { position: relative; gap: .8rem; }
-  /* خط رأسي يمر بدوائر الأرقام */
-  .how-list::before { content: ""; position: absolute; inset-block: 1.6rem; inset-inline-start: 2.35rem; border-inline-start: 2px dashed color-mix(in srgb, var(--sun) 70%, transparent); }
-  .how-step { position: relative; z-index: 1; }
-}
-.how { background: linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--sun) 7%, var(--bg))); }
-
-
-/* =========================================================
-   المرحلة 3: «اكتشف المبادرة» شبكة غير متساوية (ازرع أثر هي البطلة) + رؤيتنا بأرقام كبيرة
-   ========================================================= */
-.tiles .tile:first-child, .tiles .tile:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
-.tiles .tile:first-child h3 { font-size: 1.5rem; }
-.tiles .tile:first-child p { font-size: .9rem; }
-.tiles .tile:first-child::before {
-  content: "ابدأ من هنا"; position: absolute; top: .9rem; inset-inline-start: .9rem; z-index: 2;
-  padding: .3rem .8rem; border-radius: 999px; font-size: .74rem; font-weight: 800;
-  background: var(--sun); color: #3b2a07; box-shadow: 0 6px 16px -6px rgba(0,0,0,.5);
-}
-@media (min-width: 900px) {
-  .tiles { grid-template-columns: repeat(3, 1fr); grid-template-rows: 15rem 15rem 11rem; gap: 1.2rem; }
-  .tile, .tiles .tile:first-child, .tiles .tile:last-child { aspect-ratio: auto; }
-  .tiles .tile:first-child { grid-column: span 2; grid-row: span 2; }
-  .tiles .tile:last-child { grid-column: 1 / -1; }
-  .tiles .tile:first-child h3 { font-size: 2.1rem; }
-  .tiles .tile:first-child p { font-size: 1.05rem; max-width: 24rem; }
-  .tiles .tile:first-child .tile-body { padding: 2rem; }
-}
+/* بطاقات متشابهة: عمودان في التلفون، و4 في اللابتوب (الأحجام في القاعدة العامة أعلاه) */
 
 /* رؤيتنا: رقم كبير باهت خلف كل بطاقة بدل الزخرفة العادية */
 .vision .cards-2 { counter-reset: v; }
@@ -736,8 +533,6 @@
 .tiles .tile:nth-child(2) { transition-delay: .08s; }
 .tiles .tile:nth-child(3) { transition-delay: .16s; }
 .tiles .tile:nth-child(4) { transition-delay: .24s; }
-.how-step:nth-child(2) { transition-delay: .12s; }
-.how-step:nth-child(3) { transition-delay: .24s; }
 .vision .cards-2 .card:nth-child(2) { transition-delay: .12s; }
 .stat:nth-child(2) b { transition-delay: .1s; }
 /* بعد الظهور نرجّع سرعة الـ hover الطبيعية للبطاقات */
@@ -745,5 +540,12 @@
 
 /* تمييز لوحة المفاتيح والتحديد بنفس هوية الصفحة */
 ::selection { background: rgba(232,176,74,.45); color: #1b1608; }
-.tile:focus-visible, .cf-nav:focus-visible, .cf-card:focus-visible { outline-color: var(--sun); }
-@media (prefers-reduced-motion: reduce) { .tiles .tile, .how-step, .vision .cards-2 .card { transition-delay: 0s !important; } }
+.tile:focus-visible { outline-color: var(--sun); }
+@media (prefers-reduced-motion: reduce) { .tiles .tile, .vision .cards-2 .card { transition-delay: 0s !important; } }
+
+
+/* عنوان الهيرو: Tajawal Bold + عنوان فرعي */
+.hero-card h1 { font-family: var(--font); font-weight: 700; }
+.hero-card .hero-sub { font-family: var(--font); font-weight: 700; letter-spacing: .01em; }
+@media (min-width: 900px) { .hero-card p.hero-sub { font-size: 1.6rem; line-height: 1.5; max-width: none; } }
+@media (max-width: 899px) { .hero-card p.hero-sub { font-size: 1.15rem; } }

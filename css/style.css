@@ -5,12 +5,7 @@
    ========================================================= */
 
 /* ---------- الخطوط ----------
-   الخط الأساسي IBM Plex Sans Arabic (يُحمَّل من Google Fonts في ملفات HTML). */
-
-/* ---------- خط ثمانية (Thmanyah) ----------
-   ترخيص الخط لا يسمح برفع ملفاته أو استضافتها على موقع أو سيرفر (والمستودع العام على GitHub يُعدّ استضافة)،
-   لذلك لا نعرّفه بـ @font-face. يظهر الخط فقط على الأجهزة المثبّت عليها (مثل لابتوب العرض)،
-   وغيرها يرى IBM Plex Sans Arabic (يُحمَّل من Google Fonts في ملفات HTML). اسم الخط للمطابقة يُفحص في font-check.html. */
+   الخط الموحّد لكل الصفحات: Tajawal (يُحمَّل من Google Fonts في ملفات HTML). العناوين Bold (700/800). */
 
 /* ---------- المتغيرات ---------- */
 :root {
@@ -21,7 +16,9 @@
   --color-bg-green: #e8f1e9;  /* خلفية الأقسام الناعمة */
   --color-brown: #8b6347;     /* بني ترابي: زر ثانوي وشارات */
   --color-cream: #f8f6f0;     /* الخلفية الرئيسية */
-  --color-text: #26352d;      /* النص */
+  --color-text: #1f2937;      /* النص (رمادي غامق) */
+  --heading: #14532d;         /* العناوين الرئيسية: أخضر غامق */
+  --note: #a7f3d0;            /* الملاحظات والنصوص الصغيرة فوق الخلفيات الغامقة: أخضر فاتح */
 
   /* سلّم الأخضر القديم مربوط بألوان الديزاين سيستم */
   --green-50: #f1f6f1;
@@ -39,7 +36,7 @@
   --bg: var(--color-cream);
   --surface: #ffffff;
   --text: var(--color-text);
-  --text-soft: #5b6b61;
+  --text-soft: #4b5563;
   --line: #e1e6dc;
 
   --glass-bg: rgba(255, 255, 255, 0.55);
@@ -48,13 +45,14 @@
   --nav-link: #3a4a40;
   --nav-link-hover: var(--green-700);
 
-  --font: "thmanyah", "Thmanyah", "IBM Plex Sans Arabic", system-ui, sans-serif; /* ثمانية لو مثبّت على الجهاز، وإلا IBM Plex Sans Arabic من Google Fonts */
+  --font: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif; /* خط الموقع الموحّد: Tajawal (يُحمَّل من Google Fonts في ملفات HTML) */
   --container: 72rem;
   --radius: 1rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
+  --heading: #a7f3d0;
   --bg: #0c1712;
   --surface: #13231b;
   --text: #f3f6f0;
@@ -92,7 +90,8 @@ body {
 
 h1, h2, h3, h4 {
   margin: 0;
-  font-weight: 800;
+  color: var(--heading);
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
