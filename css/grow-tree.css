@@ -1,0 +1,40 @@
+/* ===== المرحلة 2: شجرة تكبر مع السكرول (بديل شريط الأرقام) ===== */
+.grow{position:relative;height:320vh;background:var(--grow-bg,#e8f1e9);color:var(--grow-ink,#26352d)}
+[data-theme="dark"] .grow{--grow-bg:#0f2a20;--grow-ink:#e8f1e9}
+.grow-stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;max-width:var(--container,72rem);margin-inline:auto;padding:5rem 2rem 2rem;overflow:hidden}
+.grow-tree{position:relative;width:100%;height:min(80svh,42rem);justify-self:center}
+.grow-tree canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grow-beats{position:relative;min-height:15rem}
+.gb{position:absolute;inset-inline:0;top:50%;translate:0 -50%;opacity:0;transform:translateY(1.2rem);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.gb.on{opacity:1;transform:none;pointer-events:auto}
+.gb small.k{display:block;font-size:.95rem;letter-spacing:.02em;color:#8b6347;margin-bottom:.6rem;font-weight:700}
+.gb b.n{display:block;font-size:clamp(3.4rem,9vw,6.5rem);line-height:1;font-weight:800;color:var(--grow-num,#245c45)}
+[data-theme="dark"] .gb b.n{--grow-num:#c8e6b8}
+.gb .lbl{display:block;font-size:1.35rem;font-weight:700;margin:.4rem 0 .7rem}
+.gb p{margin:0 0 1.1rem;max-width:26rem;line-height:1.9;opacity:.85}
+.grow .today-pill{display:flex;width:fit-content;max-width:100%;gap:.5rem;align-items:center;margin:0 0 1.1rem;padding:.4rem .9rem;border-radius:99px;background:rgba(36,92,69,.1);font-size:.86rem}
+.grow .today-pill[hidden]{display:none}
+.grow-progress{position:absolute;inset-inline-start:1rem;top:50%;translate:0 -50%;width:3px;height:6rem;background:rgba(36,92,69,.18);border-radius:3px;overflow:hidden}
+.grow-progress i{display:block;width:100%;height:calc(var(--p,0)*100%);background:#245c45}
+@media (max-width:899px){
+  .grow{height:300vh}
+  .grow-stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:.2rem;padding:6.8rem 1.2rem 4.8rem;align-items:stretch}
+  .grow-tree{order:-1;height:100%;min-height:0}
+  .grow-beats{min-height:12.5rem}
+  .gb{top:0;translate:none}
+  .gb b.n{font-size:3.2rem}.gb .lbl{font-size:1.15rem}
+  .grow-progress{display:none}
+}
+@media (prefers-reduced-motion:reduce){.gb,.grow-tree .gr-lf{transition:none}}
+
+/* بطاقة «باسمك» المعلّقة على الغصن */
+.gr-tag{position:absolute;width:0;height:0;opacity:0;transition:opacity .8s ease .2s;pointer-events:none}
+.gr-tag.on{opacity:1}
+.gr-tag span{position:absolute;top:0;inset-inline-start:0;translate:-50% 0;transform-origin:50% 0;animation:tag-swing 3.6s ease-in-out infinite alternate;display:block;padding:1.5rem .9rem .6rem;border-radius:.4rem;background:#f8f6f0;color:#6b4a33;font-weight:800;font-size:.95rem;white-space:nowrap;box-shadow:0 6px 16px rgba(23,63,48,.25);border:1px solid rgba(139,99,71,.35)}
+.gr-tag span::before{content:"";position:absolute;top:-1.1rem;left:50%;width:2px;height:1.6rem;background:#8b6347}
+.gr-tag span::after{content:"";position:absolute;top:.55rem;left:50%;translate:-50% 0;width:.5rem;height:.5rem;border-radius:50%;background:#e8f1e9;border:1px solid rgba(139,99,71,.5)}
+@keyframes tag-swing{from{rotate:-7deg}to{rotate:7deg}}
+@media (prefers-reduced-motion:reduce){.gr-tag span{animation:none}}
+
+/* زر «ازرع أثر الآن» الثابت يختفي أثناء قسم الشجرة (فيه زر خاص به) */
+.in-grow .sticky-cta{display:none!important}
