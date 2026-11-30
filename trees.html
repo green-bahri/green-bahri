@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/trees-v3.css">
   <link rel="stylesheet" href="css/trees-v4.css">
   <link rel="stylesheet" href="css/trees-v5.css">
+  <link rel="stylesheet" href="css/trees-v6.css">
   <script src="js/main.js" defer></script>
   <script src="js/data.js?v=3" defer></script>
   <script src="js/trees.js?v=2" defer></script>
@@ -35,6 +36,27 @@
       </div>
       <div class="th-giant" dir="ltr" lang="en" aria-hidden="true"><span>PLANT IMPACT</span></div>
     </header>
+    <section class="tree-impact-strip" aria-label="أرقام أثر المبادرة">
+      <div class="container">
+        <div class="impact-stats" aria-live="polite">
+          <article class="impact-stat">
+            <span class="impact-stat-icon" aria-hidden="true">🌳</span>
+            <b class="impact-stat-number" id="impact-planted">—</b>
+            <span class="impact-stat-label">الأشجار المزروعة والموثقة</span>
+          </article>
+          <article class="impact-stat">
+            <span class="impact-stat-icon" aria-hidden="true">🎓</span>
+            <b class="impact-stat-number" id="impact-colleges">—</b>
+            <span class="impact-stat-label">الكليات المشاركة</span>
+          </article>
+          <article class="impact-stat">
+            <span class="impact-stat-icon" aria-hidden="true">🌱</span>
+            <b class="impact-stat-number" id="impact-seedlings">150</b>
+            <span class="impact-stat-label">شتلة جاهزة للزراعة</span>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="section donate" id="donate">
       <div class="container">
         <div class="card donate-card">
@@ -64,29 +86,23 @@
         </div>
       </div>
     </section>
-    <!-- ===== مشاركة الكليات (المرحلة 3): مشتل في النص + الكليات على الجنبين + أثر الزراعة ===== -->
-    <div class="cc-dim" id="cc-dim" aria-hidden="true"></div>
-    <section class="section college-participation" id="college-participation">
+    <!-- لوحة أثر المبادرة بالأرقام -->
+    <section class="section college-participation impact-dashboard" id="college-participation">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">مشاركة الكليات</span>
-          <h2>كل كلية تزرع <em class="mark">أثراً</em></h2>
-          <p>من المشتل تبدأ الغرسة، وكل كلية تزرع جزءاً من الحملة.</p>
+          <span class="eyebrow">أثر المبادرة</span>
+          <h2>كل شجرة تصنع <em class="mark">فرقاً</em></h2>
+          <p>أرقام مباشرة تلخّص ما أنجزناه وما أصبح جاهزاً للزراعة.</p>
         </div>
-        <div class="cc-stage">
-          <div class="cc-side" id="cp-right"></div>
-          <figure class="cc-nursery">
-            <div class="cc-halo" aria-hidden="true"></div>
-            <div class="cc-arch"><img src="assets/species/ficus-real.jpg" alt="غرسة في مشتل كلية الزراعة"></div>
-            <figcaption><b>المشتل</b><span>كلية الزراعة – جامعة بحري</span></figcaption>
-          </figure>
-          <div class="cc-side" id="cp-left"></div>
-        </div>
-        <p class="cc-all" style="text-align:center;margin:1.2rem 0 0"><a class="btn" href="colleges.html">شوف ترتيب كل الكليات ←</a></p>
         <div class="cc-impact" id="cc-impact">
           <div class="cc-impact-head">
-            <h3>ماذا لو زُرعت <output id="cc-count" for="cc-range">150</output> شجرة؟</h3>
-            <input id="cc-range" type="range" min="10" max="500" step="10" value="150" aria-label="عدد الأشجار">
+            <div>
+              <span class="impact-kicker">احسب الأثر المحتمل</span>
+              <h3>ماذا لو زرعنا <output id="cc-count" for="cc-range">0</output> شجرة؟</h3>
+              <p class="impact-current" id="impact-current">ابدأ من عدد الأشجار المزروعة حالياً، ويمكنك زيادة العدد.</p>
+            </div>
+            <label class="impact-slider-label" for="cc-range">حرّك المؤشر لزيادة عدد الأشجار</label>
+            <input id="cc-range" type="range" min="0" max="500" step="1" value="0" aria-label="عدد الأشجار في حساب الأثر">
           </div>
           <ul class="cc-impact-list">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18c0-5 3-9 7-9s7 4 7 9M12 3v3M4.5 7.5l2 2M19.5 7.5l-2 2"/></svg><b id="cc-shade">0</b><span>متر مربع من الظل</span></li>
@@ -94,7 +110,7 @@
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h11a3 3 0 1 0-3-3M4 17h14a3 3 0 1 1-3 3M4 7h6"/></svg><b id="cc-o2">0</b><span>كجم أكسجين تطلقه في السنة</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.5a4 4 0 1 1-4 0V3a2 2 0 0 1 4 0Z"/></svg><b>٠٫٥ – ٥٫٨°</b><span>درجة مئوية أبرد في الهواء تحت الأشجار</span></li>
           </ul>
-          <p class="cc-note">أرقام تقريبية لأشجار الظل الكبيرة الناضجة، والشتلات تحتاج سنوات لتصل لهذا الأثر. الكربون: ٢٢ كجم للشجرة (متوسط تقريبي، والمدى ١٠ – ٤٠ كجم، حسب وكالة البيئة الأوروبية وAmerican Forests). الأكسجين محسوب من معادلة البناء الضوئي. الظل: بافتراض تاج قطره ٨ أمتار. التبريد: نتائج دراسات على الأشجار الحضرية، ويختلف حسب كثافة التاج والمناخ.</p>
+          <p class="cc-note">أرقام تقريبية لأشجار الظل الكبيرة الناضجة، والشتلات تحتاج سنوات لتصل لهذا الأثر. الكربون: ٢٢ كجم للشجرة سنوياً كمتوسط تقريبي. الظل والتبريد يختلفان حسب حجم الشجرة وكثافة التاج والمناخ.</p>
         </div>
       </div>
     </section>
