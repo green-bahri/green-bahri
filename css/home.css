@@ -581,9 +581,9 @@
    كل ألوان المرحلة في :root هنا، عدّلها وتتغير الصفحة الرئيسية كلها.
    ========================================================= */
 :root {
-  --sun: #e8b04a;        /* ذهبي الشمس: التمييز والكلمات المهمة */
-  --sun-soft: #ffe3a1;   /* ذهبي فاتح للتدرج */
-  --sand: #f4e3b8;       /* رمل: أرقام وعناوين فوق الأخضر الغامق */
+  --sun: #7fbf8e;        /* أخضر الورق: التمييز والكلمات المهمة (كان ذهبياً) */
+  --sun-soft: #c8e6b8;   /* ذهبي فاتح للتدرج */
+  --sand: #dcefd6;       /* رمل: أرقام وعناوين فوق الأخضر الغامق */
   --night-green: #0f2a20;
 }
 
@@ -619,10 +619,10 @@
   filter: drop-shadow(0 3px 16px rgba(0,0,0,.45));
 }
 .hero-card h1 .hl::after {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C 45 2, 100 2, 197 7' fill='none' stroke='%23e8b04a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C 45 2, 100 2, 197 7' fill='none' stroke='%237fbf8e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 .hero-card .key { color: var(--sun-soft); }
-.hero-giant { background-image: linear-gradient(to bottom, rgba(255,227,161,.3), rgba(255,227,161,.04) 92%); }
+.hero-giant { background-image: linear-gradient(to bottom, rgba(200,230,184,.3), rgba(200,230,184,.04) 92%); }
 
 /* ---- بطاقة الأرقام: أخضر غامق بأرقام رملية بدل الصندوق الأبيض ---- */
 .stats-grid {
@@ -634,15 +634,15 @@
 .stat b, [data-theme="dark"] .stat b { color: var(--sand); }
 .stat span { color: rgba(255,255,255,.74); }
 .stat-ico, [data-theme="dark"] .stat-ico {
-  background: rgba(232,176,74,.14); color: var(--sun);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 4px rgba(232,176,74,.1);
+  background: rgba(127,191,142,.14); color: var(--sun);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 4px rgba(127,191,142,.1);
 }
 .stats .stats-grid .today-pill, [data-theme="dark"] .stats .stats-grid .today-pill { color: rgba(255,255,255,.78); border-top-color: rgba(255,255,255,.14); }
 
 /* ---- الكلمة المميزة في عناوين الأقسام: قلم تحديد ذهبي بدل أخضر ساطع ---- */
 .field-note .mark, .how .mark {
   color: var(--color-primary); padding: 0 .14em; border-radius: .2em;
-  background: linear-gradient(transparent 60%, rgba(232,176,74,.5) 60%, rgba(232,176,74,.5) 92%, transparent 92%);
+  background: linear-gradient(transparent 60%, rgba(127,191,142,.5) 60%, rgba(127,191,142,.5) 92%, transparent 92%);
 }
 [data-theme="dark"] .field-note .mark, [data-theme="dark"] .how .mark { color: var(--sand); }
 .vision .mark, .cta .mark { color: var(--sun-soft); }
@@ -655,7 +655,7 @@
    ========================================================= */
 .how-step .how-num {
   background: linear-gradient(145deg, #2f6b4c, var(--color-dark)); color: var(--sand);
-  box-shadow: 0 0 0 5px rgba(232,176,74,.22), 0 8px 18px -8px rgba(8,40,25,.6);
+  box-shadow: 0 0 0 5px rgba(127,191,142,.22), 0 8px 18px -8px rgba(8,40,25,.6);
 }
 @media (min-width: 900px) {
   .how-list { position: relative; gap: 1rem; }
@@ -703,7 +703,7 @@
 .vision .cards-2 .card { position: relative; overflow: hidden; counter-increment: v; }
 .vision .cards-2 .card::after {
   content: counter(v, arabic-indic); position: absolute; inset-inline-start: 1.1rem; bottom: -1.6rem;
-  font-size: 7rem; font-weight: 900; line-height: 1; color: rgba(232,176,74,.2); pointer-events: none;
+  font-size: 7rem; font-weight: 900; line-height: 1; color: rgba(127,191,142,.2); pointer-events: none;
 }
 .vision .cards-2 .card h3 { color: var(--sun-soft); }
 .vision .cards-2 .card p { position: relative; z-index: 1; font-size: 1.05rem; line-height: 1.85; }
@@ -729,8 +729,8 @@
   color: rgba(244,227,184,.05);
 }
 .footer .brand-text small, .footer-college strong { color: var(--sand); }
-.footer-college img { box-shadow: 0 0 0 3px rgba(232,176,74,.4); }
-.footer-bottom { border-top-color: rgba(232,176,74,.2); }
+.footer-college img { box-shadow: 0 0 0 3px rgba(127,191,142,.4); }
+.footer-bottom { border-top-color: rgba(127,191,142,.2); }
 
 /* ظهور متتابع للعناصر المتجاورة بدل ظهورها دفعة واحدة */
 .tiles .tile:nth-child(2) { transition-delay: .08s; }
@@ -744,6 +744,6 @@
 .tile.in { transition-delay: 0s; }
 
 /* تمييز لوحة المفاتيح والتحديد بنفس هوية الصفحة */
-::selection { background: rgba(232,176,74,.45); color: #1b1608; }
+::selection { background: rgba(127,191,142,.45); color: #1b1608; }
 .tile:focus-visible, .cf-nav:focus-visible, .cf-card:focus-visible { outline-color: var(--sun); }
 @media (prefers-reduced-motion: reduce) { .tiles .tile, .how-step, .vision .cards-2 .card { transition-delay: 0s !important; } }
