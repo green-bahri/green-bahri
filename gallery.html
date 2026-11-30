@@ -10,12 +10,14 @@
   <meta property="og:image" content="assets/gallery/g4.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/gallery.css">
   <link rel="stylesheet" href="css/gallery-community.css?v=20261128">
   <link rel="stylesheet" href="css/gallery-book.css">
+  <link rel="stylesheet" href="css/field-note.css">
+  <link rel="stylesheet" href="css/gallery-podium.css">
   <!-- يعلّم الصفحة أن الجافاسكربت شغّال، فتُخفى عناصر الظهور التدريجي فقط حين يكون الكشف ممكناً -->
   <script>document.documentElement.classList.add("gx-js");setTimeout(function(){if(!window.__gxReady)document.documentElement.classList.remove("gx-js")},5000);</script>
   <script src="js/main.js" defer></script>
@@ -23,6 +25,8 @@
   <script src="js/gallery.js" defer></script>
   <script src="js/gallery-community.js?v=20261128" defer></script>
   <script src="js/gallery-book.js" defer></script>
+  <script src="js/field-carousel.js" defer></script>
+  <link rel="stylesheet" href="css/theme-colors.css">
 </head>
 <body>
   <div id="site-header"></div>
@@ -53,48 +57,43 @@
         <p class="gx-slogan" data-split>حكاية <em>تُروى بالصور</em></p>
         <p class="gx-lead">شاهد تفاصيل رحلتنا من لحظات الزراعة إلى المساحات التي بدأت <strong class="gx-key">تكتسي بالخضرة</strong>.</p>
 
-        <a class="gx-scroll" href="#gx-gallery" aria-label="ادخل قاعة العرض">
+        <!-- أول 3 فائزين في مسابقة التصوير (تُملأ من gallery-community.js) -->
+        <div class="gx-podium" id="gx-winners" aria-labelledby="gx-podium-title">
+          <p class="gx-podium-title" id="gx-podium-title"><span aria-hidden="true">🏆</span> الفائزون في مسابقة التصوير</p>
+          <div id="gxc-winners-grid" class="gxc-winners-grid"><p class="gxc-state">جارٍ تحميل الفائزين…</p></div>
+        </div>
+
+        <a class="gx-scroll" href="#gx-field" aria-label="انزل لصور من أرض الجامعة">
           <span class="gx-scroll-line" aria-hidden="true"></span>
           <span>ادخل القاعة</span>
         </a>
       </div>
     </section>
 
-    <!-- ===== E) المعرض: الفلاتر + شبكة Bento ===== -->
-    <section class="gx-gallery" id="gx-gallery" aria-labelledby="gx-gal-h">
+    <!-- ===== من أرض الجامعة: غرسة اليوم، ظلّ الغد (نُقل من الرئيسية) ===== -->
+    <section class="field-note" id="gx-field" aria-label="من أرض الجامعة">
       <div class="container">
-        <div class="gx-head gx-reveal">
-          <span class="gx-kicker">اللقطات</span>
-          <h2 id="gx-gal-h" data-split>قاعة العرض</h2>
-          <p>اضغط على أي صورة لتراها كاملة.</p>
+        <div class="field-note-copy gx-reveal">
+          <span class="eyebrow">من أرض الجامعة</span>
+          <h2>غرسة اليوم، <em class="mark">ظلّ الغد</em></h2>
+          <p>نحن لا نزرع لأجل اللحظة، بل نصنع <strong class="key">خيراً يمتد للمستقبل</strong>.</p>
         </div>
-        <div class="gx-bar">
-          <div class="gx-filters" id="gx-filters" role="group" aria-label="تصفية حسب القسم"></div>
-          <div class="gx-filters gx-years" id="gx-years" role="group" aria-label="تصفية حسب السنة" hidden></div>
-          <span class="gx-count" id="gx-count" aria-live="polite"></span>
+        <div class="cf" id="cf" role="region" aria-roledescription="carousel" aria-label="صور من أرض الجامعة" tabindex="0">
+          <div class="cf-ambient" id="cf-ambient" aria-hidden="true"></div>
+          <div class="cf-stage" id="cf-stage"></div>
+          <button class="cf-nav cf-prev" id="cf-prev" type="button" aria-label="الصورة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="cf-nav cf-next" id="cf-next" type="button" aria-label="الصورة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         </div>
-        <div id="gallery-grid" class="gx-grid"></div>
+        <div class="cf-meta">
+          <div class="cf-dots" id="cf-dots" role="tablist" aria-label="اختيار الصورة"></div>
+        </div>
       </div>
     </section>
-
 
     <!-- ===== إحصائيات المعرض ===== -->
     <section class="gx-sig-wrap gx-stats-only" aria-label="أرقام المعرض">
       <div class="container">
         <ul class="gx-stats gx-reveal" id="gx-stats" aria-label="أرقام المعرض"></ul>
-      </div>
-    </section>
-
-    <!-- ===== معرض الطلاب والفائزون ===== -->
-    <section class="gxc-winners" id="gx-winners" aria-labelledby="gxc-winners-title">
-      <div class="container">
-        <div class="gx-head gx-reveal">
-          <span class="gx-kicker">مسابقات التصوير</span>
-          <h2 id="gxc-winners-title">نجوم <em>عدسة خضراء</em></h2>
-          <p>ثلاث عدسات، وثلاث رؤى، وأثر يستحق أن يُرى.</p>
-        </div>
-        <div class="gxc-toolbar"><label class="gxc-field"><span>اختر المسابقة</span><select id="gxc-contest-filter"><option value="all">كل المسابقات</option></select></label><span id="gxc-winners-count" class="gxc-muted" aria-live="polite"></span></div>
-        <div id="gxc-winners-grid" class="gxc-winners-grid"><p class="gxc-state">جارٍ تحميل نتائج المسابقات…</p></div>
       </div>
     </section>
 
@@ -146,19 +145,6 @@
       </div>
     </section>
 
-    <!-- ===== H) قبل وبعد ===== -->
-    <section class="gx-compare" id="compare-sec" aria-labelledby="gx-cmp-h">
-      <div class="container">
-        <div class="gx-head gx-reveal">
-          <span class="gx-kicker">التحوّل</span>
-          <h2 id="gx-cmp-h" data-split>المكان كان كيف... <em>وهسع بقى كيف؟</em></h2>
-          <p>صور حقيقية للموقع نفسه، توثّق التغيير الذي صنعته أيدينا في جامعة بحري.</p>
-        </div>
-        <div id="compare" class="gx-compare-list"></div>
-      </div>
-    </section>
-
-
     <!-- ===== D) فصول الحكاية ===== -->
     <section class="gx-story" id="gx-story" aria-labelledby="gx-story-h">
       <div class="container">
@@ -176,23 +162,6 @@
       <img id="gxc-lb-image" alt="">
       <div class="gxc-lb-caption"><h3 id="gxc-lb-title"></h3><p id="gxc-lb-meta"></p><p id="gxc-lb-desc"></p></div>
     </dialog>
-
-    <!-- ===== I) شارك لحظتك ===== -->
-    <section class="gx-cta-wrap" aria-labelledby="gx-cta-h">
-      <div class="container">
-        <div class="gx-cta gx-reveal">
-          <div class="gx-cta-txt">
-            <span class="gx-kicker gx-kicker-light">شارك لحظتك</span>
-            <h2 id="gx-cta-h" data-split>عندك لقطة من يوم الزراعة؟</h2>
-            <p>شارك بصورة من رحلتنا، وبعد مراجعتها واعتمادها حتكون جزءاً من أرشيف جرين بحري.</p>
-          </div>
-          <a id="gx-share-btn" class="gx-btn" href="#gx-submit">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10h7M8.5 13.500h4.500"/></svg>
-            <span>أرسل مشاركتك</span>
-          </a>
-        </div>
-      </div>
-    </section>
 
     <!-- زر العودة للأعلى مع حلقة تقدّم -->
     <a class="gx-fab" id="gx-fab" href="#gx-top" aria-label="العودة لأعلى الصفحة">

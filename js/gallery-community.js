@@ -88,11 +88,12 @@
     } catch (e) { stateMessage(box, "تعذّر تحميل الفائزين حالياً. تأكد من صلاحيات قراءة النتائج المعتمدة.", true); console.warn("[gallery winners]", e); }
   }
   function renderWinners() {
-    const box = $("#gxc-winners-grid"), count = $("#gxc-winners-count"), filter = $("#gxc-contest-filter"); if (!box) return;
-    const chosen = filter ? filter.value : "all";
-    const rows = state.winners.filter(r => chosen === "all" || r.competition_id === chosen).sort((a,b) => Number(a.place)-Number(b.place));
+    const box = $("#gxc-winners-grid"); if (!box) return;
+    /* أول 3 فائزين: نعرض مراكز آخر مسابقة اعتُمدت نتيجتها (الأول والثاني والثالث) */
+    const latest = state.winners.reduce((best, r) => (!best || new Date(r.created_at) > new Date(best.created_at)) ? r : best, null);
+    const rows = latest ? state.winners.filter(r => r.competition_id === latest.competition_id).sort((a,b) => Number(a.place)-Number(b.place)).slice(0, 3) : [];
     box.innerHTML = "";
-    if (!rows.length) { stateMessage(box, "الفائزون سيظهرون هنا بعد اعتماد نتائج مسابقات التصوير."); if (count) count.textContent = ""; return; }
+    if (!rows.length) { stateMessage(box, "الفائزون سيظهرون هنا بعد اعتماد نتائج مسابقة التصوير."); return; }
     const contestName = rows[0].competitions && rows[0].competitions.title || "مسابقة التصوير";
     rows.forEach(r => {
       const p = r.gallery_photos, medal = Number(r.place) === 1 ? "🥇" : Number(r.place) === 2 ? "🥈" : "🥉";
@@ -102,7 +103,6 @@
       card.addEventListener("click", () => openDetails({ src: storageUrl(p.storage_path), title: p.title || r.title, photographer: name, college: r.colleges && r.colleges.name, description: r.description, contest: contestName }));
       box.appendChild(card);
     });
-    if (count) count.textContent = rows.length + " فائزين معتمدين";
   }
 
   async function loadWorks() {
