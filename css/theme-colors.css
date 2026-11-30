@@ -17,3 +17,27 @@
 
 /* ---- ملاحظات وعناوين صغيرة فوق الخلفيات الغامقة: الأخضر الفاتح ---- */
 .vision .eyebrow, .vision .section-head p, .hero-card .eyebrow { color: var(--note); }
+
+
+/* لوحة Green Bahri المعتمدة — ألوان موحدة للموقع وصفحاته */
+:root {
+  --gb-green-deep: #14532D;
+  --gb-green: #166534;
+  --gb-green-soft: #2E7D59;
+  --gb-teal: #0F766E;
+  --gb-green-bright: #4CAF50;
+  --gb-sage: #6B8F71;
+  --gb-text: #1F2937;
+  --gb-text-mid: #374151;
+  --gb-text-soft: #4B5563;
+  --gb-muted: #64748B;
+  --gb-muted-light: #94A3B8;
+  --gb-note: #A7F3D0;
+  --color-primary: var(--gb-green);
+  --color-dark: var(--gb-green-deep);
+  --color-natural: var(--gb-sage);
+  --heading: var(--gb-green-deep);
+  --color-text: var(--gb-text);
+  --note: var(--gb-note);
+}
+body { color: var(--gb-text); }

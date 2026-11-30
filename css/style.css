@@ -10,12 +10,12 @@
 /* ---------- المتغيرات ---------- */
 :root {
   /* ===== الديزاين سيستم (جرين بحري) ===== */
-  --color-primary: #245c45;   /* الأخضر الرئيسي: أزرار وعناوين */
-  --color-dark: #173f30;      /* أخضر غامق: فوتر وأقسام قوية */
-  --color-natural: #a4c3a2;   /* أخضر طبيعي: أيقونات وتمييز */
-  --color-bg-green: #e8f1e9;  /* خلفية الأقسام الناعمة */
-  --color-brown: #8b6347;     /* بني ترابي: زر ثانوي وشارات */
-  --color-cream: #f8f6f0;     /* الخلفية الرئيسية */
+  --color-primary: #166534;   /* الأخضر الرئيسي: أزرار وعناوين */
+  --color-dark: #14532d;      /* أخضر غامق: فوتر وأقسام قوية */
+  --color-natural: #6b8f71;   /* أخضر طبيعي: أيقونات وتمييز */
+  --color-bg-green: #eaf2eb;  /* خلفية الأقسام الناعمة */
+  --color-brown: #64748b;     /* بني ترابي: زر ثانوي وشارات */
+  --color-cream: #f8faf8;     /* الخلفية الرئيسية */
   --color-text: #1f2937;      /* النص (رمادي غامق) */
   --heading: #14532d;         /* العناوين الرئيسية: أخضر غامق */
   --note: #a7f3d0;            /* الملاحظات والنصوص الصغيرة فوق الخلفيات الغامقة: أخضر فاتح */
@@ -24,11 +24,11 @@
   --green-50: #f1f6f1;
   --green-100: var(--color-bg-green);
   --green-400: var(--color-natural);
-  --green-500: #3b7d60;
+  --green-500: #2e7d59;
   --green-600: var(--color-primary);
-  --green-700: #1d4d3a;
+  --green-700: #0f766e;
   --green-800: var(--color-dark);
-  --green-950: #0f2a20;
+  --green-950: #14532d;
   --brown-700: #75523a;
   --lime: var(--color-primary);
   --lime-hover: var(--color-dark);
@@ -36,8 +36,8 @@
   --bg: var(--color-cream);
   --surface: #ffffff;
   --text: var(--color-text);
-  --text-soft: #4b5563;
-  --line: #e1e6dc;
+  --text-soft: #64748b;
+  --line: #dce7de;
 
   --glass-bg: rgba(255, 255, 255, 0.55);
   --glass-line: rgba(255, 255, 255, 0.45);

@@ -1,0 +1,126 @@
+/* Photo direction for the "ازرع أثر" page only.
+   The colleges championship page keeps its original imagery and backgrounds. */
+.th-hero .th-bg {
+  background:
+    linear-gradient(180deg, rgba(12, 35, 25, .28) 0%, rgba(12, 35, 25, .38) 48%, rgba(12, 35, 25, .88) 100%),
+    url("../assets/plant-impact-hero-bench.jpg") center 68% / cover no-repeat;
+  animation: none;
+}
+
+/* The lone tree on the hill is used as a quiet backdrop for the impact section. */
+.college-participation {
+  background:
+    linear-gradient(115deg, rgba(13, 48, 32, .76), rgba(20, 65, 43, .72)),
+    url("../assets/plant-impact-tree-hill.jpg") center 56% / cover no-repeat;
+}
+
+/* The sunlit tree image continues through the lower tree-list sections. */
+.section-alt {
+  background:
+    linear-gradient(rgba(247, 250, 245, .78), rgba(247, 250, 245, .84)),
+    url("../assets/plant-impact-sunlit-grove.jpg") center 48% / cover no-repeat;
+  background-attachment: scroll;
+}
+
+/* Keep the photograph visible in light mode too; trees-v5 previously
+   replaced this background with a flat color on light-theme devices. */
+[data-theme="light"] .section-alt {
+  background:
+    linear-gradient(rgba(247, 250, 245, .78), rgba(247, 250, 245, .84)),
+    url("../assets/plant-impact-sunlit-grove.jpg") center 48% / cover no-repeat;
+  background-attachment: scroll;
+}
+
+@media (max-width: 700px) {
+  .th-hero .th-bg {
+    background-position: 56% 70%;
+  }
+  .college-participation {
+    background-position: 52% center;
+  }
+  .section-alt {
+    background-position: 54% center;
+  }
+}
+
+/* أرقام أثر المبادرة: بطاقة واحدة تعبر نهاية الهيرو، مثل الصفحة الرئيسية */
+.tree-impact-strip {
+  position: relative;
+  z-index: 8;
+  margin-top: -2.8rem;
+  margin-bottom: 1.6rem;
+  padding: 0;
+  background: transparent;
+}
+.tree-impact-strip .impact-stats {
+  width: min(100%, 52rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid rgba(107, 143, 113, .28);
+  border-radius: 1.25rem;
+  background: rgba(248, 250, 245, .96);
+  box-shadow: 0 14px 34px rgba(20, 65, 40, .16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.tree-impact-strip .impact-stat {
+  min-width: 0;
+  min-height: 112px;
+  padding: 1rem .8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .28rem;
+  text-align: center;
+  color: #1F2937;
+}
+.tree-impact-strip .impact-stat + .impact-stat {
+  border-inline-start: 1px solid rgba(107, 143, 113, .24);
+}
+.tree-impact-strip .impact-stat-icon {
+  width: 2.15rem;
+  height: 2.15rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(76, 175, 80, .13);
+  font-size: 1.15rem;
+}
+.tree-impact-strip .impact-stat-number {
+  display: block;
+  color: #14532D;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.08;
+  direction: ltr;
+}
+.tree-impact-strip .impact-stat-label {
+  display: block;
+  max-width: 13rem;
+  color: #4B5563;
+  font-size: clamp(.72rem, 1.25vw, .88rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+[data-theme="dark"] .tree-impact-strip .impact-stats {
+  background: rgba(20, 45, 33, .94);
+  border-color: rgba(164, 195, 162, .22);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .24);
+}
+[data-theme="dark"] .tree-impact-strip .impact-stat { color: #F8F6F0; }
+[data-theme="dark"] .tree-impact-strip .impact-stat + .impact-stat { border-inline-start-color: rgba(164, 195, 162, .2); }
+[data-theme="dark"] .tree-impact-strip .impact-stat-icon { background: rgba(164, 195, 162, .15); }
+[data-theme="dark"] .tree-impact-strip .impact-stat-number { color: #A7F3D0; }
+[data-theme="dark"] .tree-impact-strip .impact-stat-label { color: rgba(248, 246, 240, .76); }
+@media (max-width: 700px) {
+  .tree-impact-strip { margin-top: -2.15rem; margin-bottom: 1.2rem; }
+  .tree-impact-strip .impact-stats { width: min(100% - 1.5rem, 34rem); border-radius: 1rem; }
+  .tree-impact-strip .impact-stat { min-height: 100px; padding: .75rem .35rem; gap: .22rem; }
+  .tree-impact-strip .impact-stat-icon { width: 1.8rem; height: 1.8rem; font-size: 1rem; }
+  .tree-impact-strip .impact-stat-number { font-size: clamp(1.35rem, 6vw, 1.8rem); }
+  .tree-impact-strip .impact-stat-label { font-size: clamp(.62rem, 2.35vw, .75rem); }
+}

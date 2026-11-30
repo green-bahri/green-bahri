@@ -549,3 +549,38 @@
 .hero-card .hero-sub { font-family: var(--font); font-weight: 700; letter-spacing: .01em; }
 @media (min-width: 900px) { .hero-card p.hero-sub { font-size: 1.6rem; line-height: 1.5; max-width: none; } }
 @media (max-width: 899px) { .hero-card p.hero-sub { font-size: 1.15rem; } }
+
+/* ---- فواصل ذهبية ومسافات متوازنة بين أقسام الصفحة الرئيسية ---- */
+#vision.vision,
+#explore.vision {
+  position: relative;
+  isolation: isolate;
+}
+#vision.vision {
+  padding-bottom: clamp(3rem, 5vw, 4.25rem);
+}
+#explore.vision {
+  padding-top: clamp(3rem, 5vw, 4.25rem);
+}
+#vision.vision::before,
+#explore.vision::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(to left, transparent 0%, rgba(232,176,74,.35) 12%, var(--sun) 32%, var(--sun-soft) 50%, var(--sun) 68%, rgba(232,176,74,.35) 88%, transparent 100%);
+  box-shadow: 0 0 12px rgba(232,176,74,.18);
+}
+#vision.vision .section-head,
+#explore.vision .section-head {
+  margin-bottom: clamp(1.8rem, 3vw, 2.6rem);
+}
+@media (max-width: 899px) {
+  #vision.vision { padding-bottom: 2.8rem; }
+  #explore.vision { padding-top: 2.8rem; }
+  #vision.vision .section-head,
+  #explore.vision .section-head { margin-bottom: 1.65rem; }
+}

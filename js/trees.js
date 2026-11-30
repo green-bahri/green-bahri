@@ -3,98 +3,91 @@
   const areas = GB0.areas;      /* تُملأ في مكانها بعد تحميل المناطق (GB.zonesReady) */
   let colleges = [];            /* من جدول colleges */
   let trees = [];               /* من public_plantings (التوثيقات المعتمدة) */
-  /* ========== قسم مشاركة الكليات (المرحلة 3) ========== */
-  (function buildColleges() {
-    /* تقدير الأثر لشجرة ظل كبيرة ناضجة. عدّل الأرقام هنا فقط.
-       co2: متوسط 22 كجم/سنة (المدى 10–40). o2: 22 × 32/44 ≈ 16 كجم (معادلة البناء الضوئي).
-       shade: تاج قطره 8 م ≈ 50 م². */
+  /* ========== لوحة أثر المبادرة + حاسبة الأثر ========== */
+  (function buildImpactDashboard() {
+    const section = document.getElementById("college-participation");
+    const range = document.getElementById("cc-range");
+    const out = document.getElementById("cc-count");
+    if (!section || !range || !out) return;
+
     const PER_TREE = { shade: 50, co2: 22, o2: 16 };
     const n = (v) => Math.round(v).toLocaleString("ar-EG");
-    const section = document.getElementById("college-participation");
-    const right = document.getElementById("cp-right"), left = document.getElementById("cp-left");
-    if (!section || !right || !left) return;
+    const els = {
+      shade: document.getElementById("cc-shade"),
+      co2: document.getElementById("cc-co2"),
+      o2: document.getElementById("cc-o2")
+    };
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    /* ----- بطاقات الكليات: أكثر 6 كليات زراعة، من college_leaderboard ----- */
-    const TOP_N = 6;
-    function buildCards(list) {
-      right.textContent = ""; left.textContent = "";
-      const rows = list.map((c) => ({ id: c.college_id, name: c.name, total: c.trees_planted || 0, points: c.points || 0 }))
-        .sort((x, y) => y.total - x.total || y.points - x.points || x.name.localeCompare(y.name, "ar"))
-        .slice(0, TOP_N);
-      const max = Math.max(...rows.map((r) => r.total), 1);
-      rows.forEach((r) => (r.rank = 1 + rows.filter((x) => x.total > r.total).length));
-      rows.forEach((r, i) => {
-        const el = document.createElement("article");
-        el.className = "cc-card" + (r.rank === 1 && r.total ? " is-lead" : "");
-        el.innerHTML = `
-          <header><span class="cc-rank"></span><h3></h3></header>
-          <p class="cc-big"><b></b><span>شجرة</span></p>
-          <div class="cc-bar"><i></i></div>
-          <ul class="cc-mini"><li></li><li></li></ul>`;
-        el.querySelector(".cc-rank").textContent = n(r.rank);
-        el.querySelector("h3").textContent = r.name;
-        el.querySelector(".cc-big b").textContent = n(r.total);
-        const bar = el.querySelector(".cc-bar i");
-        bar.dataset.w = Math.round((r.total / max) * 100);
-        if (section.classList.contains("is-in")) bar.style.width = bar.dataset.w + "%"; /* لو القسم ظهر قبل وصول البيانات */
-        const li = el.querySelectorAll(".cc-mini li");
-        li[0].textContent = n(r.points) + " نقطة";
-        li[1].textContent = n(r.total * PER_TREE.co2) + " كجم كربون سنوياً عند النضج";
-        el.style.setProperty("--d", (i * 90) + "ms"); el.style.setProperty("--o", i);
-        (i % 2 === 0 ? right : left).appendChild(el);
-      });
-    }
-    (GB0.rest ? GB0.rest("college_leaderboard?select=college_id,name,points,trees_planted") : Promise.reject(new Error("no rest")))
-      .then(buildCards)
-      .catch((e) => {
-        console.warn("[college cards]", e);
-        right.innerHTML = '<p class="cc-note" style="text-align:center">تعذّر تحميل ترتيب الكليات الآن. جرّب لاحقاً.</p>';
-      });
-
-    /* ----- إحصائيات الأثر (عدّاد ناعم + شريط تحكم) ----- */
-    const range = document.getElementById("cc-range"), out = document.getElementById("cc-count");
-    const els = { shade: document.getElementById("cc-shade"), co2: document.getElementById("cc-co2"), o2: document.getElementById("cc-o2") };
     const cur = { shade: 0, co2: 0, o2: 0 };
     let raf = 0;
-    function target(c) { return { shade: c * PER_TREE.shade, co2: c * PER_TREE.co2, o2: c * PER_TREE.o2 }; }
-    function paint() { for (const k in els) els[k].textContent = n(cur[k]); }
-    function tween(c) {
-      const to = target(c);
-      cancelAnimationFrame(raf);
-      if (reduce) { Object.assign(cur, to); paint(); return; }
-      const from = { ...cur }, t0 = performance.now(), dur = 700;
-      (function step(t) {
-        const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-        for (const k in cur) cur[k] = from[k] + (to[k] - from[k]) * e;
-        paint();
-        if (p < 1) raf = requestAnimationFrame(step);
-      })(t0);
-    }
-    range.addEventListener("input", () => { out.textContent = n(+range.value); tween(+range.value); });
-    out.textContent = n(+range.value);
 
-    /* ----- ظهور القسم: أشرطة + عدّاد + تعتيم بقية الصفحة ----- */
-    const dim = document.getElementById("cc-dim");
-    let played = false;
-    function play() {
-      if (played) return; played = true;
-      section.classList.add("is-in");
-      section.querySelectorAll("[data-w]").forEach((b) => (b.style.width = b.dataset.w + "%"));
-      tween(+range.value);
+    function paint() {
+      for (const key in els) els[key].textContent = n(cur[key]);
     }
-    function onScroll() {
-      const r = section.getBoundingClientRect(), vh = window.innerHeight;
-      const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-      const on = visible > Math.min(r.height, vh) * 0.6;
-      dim.classList.toggle("is-on", on);
-      if (r.top < vh * 0.7) play();
+    function tween(count) {
+      const to = {
+        shade: count * PER_TREE.shade,
+        co2: count * PER_TREE.co2,
+        o2: count * PER_TREE.o2
+      };
+      cancelAnimationFrame(raf);
+      if (reduce) {
+        Object.assign(cur, to);
+        paint();
+        return;
+      }
+      const from = { ...cur };
+      const started = performance.now();
+      const duration = 650;
+      (function step(now) {
+        const progress = Math.min((now - started) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        for (const key in cur) cur[key] = from[key] + (to[key] - from[key]) * eased;
+        paint();
+        if (progress < 1) raf = requestAnimationFrame(step);
+      })(started);
     }
-    let tick = false;
-    window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; onScroll(); }); } }, { passive: true });
-    window.addEventListener("resize", onScroll);
-    onScroll();
+
+    function setCount(count, colleges) {
+      const planted = Math.max(0, Number(count) || 0);
+      const participating = Math.max(0, Number(colleges) || 0);
+      document.getElementById("impact-planted").textContent = n(planted);
+      document.getElementById("impact-colleges").textContent = n(participating);
+
+      /* يبدأ المؤشر من الرقم الفعلي، ولا يسمح بالنزول تحته؛ يمكن للزائر زيادة العدد فقط. */
+      const max = Math.max(500, planted + 100);
+      range.min = String(planted);
+      range.max = String(max);
+      range.value = String(planted);
+      out.textContent = n(planted);
+      document.getElementById("impact-current").textContent =
+        "العدد الحالي " + n(planted) + " شجرة. يمكنك زيادة العدد لمعرفة الأثر المتوقع.";
+      tween(planted);
+    }
+
+    range.addEventListener("input", () => {
+      const value = Math.max(Number(range.min), Number(range.value));
+      range.value = String(value);
+      out.textContent = n(value);
+      tween(value);
+    });
+
+    /* لا نعرض أرقاماً تخمينية عند تعذّر الاتصال بقاعدة البيانات. */
+    (GB0.statsReady || Promise.resolve(null)).then((stats) => {
+      if (!stats) {
+        document.getElementById("impact-planted").textContent = "—";
+        document.getElementById("impact-colleges").textContent = "—";
+        document.getElementById("impact-current").textContent =
+          "تعذّر تحميل الأرقام حالياً. حاول تحديث الصفحة.";
+        range.disabled = true;
+        return;
+      }
+      setCount(stats.trees, stats.colleges);
+    }).catch(() => {
+      range.disabled = true;
+    });
   })();
+
   /* آخر زراعة في الهيرو + تقدم الحملة: من site_stats (GB.statsReady) */
   (function () {
     const goal = GB0.campaignGoal || 150;
