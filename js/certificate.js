@@ -21,8 +21,8 @@
   const serial = "GB-" + Math.random().toString(36).slice(2, 7).toUpperCase();
 
   function fit(text, max, size, weight) { // يصغّر الخط لو النص طويل
-    let s = size; ctx.font = `${weight} ${s}px Thmanyah, Tajawal, sans-serif`;
-    while (ctx.measureText(text).width > max && s > 30) { s -= 4; ctx.font = `${weight} ${s}px Thmanyah, Tajawal, sans-serif`; }
+    let s = size; ctx.font = `${weight} ${s}px Thmanyah, "IBM Plex Sans Arabic", sans-serif`;
+    while (ctx.measureText(text).width > max && s > 30) { s -= 4; ctx.font = `${weight} ${s}px Thmanyah, "IBM Plex Sans Arabic", sans-serif`; }
     return s;
   }
   function line(text, y, size, color, weight = 700, max = 1100) {
@@ -30,7 +30,7 @@
   }
 
   async function draw() {
-    try { await document.fonts.load("800 60px Thmanyah"); await document.fonts.load("500 30px Thmanyah"); await document.fonts.load("800 60px Tajawal"); await document.fonts.load("500 30px Tajawal"); } catch (e) {}
+    try { await document.fonts.load("800 60px Thmanyah"); await document.fonts.load("500 30px Thmanyah"); await document.fonts.load("700 60px \"IBM Plex Sans Arabic\""); await document.fonts.load("500 30px \"IBM Plex Sans Arabic\""); } catch (e) {}
     const name = $("c-name").value.trim() || "اسمك هنا";
     const sp = species.find((s) => s.id === $("c-species").value) || species[0];
     const col = colleges.find((c) => c.id === $("c-college").value);
@@ -61,9 +61,9 @@
     if (col) line("باسم " + col.name, 805, 38, C.text, 500);
     if (pic) { const ar = pic.width / pic.height, w = Math.min(250, ar * 150), h = w / ar; ctx.drawImage(pic, W / 2 - w / 2, 835, w, h); }
     line("«شتلة بتفرق»", 1040, 44, C.primary, 800);
-    ctx.textAlign = "right"; ctx.fillStyle = C.text; ctx.font = "500 28px Thmanyah, Tajawal, sans-serif";
+    ctx.textAlign = "right"; ctx.fillStyle = C.text; ctx.font = "500 28px Thmanyah, "IBM Plex Sans Arabic", sans-serif";
     ctx.fillText("التاريخ: " + date, W - 230, H - 112);
-    ctx.textAlign = "left"; ctx.direction = "ltr"; ctx.font = "700 26px Thmanyah, Tajawal, sans-serif"; ctx.fillStyle = C.primary;
+    ctx.textAlign = "left"; ctx.direction = "ltr"; ctx.font = "700 26px Thmanyah, "IBM Plex Sans Arabic", sans-serif"; ctx.fillStyle = C.primary;
     ctx.fillText("No. " + serial, 230, H - 112);
     ctx.direction = "rtl";
   }

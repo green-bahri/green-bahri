@@ -5,12 +5,12 @@
    ========================================================= */
 
 /* ---------- الخطوط ----------
-   الخط الأساسي Tajawal (يُحمَّل من Google Fonts في ملفات HTML). */
+   الخط الأساسي IBM Plex Sans Arabic (يُحمَّل من Google Fonts في ملفات HTML). */
 
 /* ---------- خط ثمانية (Thmanyah) ----------
    ترخيص الخط لا يسمح برفع ملفاته أو استضافتها على موقع أو سيرفر (والمستودع العام على GitHub يُعدّ استضافة)،
    لذلك لا نعرّفه بـ @font-face. يظهر الخط فقط على الأجهزة المثبّت عليها (مثل لابتوب العرض)،
-   وغيرها يرى Tajawal تلقائياً. اسم الخط للمطابقة يُفحص في font-check.html. */
+   وغيرها يرى IBM Plex Sans Arabic (يُحمَّل من Google Fonts في ملفات HTML). اسم الخط للمطابقة يُفحص في font-check.html. */
 
 /* ---------- المتغيرات ---------- */
 :root {
@@ -48,7 +48,7 @@
   --nav-link: #3a4a40;
   --nav-link-hover: var(--green-700);
 
-  --font: "thmanyah", "Thmanyah", "Thmanyah Sans", "Tajawal", system-ui, sans-serif; /* ثمانية لو مثبّت على الجهاز، وإلا تجاوال */
+  --font: "thmanyah", "Thmanyah", "IBM Plex Sans Arabic", system-ui, sans-serif; /* ثمانية لو مثبّت على الجهاز، وإلا IBM Plex Sans Arabic من Google Fonts */
   --container: 72rem;
   --radius: 1rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
