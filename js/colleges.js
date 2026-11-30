@@ -169,6 +169,8 @@
   };
   const pointsTrigger = $('#open-points');
   if (pointsTrigger) pointsTrigger.addEventListener('click', openPoints);
+  const heroPointsTrigger = $('#hero-open-points');
+  if (heroPointsTrigger) heroPointsTrigger.addEventListener('click', openPoints);
   $$('[data-close-points]').forEach(el => el.addEventListener('click', closePoints));
 
   // Mission submission flow. A real admin handoff is enabled only when the project
