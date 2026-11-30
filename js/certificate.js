@@ -61,9 +61,9 @@
     if (col) line("باسم " + col.name, 805, 38, C.text, 500);
     if (pic) { const ar = pic.width / pic.height, w = Math.min(250, ar * 150), h = w / ar; ctx.drawImage(pic, W / 2 - w / 2, 835, w, h); }
     line("«شتلة بتفرق»", 1040, 44, C.primary, 800);
-    ctx.textAlign = "right"; ctx.fillStyle = C.text; ctx.font = "500 28px Thmanyah, \"IBM Plex Sans Arabic\", sans-serif";
+    ctx.textAlign = "right"; ctx.fillStyle = C.text; ctx.font = "500 28px Thmanyah, "IBM Plex Sans Arabic", sans-serif";
     ctx.fillText("التاريخ: " + date, W - 230, H - 112);
-    ctx.textAlign = "left"; ctx.direction = "ltr"; ctx.font = "700 26px Thmanyah, \"IBM Plex Sans Arabic\", sans-serif"; ctx.fillStyle = C.primary;
+    ctx.textAlign = "left"; ctx.direction = "ltr"; ctx.font = "700 26px Thmanyah, "IBM Plex Sans Arabic", sans-serif"; ctx.fillStyle = C.primary;
     ctx.fillText("No. " + serial, 230, H - 112);
     ctx.direction = "rtl";
   }

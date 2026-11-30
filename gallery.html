@@ -5,16 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>معرضنا | جرين بحري</title>
   <meta name="description" content="معرضنا: لقطات حقيقية من ميدان مبادرة جرين بحري لتشجير جامعة بحري، من الشتلة الأولى إلى الفريق الذي صنع الفرق.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ar_AR">
-  <meta property="og:site_name" content="جرين بحري">
   <meta property="og:title" content="معرضنا | جرين بحري">
-  <meta property="og:description" content="معرضنا: لقطات حقيقية من ميدان مبادرة جرين بحري لتشجير جامعة بحري، من الشتلة الأولى إلى الفريق الذي صنع الفرق.">
-  <meta property="og:url" content="https://green-bahri.github.io/green-bahri/gallery.html">
-  <meta property="og:image" content="https://green-bahri.github.io/green-bahri/assets/og-cover.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="أيادٍ زرعت، فأثمر الأثر. لقطات من ميدان مبادرة جرين بحري.">
+  <meta property="og:image" content="assets/gallery/g4.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +16,6 @@
   <link rel="stylesheet" href="css/gallery.css">
   <link rel="stylesheet" href="css/gallery-community.css?v=20261128">
   <link rel="stylesheet" href="css/gallery-book.css">
-  <link rel="stylesheet" href="css/spirit.css?v=1">
   <!-- يعلّم الصفحة أن الجافاسكربت شغّال، فتُخفى عناصر الظهور التدريجي فقط حين يكون الكشف ممكناً -->
   <script>document.documentElement.classList.add("gx-js");setTimeout(function(){if(!window.__gxReady)document.documentElement.classList.remove("gx-js")},5000);</script>
   <script src="js/main.js" defer></script>
@@ -31,8 +23,6 @@
   <script src="js/gallery.js" defer></script>
   <script src="js/gallery-community.js?v=20261128" defer></script>
   <script src="js/gallery-book.js" defer></script>
-  <link rel="stylesheet" href="css/mobile-pro.css?v=1">
-  <script src="js/mobile-pro.js?v=1" defer></script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -43,7 +33,6 @@
 
     <!-- ===== A) الهيرو السينمائي ===== -->
     <section class="gx-hero" aria-labelledby="gx-title">
-      <div class="leaf-shade" aria-hidden="true"><i></i><i></i></div>
       <div class="gx-hero-media" aria-hidden="true">
         <video class="gx-hero-video" src="assets/gallery/hero-loop.mp4" poster="assets/gallery/hero-loop.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
       </div>
@@ -88,29 +77,6 @@
       </div>
     </section>
 
-    <!-- ===== H) قبل وبعد ===== -->
-    <section class="gx-compare" id="compare-sec" aria-labelledby="gx-cmp-h">
-      <div class="container">
-        <div class="gx-head gx-reveal">
-          <span class="gx-kicker">التحوّل</span>
-          <h2 id="gx-cmp-h" data-split>المكان كان كيف... <em>وهسع بقى كيف؟</em></h2>
-          <p>صور حقيقية للموقع نفسه، توثّق التغيير الذي صنعته أيدينا في جامعة بحري.</p>
-        </div>
-        <div id="compare" class="gx-compare-list"></div>
-      </div>
-    </section>
-
-    <!-- ===== D) فصول الحكاية ===== -->
-    <section class="gx-story" id="gx-story" aria-labelledby="gx-story-h">
-      <div class="container">
-        <div class="gx-head gx-reveal">
-          <span class="gx-kicker">الحكاية</span>
-          <h2 id="gx-story-h" data-split>أربعة فصول، من البذرة إلى الفريق</h2>
-          <p>كل أثر يبدأ بخطوة صغيرة. هكذا مشينا.</p>
-        </div>
-        <div id="gx-chapters"></div>
-      </div>
-    </section>
 
     <!-- ===== إحصائيات المعرض ===== -->
     <section class="gx-sig-wrap gx-stats-only" aria-label="أرقام المعرض">
@@ -177,6 +143,31 @@
             <p class="gxc-privacy">لن نعرض رقم هاتفك أو بياناتك الخاصة في المعرض. لا ترفع صوراً لأشخاص دون موافقتهم.</p>
           </form>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== H) قبل وبعد ===== -->
+    <section class="gx-compare" id="compare-sec" aria-labelledby="gx-cmp-h">
+      <div class="container">
+        <div class="gx-head gx-reveal">
+          <span class="gx-kicker">التحوّل</span>
+          <h2 id="gx-cmp-h" data-split>المكان كان كيف... <em>وهسع بقى كيف؟</em></h2>
+          <p>صور حقيقية للموقع نفسه، توثّق التغيير الذي صنعته أيدينا في جامعة بحري.</p>
+        </div>
+        <div id="compare" class="gx-compare-list"></div>
+      </div>
+    </section>
+
+
+    <!-- ===== D) فصول الحكاية ===== -->
+    <section class="gx-story" id="gx-story" aria-labelledby="gx-story-h">
+      <div class="container">
+        <div class="gx-head gx-reveal">
+          <span class="gx-kicker">الحكاية</span>
+          <h2 id="gx-story-h" data-split>أربعة فصول، من البذرة إلى الفريق</h2>
+          <p>كل أثر يبدأ بخطوة صغيرة. هكذا مشينا.</p>
+        </div>
+        <div id="gx-chapters"></div>
       </div>
     </section>
 
