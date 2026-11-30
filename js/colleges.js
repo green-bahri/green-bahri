@@ -52,9 +52,9 @@
 
   // Stats
   const collegeStat = $('.stat-main .counter');
-  if (collegeStat) collegeStat.dataset.chCount = '16'; // fixed competition configuration supplied by the project brief
+  if (collegeStat) collegeStat.dataset.count = '16'; // fixed competition configuration supplied by the project brief
   const studentStat = $$('.stats .counter')[1];
-  if (studentStat) studentStat.dataset.chCount = fmt(totalStudents);
+  if (studentStat) studentStat.dataset.count = fmt(totalStudents);
   const maxEl = $('#max-points');
   if (maxEl) maxEl.textContent = maxPointTaskExists ? fmt(50) : (maxMissionPoints ? fmt(maxMissionPoints) : '—');
   const caption = $('#points-caption');
@@ -79,7 +79,7 @@
     podium.innerHTML = podiumRows.map((r,i) => {
       if (!r) return '';
       const rank = [2,1,3][i];
-      return `<article class="pod-place ${rank===1?'first':rank===2?'second':'third'}"><div class="medal ${medals[rank]}"><span>${rank===1?'★':rank===2?'Ⅱ':'Ⅲ'}</span></div><small>المركز ${rank===1?'الأول':rank===2?'الثاني':'الثالث'}</small><b>${safe(r.college.name)}</b><p>${fmt(r.trees)} شجرة · ${fmt(r.studentsCount)} طالب</p><strong>${fmt(r.points)} نقطة</strong><div class="ch-pod-step">0${rank}</div></article>`;
+      return `<article class="pod-place ${rank===1?'first':rank===2?'second':'third'}"><div class="medal ${medals[rank]}"><span>${rank===1?'★':rank===2?'Ⅱ':'Ⅲ'}</span></div><small>المركز ${rank===1?'الأول':rank===2?'الثاني':'الثالث'}</small><b>${safe(r.college.name)}</b><p>${fmt(r.trees)} شجرة · ${fmt(r.studentsCount)} طالب</p><strong>${fmt(r.points)} نقطة</strong><div class="pod-step">0${rank}</div></article>`;
     }).join('');
   }
 
@@ -110,19 +110,19 @@
 
   // Collective impact counters
   const impactCounters = $$('.impact-metrics .counter');
-  [totalTrees,totalStudents,participating.length].forEach((value,i)=>{if(impactCounters[i])impactCounters[i].dataset.chCount=fmt(value)});
+  [totalTrees,totalStudents,participating.length].forEach((value,i)=>{if(impactCounters[i])impactCounters[i].dataset.count=fmt(value)});
 
   // Motion system: scroll reveal + counters + stagger; respect reduced motion.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animateCounter = el => {
-    const target = Number(String(el.dataset.chCount || '0').replace(/,/g,'')) || 0;
+    const target = Number(String(el.dataset.count || '0').replace(/,/g,'')) || 0;
     if (reduced || target === 0) { el.textContent = fmt(target); return; }
     const start = performance.now(), duration = 1250;
     const tick = now => { const p=Math.min(1,(now-start)/duration); const eased=1-Math.pow(1-p,3); el.textContent=fmt(Math.round(target*eased)); if(p<1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   };
   const reveal = el => { el.classList.add('is-visible'); $$('.counter',el).forEach(animateCounter); };
-  const revealEls = $$('.ch-reveal');
+  const revealEls = $$('.reveal');
   if ('IntersectionObserver' in window && !reduced) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){reveal(entry.target);observer.unobserve(entry.target);}}),{threshold:.12});
     revealEls.forEach(el=>observer.observe(el));
@@ -131,7 +131,7 @@
   $$('.stats .counter').forEach(animateCounter);
 
   // Very subtle hero-tree parallax; disabled for reduced-motion preferences.
-  const hero = $('.ch-hero');
+  const hero = $('.hero');
   const treeStage = $('.tree-stage');
   if (hero && treeStage && !reduced) {
     let parallaxQueued = false;
@@ -148,6 +148,109 @@
       }
     }, {passive:true});
     updateHeroParallax();
+  }
+
+
+  // Compact points disclosure dialog (keeps the page short).
+  const pointsModal = $('#points-modal');
+  const openPoints = () => {
+    if (!pointsModal) return;
+    pointsModal.hidden = false;
+    document.body.classList.add('points-open');
+    const closeButton = $('[data-close-points]', pointsModal);
+    if (closeButton) closeButton.focus();
+  };
+  const closePoints = () => {
+    if (!pointsModal) return;
+    pointsModal.hidden = true;
+    document.body.classList.remove('points-open');
+    const trigger = $('#open-points');
+    if (trigger) trigger.focus();
+  };
+  const pointsTrigger = $('#open-points');
+  if (pointsTrigger) pointsTrigger.addEventListener('click', openPoints);
+  $$('[data-close-points]').forEach(el => el.addEventListener('click', closePoints));
+
+  // Mission submission flow. A real admin handoff is enabled only when the project
+  // provides window.GB.submitContribution (for example, a Supabase-backed handler).
+  const missionDetails = {
+    plant: {title:'ازرع ووثّق', intro:'سجّل عدد الأشجار التي زرعتها وأرفق صور التوثيق.', fields:'<label>عدد الأشجار المزروعة<input name="trees_count" type="number" min="1" step="1" required placeholder="مثلاً: 3"></label><label>موقع الزراعة<input name="location" required placeholder="الموقع داخل الجامعة"></label><label>تاريخ الزراعة<input name="activity_date" type="date" required></label>'},
+    water: {title:'إحياء مجرى المياه القديم', intro:'قدّم تفاصيل مشروع الإحياء وحدد أعضاء الفريق المشاركين.', fields:'<label>موقع العمل<input name="location" required placeholder="حدد موقع مجرى المياه"></label><label>تاريخ التنفيذ<input name="activity_date" type="date" required></label><label>طبيعة الأعمال المنفذة<textarea name="work_details" rows="3" required placeholder="تنظيف، إزالة مخلفات، إصلاح..."></textarea></label>'},
+    camera: {title:'عدسة Green Bahri', intro:'أرسل صورك البيئية الأصلية مع وصف مكان وتاريخ التصوير.', fields:'<label>عدد الصور المرفقة<input name="photo_count" type="number" min="1" required placeholder="عدد الصور"></label><label>مكان التصوير<input name="location" required placeholder="أين التقطت الصور؟"></label><label>تاريخ التصوير<input name="activity_date" type="date" required></label>'},
+    video: {title:'فيديو يصنع الوعي', intro:'قدّم الفيديو التوعوي وبياناته، وأرفق ملف الفيديو أو رابط المشاهدة.', fields:'<label>عنوان الفيديو<input name="video_title" required placeholder="عنوان العمل"></label><label>رابط الفيديو (إن وجد)<input name="video_url" type="url" placeholder="https://..."></label><label>تاريخ الإنتاج<input name="activity_date" type="date" required></label>'}
+  };
+  const modal = $('#submission-modal');
+  const form = $('#mission-submission-form');
+  const extraFields = $('#mission-extra-fields');
+  const notice = $('#submission-notice');
+  const collegeOptions = $('#gb-college-options');
+  if (collegeOptions) {
+    collegesSource.forEach(c => {
+      const option=document.createElement('option');
+      option.value=String(c.name ?? c.id);
+      collegeOptions.appendChild(option);
+    });
+  }
+  let activeMission = '';
+  const openMission = key => {
+    if (!modal || !form || !missionDetails[key]) return;
+    activeMission=key;
+    const detail=missionDetails[key];
+    $('#submission-title').textContent=detail.title;
+    $('#submission-intro').textContent=detail.intro;
+    $('#form-mission-type').value=key;
+    extraFields.innerHTML=detail.fields;
+    notice.textContent = typeof source.submitContribution === 'function'
+      ? 'بعد الإرسال ستصل المشاركة إلى الإدارة للمراجعة والاعتماد.'
+      : 'النموذج جاهز لاستقبال البيانات، لكن إرسالها للإدارة يحتاج ربط قاعدة بيانات المشروع أولاً.';
+    notice.classList.toggle('is-connected',typeof source.submitContribution === 'function');
+    modal.hidden=false;
+    document.body.classList.add('modal-open');
+    const first=form.querySelector('input[name="student_name"]');
+    if(first) first.focus();
+  };
+  const closeMission = () => {
+    if(!modal) return;
+    modal.hidden=true;
+    document.body.classList.remove('modal-open');
+  };
+  $$('[data-mission]').forEach(card => {
+    card.addEventListener('click',()=>openMission(card.dataset.mission));
+    card.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();openMission(card.dataset.mission);}
+    });
+  });
+  $$('[data-close-modal]').forEach(el=>el.addEventListener('click',closeMission));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(pointsModal&&!pointsModal.hidden)closePoints();else if(modal&&!modal.hidden)closeMission();}});
+  if(form){
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      if(!form.reportValidity()) return;
+      if(typeof source.submitContribution !== 'function'){
+        notice.textContent='لم تُرسل المشاركة بعد: هذه النسخة لا تحتوي على إعداد اتصال بقاعدة البيانات أو نقطة استقبال الإدارة. أضيفي إعداد الإرسال في المشروع لتمكين الاستلام الفعلي.';
+        notice.classList.add('is-warning');
+        return;
+      }
+      const submitButton=$('.submit-mission',form);
+      submitButton.disabled=true;
+      submitButton.textContent='جارٍ إرسال المشاركة...';
+      try{
+        const payload=new FormData(form);
+        payload.set('mission_type',activeMission);
+        payload.set('status','pending');
+        await source.submitContribution(payload);
+        notice.textContent='تم إرسال المشاركة بنجاح إلى الإدارة، وهي الآن بانتظار المراجعة والاعتماد.';
+        notice.classList.add('is-connected');
+        form.reset();
+        extraFields.innerHTML='';
+      }catch(error){
+        notice.textContent='تعذّر إرسال المشاركة حالياً. راجع الاتصال وحاول مرة أخرى.';
+        notice.classList.add('is-warning');
+      }finally{
+        submitButton.disabled=false;
+        submitButton.textContent='إرسال المشاركة للإدارة';
+      }
+    });
   }
 
   if (reduced) document.documentElement.classList.add('reduce-motion');
