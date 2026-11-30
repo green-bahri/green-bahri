@@ -708,3 +708,42 @@
 .vision .cards-2 .card h3 { color: var(--sun-soft); }
 .vision .cards-2 .card p { position: relative; z-index: 1; font-size: 1.05rem; line-height: 1.85; }
 @media (max-width: 899px) { .vision .cards-2 .card::after { font-size: 4.5rem; bottom: -1rem; } }
+
+
+/* =========================================================
+   المرحلة 4: الفوتر + حركة الدخول المتتابعة + لمسات أخيرة
+   ========================================================= */
+/* الفوتر (يُبنى من main.js، نلوّنه هنا للصفحة الرئيسية فقط) */
+.footer {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #153a2c 0%, var(--night-green) 100%);
+  border-top: 0; padding-top: 4rem;
+}
+.footer::before { /* خط ذهبي يتلاشى على الأطراف */
+  content: ""; position: absolute; inset-inline: 0; top: 0; height: 3px;
+  background: linear-gradient(to left, transparent, var(--sun) 30%, var(--sun-soft) 50%, var(--sun) 70%, transparent);
+}
+.footer::after { /* كلمة ضخمة شفافة كختم خلف المحتوى */
+  content: "GREEN BAHRI"; position: absolute; inset-inline: 0; bottom: -.18em; z-index: -1; text-align: center; direction: ltr;
+  font-size: clamp(3.4rem, 14vw, 11rem); font-weight: 900; line-height: 1; white-space: nowrap; pointer-events: none;
+  color: rgba(244,227,184,.05);
+}
+.footer .brand-text small, .footer-college strong { color: var(--sand); }
+.footer-college img { box-shadow: 0 0 0 3px rgba(232,176,74,.4); }
+.footer-bottom { border-top-color: rgba(232,176,74,.2); }
+
+/* ظهور متتابع للعناصر المتجاورة بدل ظهورها دفعة واحدة */
+.tiles .tile:nth-child(2) { transition-delay: .08s; }
+.tiles .tile:nth-child(3) { transition-delay: .16s; }
+.tiles .tile:nth-child(4) { transition-delay: .24s; }
+.how-step:nth-child(2) { transition-delay: .12s; }
+.how-step:nth-child(3) { transition-delay: .24s; }
+.vision .cards-2 .card:nth-child(2) { transition-delay: .12s; }
+.stat:nth-child(2) b { transition-delay: .1s; }
+/* بعد الظهور نرجّع سرعة الـ hover الطبيعية للبطاقات */
+.tile.in { transition-delay: 0s; }
+
+/* تمييز لوحة المفاتيح والتحديد بنفس هوية الصفحة */
+::selection { background: rgba(232,176,74,.45); color: #1b1608; }
+.tile:focus-visible, .cf-nav:focus-visible, .cf-card:focus-visible { outline-color: var(--sun); }
+@media (prefers-reduced-motion: reduce) { .tiles .tile, .how-step, .vision .cards-2 .card { transition-delay: 0s !important; } }
