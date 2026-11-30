@@ -1,0 +1,23 @@
+/* Shared Green Bahri site shell on the championship page */
+.championship-page { padding-top: 0; }
+.championship-page #site-header { position: relative; z-index: 60; }
+.championship-page .nav-wrap { position: fixed; inset: 0 0 auto; }
+.championship-page main { margin-top: 0; padding-top: 112px; }
+.championship-page .nav { font-family: "Tajawal", Tahoma, sans-serif; }
+.championship-page .nav .brand { display:flex; align-items:center; gap:.7rem; color:var(--text); }
+.championship-page .nav .brand-mark { width:2.6rem; height:2.6rem; display:grid; place-items:center; border-radius:.75rem; overflow:hidden; background:var(--color-primary); }
+.championship-page .nav .brand-mark img { width:30px; height:30px; object-fit:contain; }
+.championship-page .nav .brand-text strong { display:block; font-weight:900; line-height:1.2; }
+.championship-page .nav .brand-text small { display:block; font-size:.72rem; line-height:1.2; }
+.championship-page #site-footer { width:100%; }
+.championship-page .footer { max-width:none; width:100%; margin:0; padding-inline:5%; font-family:"Tajawal",Tahoma,sans-serif; }
+.championship-page .footer .container { max-width:1240px; margin-inline:auto; }
+.championship-page .footer .brand { color:inherit; }
+.championship-page .footer .brand-mark { width:2.6rem; height:2.6rem; }
+.championship-page .footer .brand-mark img { width:30px; height:30px; object-fit:contain; }
+.championship-page .footer .brand-text strong { color:#fff; }
+.championship-page .footer .brand-text small { color:var(--color-natural); }
+@media (max-width: 760px) {
+  .championship-page main { padding-top: 92px; }
+  .championship-page .nav-wrap { padding: .55rem .65rem 0; }
+}
