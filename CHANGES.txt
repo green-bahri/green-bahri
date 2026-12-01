@@ -2,7 +2,6 @@ FILES TO ADD / REPLACE (copy over the repo, same paths):
   colleges.html                  -> site navbar + footer (main.js), links css/championship.css
   css/championship.css           -> her stylesheet, scoped under .champ (was css/style.css)
   js/colleges.js                 -> her JS, selectors renamed (ch-hero, ch-reveal, data-ch-count)
-  js/main.js                     -> footer text: "تنفيذ طلاب علوم حاسوب 23/24 - جامعة بحري" (affects all pages)
   assets/championship-tree.webp  -> missing image
   assets/bahri-gate.webp         -> missing image
   map.html                       -> friend's original (Poppins font + css/map-css/Base.css)
