@@ -1,11 +1,4 @@
 "use strict";
-/*
- * analytics.js - tree zone view tracking with an offline queue
- *
- * Views that fail for transient reasons (offline, timeout, 5xx) are stored in IndexedDB and
- * sent when the connection returns. Permanent failures (e.g. RLS rejection) are dropped.
- * Note: queued events get the timestamp of when they are finally inserted (server default).
- */
 
 import { supabase, runQuery } from "./api.js";
 import { enqueuePendingEvent, peekPendingEvents, removePendingEvents } from "./offline.js";
@@ -37,7 +30,6 @@ export async function trackTreeZoneView(zoneId) {
   }
 }
 
-/** Sends queued events in batches. Stops at the first transient failure and retries later. */
 export async function flushPendingAnalytics() {
   if (flushing || !navigator.onLine) return;
   flushing = true;
@@ -51,8 +43,8 @@ export async function flushPendingAnalytics() {
         await sendRows(batch.map((item) => item.value));
         await removePendingEvents(keys);
       } catch (error) {
-        if (error && error.transient) break; // try again on the next "online" event
-        await removePendingEvents(keys); // permanent rejection: drop so it can't block the queue
+        if (error && error.transient) break;
+        await removePendingEvents(keys);
       }
     }
   } finally {
@@ -60,7 +52,6 @@ export async function flushPendingAnalytics() {
   }
 }
 
-/** Flushes any backlog now and again whenever the connection returns. Returns a destroy function. */
 export function initAnalytics() {
   const lifecycle = new AbortController();
   window.addEventListener("online", () => flushPendingAnalytics(), { signal: lifecycle.signal });

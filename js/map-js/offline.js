@@ -1,10 +1,7 @@
 "use strict";
-/*
- * offline.js - IndexedDB cache (tree zones + queued analytics events) and connectivity indicator
- */
 
 const DB_NAME = "bahri_map_cache";
-const DB_VERSION = 4; // v4 adds the pending_events store
+const DB_VERSION = 4;
 const TREE_ZONES_STORE = "tree_zones";
 const TREE_ZONES_KEY = "tree_zones_list";
 const PENDING_EVENTS_STORE = "pending_events";
@@ -15,9 +12,6 @@ const MAX_PENDING_EVENTS = 200;
 let dbPromise = null;
 let offlineIndicator = null;
 
-/* ═══════════════════════════════════════════════════════════
-   Connectivity indicator
-   ═══════════════════════════════════════════════════════════ */
 export function initOffline() {
   createOfflineIndicator();
 
@@ -49,9 +43,6 @@ function updateOnlineStatus(isOnline) {
   offlineIndicator.classList.toggle("visible", !isOnline);
 }
 
-/* ═══════════════════════════════════════════════════════════
-   IndexedDB: ONE shared connection (previously a new one per call, never closed)
-   ═══════════════════════════════════════════════════════════ */
 function getDB() {
   if (dbPromise) return dbPromise;
 
@@ -75,7 +66,6 @@ function getDB() {
 
     req.onsuccess = () => {
       const db = req.result;
-      // Another tab upgrades the schema: release our connection so it is not blocked
       db.onversionchange = () => { db.close(); dbPromise = null; };
       db.onclose = () => { dbPromise = null; };
       resolve(db);
@@ -101,9 +91,6 @@ const transactionDone = (tx) =>
     tx.onabort = () => reject(tx.error || new Error("Transaction aborted"));
   });
 
-/* ═══════════════════════════════════════════════════════════
-   Tree zones cache  (stored as { savedAt, zones }; legacy plain arrays still load)
-   ═══════════════════════════════════════════════════════════ */
 export async function saveTreeZonesToCache(zones) {
   try {
     const db = await getDB();
@@ -117,7 +104,6 @@ export async function saveTreeZonesToCache(zones) {
   }
 }
 
-/** @returns {Promise<{zones: Array, savedAt: number|null} | null>} */
 export async function loadTreeZonesCacheEntry() {
   try {
     const db = await getDB();
@@ -132,15 +118,11 @@ export async function loadTreeZonesCacheEntry() {
   }
 }
 
-/** Kept for backwards compatibility: just the zones array (or null). */
 export async function loadTreeZonesFromCache() {
   const entry = await loadTreeZonesCacheEntry();
   return entry ? entry.zones : null;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Areas cache (building / place name labels), stored as { savedAt, areas }
-   ═══════════════════════════════════════════════════════════ */
 export async function saveAreasToCache(areas) {
   try {
     const db = await getDB();
@@ -154,7 +136,6 @@ export async function saveAreasToCache(areas) {
   }
 }
 
-/** Same shape as loadTreeZonesCacheEntry: { zones, savedAt } (zones = the areas array) */
 export async function loadAreasCacheEntry() {
   try {
     const db = await getDB();
@@ -167,9 +148,6 @@ export async function loadAreasCacheEntry() {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Pending analytics events (queued while offline / on transient failures)
-   ═══════════════════════════════════════════════════════════ */
 export async function enqueuePendingEvent(row) {
   try {
     const db = await getDB();
@@ -191,7 +169,6 @@ export async function enqueuePendingEvent(row) {
   }
 }
 
-/** @returns {Promise<Array<{key: IDBValidKey, value: object}>>} */
 export async function peekPendingEvents(limit = 50) {
   try {
     const db = await getDB();

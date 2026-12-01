@@ -1,13 +1,4 @@
 "use strict";
-/* 
- * bottom-sheet.js - الكلاس الموحد لإدارة النوافذ السفلية
- * يستند إلى sudmap (https://sudamap.pages.dev)
- * 
- * المزايا:
- * - Overlay واحد مشترك (لا تراكب).
- * - إغلاق تلقائي للشيت السابق عند فتح الجديد.
- * - يدعم السحب باللمس، الإغلاق بـ Escape، زر ✕، أو النقر خارج الشيت.
- */
 
 const openStack = [];
 let overlayEl = null;

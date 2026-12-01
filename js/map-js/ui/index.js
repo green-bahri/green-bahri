@@ -1,7 +1,4 @@
 "use strict";
-/*
- * index.js - floating UI bootstrap
- */
 
 import { createCenterButton } from "./center-button.js";
 import { createGPSButton } from "./gps-button.js";
@@ -11,7 +8,6 @@ import { createZoomButtons } from "./zoom-buttons.js";
 import { createLayerToggle } from "./layer-toggle.js";
 import { openZoneById } from "./tree-zone-sheet.js";
 
-/** Builds the floating UI. Returns a destroy function that tears down every module that supports it. */
 export function initUI(mapInstance, treeZonesData, areasData) {
   console.log("جاري تهيئة واجهة المستخدم ...");
 
@@ -22,7 +18,6 @@ export function initUI(mapInstance, treeZonesData, areasData) {
   mount(createGPSButton(mapInstance));
   mount(createLayerToggle(mapInstance));
 
-  // Wire the temporary-marker helper into the search bar
   setAddTemporaryMarker(addTemporaryMarker);
   mount(createSearchBar(mapInstance, treeZonesData || [], { onSelectZone: openZoneById, areasData }));
 

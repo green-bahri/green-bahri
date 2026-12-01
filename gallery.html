@@ -14,7 +14,6 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/gallery.css?v=8">
-  <!-- يعلّم الصفحة أن الجافاسكربت شغّال، فتُخفى عناصر الظهور التدريجي فقط حين يكون الكشف ممكناً -->
   <script>document.documentElement.classList.add("gx-js");setTimeout(function(){if(!window.__gxReady)document.documentElement.classList.remove("gx-js")},5000);</script>
   <script src="js/main.js" defer></script>
   <script src="js/data.js?v=3" defer></script>
@@ -28,7 +27,6 @@
 
   <main class="gx" id="gx-top">
 
-    <!-- ===== A) الهيرو السينمائي ===== -->
     <section class="gx-hero" aria-labelledby="gx-title">
       <div class="gx-hero-media" aria-hidden="true">
         <video class="gx-hero-video" src="assets/gallery/hero-loop.mp4" poster="assets/gallery/hero-loop.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
@@ -41,7 +39,6 @@
       <div class="container gx-hero-inner">
         <span class="gx-eyebrow">معرض مبادرة جرين بحري</span>
 
-        <!-- الكلمة كلها قطعة واحدة (لا تُقسَّم حروفها) حتى لا ينكسر اتصال الحروف العربية -->
         <h1 class="gx-word-wrap" id="gx-title">
           <span class="gx-word-glow" aria-hidden="true">معرضنا</span>
           <span class="gx-word">معرضنا</span>
@@ -50,7 +47,6 @@
         <p class="gx-slogan" data-split>حكاية <em>تُروى بالصور</em></p>
         <p class="gx-lead">شاهد تفاصيل رحلتنا من لحظات الزراعة إلى المساحات التي بدأت <strong class="gx-key">تكتسي بالخضرة</strong>.</p>
 
-        <!-- أول 3 فائزين في مسابقة التصوير (تُملأ من gallery-community.js) -->
         <div class="gx-podium" id="gx-winners" aria-labelledby="gx-podium-title">
           <p class="gx-podium-title" id="gx-podium-title"><span aria-hidden="true">🏆</span> الفائزون في مسابقة التصوير</p>
           <div id="gxc-winners-grid" class="gxc-winners-grid"><p class="gxc-state">جارٍ تحميل الفائزين…</p></div>
@@ -63,7 +59,6 @@
       </div>
     </section>
 
-    <!-- ===== من أرض الجامعة: غرسة اليوم، ظلّ الغد (نُقل من الرئيسية) ===== -->
     <section class="field-note" id="gx-field" aria-label="من أرض الجامعة">
       <div class="container">
         <div class="field-note-copy gx-reveal">
@@ -83,7 +78,6 @@
       </div>
     </section>
 
-    <!-- ===== إحصائيات المعرض ===== -->
     <section class="gx-sig-wrap gx-stats-only" aria-label="أرقام المعرض">
       <div class="container">
         <ul class="gx-stats gx-reveal" id="gx-stats" aria-label="أرقام المعرض"></ul>
@@ -138,7 +132,6 @@
       </div>
     </section>
 
-    <!-- ===== D) فصول الحكاية ===== -->
     <section class="gx-story" id="gx-story" aria-labelledby="gx-story-h">
       <div class="container">
         <div class="gx-head gx-reveal">
@@ -156,12 +149,10 @@
       <div class="gxc-lb-caption"><h3 id="gxc-lb-title"></h3><p id="gxc-lb-meta"></p><p id="gxc-lb-desc"></p></div>
     </dialog>
 
-    <!-- زر العودة للأعلى مع حلقة تقدّم -->
     <a class="gx-fab" id="gx-fab" href="#gx-top" aria-label="العودة لأعلى الصفحة">
       <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="19"/><circle class="bar" cx="22" cy="22" r="19" pathLength="100"/><path d="m15 25 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
 
-    <!-- ===== F) عارض الصور ===== -->
     <dialog id="lightbox" class="gx-lb" aria-label="عارض الصور">
       <div class="gx-lb-top">
         <button class="gx-lb-btn" type="button" data-act="close" aria-label="إغلاق العارض">

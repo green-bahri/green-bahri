@@ -1,7 +1,3 @@
-/* Green Bahri Championship
-   Data-first renderer: consumes the existing window.GB object when supplied.
-   No fictional colleges, student names, scores, trees or mission points are created here.
-*/
 (() => {
   'use strict';
   const $ = (s, root = document) => root.querySelector(s);
@@ -23,7 +19,6 @@
   const metrics = new Map();
   collegesSource.forEach(c => metrics.set(getId(c), {college:c, points:0, trees:0, students:new Set(), contributions:0}));
 
-  // Approved records only. Deduplicate by stable record id to prevent double counting.
   const records = isContributionMode ? contributionRows : treesSource;
   const seen = new Set();
   records.forEach(record => {
@@ -50,9 +45,8 @@
   const maxMissionPoints = missionSource.reduce((max,m)=>Math.max(max,Number(m.points ?? m.maxPoints ?? m.max_points ?? 0)||0),0);
   const maxPointTaskExists = missionSource.some(m => Number(m.points ?? m.maxPoints ?? m.max_points) === 50);
 
-  // Stats
   const collegeStat = $('.stat-main .counter');
-  if (collegeStat) collegeStat.dataset.chCount = '16'; // fixed competition configuration supplied by the project brief
+  if (collegeStat) collegeStat.dataset.chCount = '16';
   const studentStat = $$('.stats .counter')[1];
   if (studentStat) studentStat.dataset.chCount = fmt(totalStudents);
   const maxEl = $('#max-points');
@@ -62,7 +56,6 @@
   const status = $('#data-status');
   if (status) status.textContent = collegesSource.length ? `تم تحميل ${fmt(collegesSource.length)} كلية من بيانات المشروع؛ الإحصائيات تعتمد على السجلات المعتمدة.` : 'لم يتم العثور على بيانات الكليات في هذه النسخة؛ لن نعرض أسماء أو نتائج افتراضية.';
 
-  // Mission points are rendered only when a matching real mission record exists.
   const missionAliases = {plant:['plant','planting','ازرع ووثق'],water:['water','channel','stream','مجرى'],camera:['camera','photo','photography','عدسة'],video:['video','awareness','فيديو']};
   const missionKey = m => String(m.id ?? m.slug ?? m.key ?? m.title ?? m.name ?? '').toLowerCase();
   $$('[data-task-points]').forEach(el => {
@@ -71,7 +64,6 @@
     if (match) el.textContent = `${fmt(match.points ?? match.maxPoints ?? match.max_points ?? 0)} نقطة`;
   });
 
-  // Empty podium until actual scored participation exists.
   const podium = $('#podium');
   if (participating.some(r => r.points > 0 || r.trees > 0)) {
     const podiumRows = [participating[1], participating[0], participating[2]];
@@ -83,7 +75,6 @@
     }).join('');
   }
 
-  // Ranking shows only the college records actually supplied by administration.
   const ranking = $('#ranking');
   if (ranking && collegesSource.length) {
     ranking.innerHTML = rows.map((r,index) => {
@@ -94,7 +85,6 @@
     }).join('');
   }
 
-  // Top creators are derived only from supplied, approved student records.
   const approvedStudents = studentsSource.filter(approved);
   const creators = $('#creators');
   if (creators && approvedStudents.length) {
@@ -108,11 +98,9 @@
     if (top.length) creators.innerHTML = top.map((s,i)=>`<article class="creator-card ${i===0?'creator-first':''}"><span class="creator-rank">${fmt(i+1)}</span><b>${safe(s.name)}</b><small>${safe(s.college)}</small><strong>${fmt(s.points)} <small>نقطة</small></strong></article>`).join('');
   }
 
-  // Collective impact counters
   const impactCounters = $$('.impact-metrics .counter');
   [totalTrees,totalStudents,participating.length].forEach((value,i)=>{if(impactCounters[i])impactCounters[i].dataset.chCount=fmt(value)});
 
-  // Motion system: scroll reveal + counters + stagger; respect reduced motion.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animateCounter = el => {
     const target = Number(String(el.dataset.chCount || '0').replace(/,/g,'')) || 0;
@@ -127,10 +115,8 @@
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){reveal(entry.target);observer.unobserve(entry.target);}}),{threshold:.12});
     revealEls.forEach(el=>observer.observe(el));
   } else revealEls.forEach(reveal);
-  // Hero counters are visible without waiting for scroll.
   $$('.stats .counter').forEach(animateCounter);
 
-  // Very subtle hero-tree parallax; disabled for reduced-motion preferences.
   const hero = $('.ch-hero');
   const treeStage = $('.tree-stage');
   if (hero && treeStage && !reduced) {
@@ -151,7 +137,6 @@
   }
 
 
-  // Compact points disclosure dialog (keeps the page short).
   const pointsModal = $('#points-modal');
   const openPoints = () => {
     if (!pointsModal) return;
@@ -173,8 +158,6 @@
   if (heroPointsTrigger) heroPointsTrigger.addEventListener('click', openPoints);
   $$('[data-close-points]').forEach(el => el.addEventListener('click', closePoints));
 
-  // Mission submission flow. A real admin handoff is enabled only when the project
-  // provides window.GB.submitContribution (for example, a Supabase-backed handler).
   const missionDetails = {
     plant: {title:'ازرع ووثّق', intro:'سجّل عدد الأشجار التي زرعتها وأرفق صور التوثيق.', fields:'<label>عدد الأشجار المزروعة<input name="trees_count" type="number" min="1" step="1" required placeholder="مثلاً: 3"></label><label>موقع الزراعة<input name="location" required placeholder="الموقع داخل الجامعة"></label><label>تاريخ الزراعة<input name="activity_date" type="date" required></label>'},
     water: {title:'إحياء مجرى المياه القديم', intro:'قدّم تفاصيل مشروع الإحياء وحدد أعضاء الفريق المشاركين.', fields:'<label>موقع العمل<input name="location" required placeholder="حدد موقع مجرى المياه"></label><label>تاريخ التنفيذ<input name="activity_date" type="date" required></label><label>طبيعة الأعمال المنفذة<textarea name="work_details" rows="3" required placeholder="تنظيف، إزالة مخلفات، إصلاح..."></textarea></label>'},

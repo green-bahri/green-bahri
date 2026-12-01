@@ -1,9 +1,8 @@
 (function () {
   const GB0 = window.GB;
-  const areas = GB0.areas;      /* تُملأ في مكانها بعد تحميل المناطق (GB.zonesReady) */
-  let colleges = [];            /* من جدول colleges */
-  let trees = [];               /* من public_plantings (التوثيقات المعتمدة) */
-  /* ========== لوحة أثر المبادرة + حاسبة الأثر ========== */
+  const areas = GB0.areas;
+  let colleges = [];
+  let trees = [];
   (function buildImpactDashboard() {
     const section = document.getElementById("college-participation");
     const range = document.getElementById("cc-range");
@@ -54,7 +53,6 @@
       document.getElementById("impact-planted").textContent = n(planted);
       document.getElementById("impact-colleges").textContent = n(participating);
 
-      /* يبدأ المؤشر من الرقم الفعلي، ولا يسمح بالنزول تحته؛ يمكن للزائر زيادة العدد فقط. */
       const max = Math.max(500, planted + 100);
       range.min = String(planted);
       range.max = String(max);
@@ -72,7 +70,6 @@
       tween(value);
     });
 
-    /* لا نعرض أرقاماً تخمينية عند تعذّر الاتصال بقاعدة البيانات. */
     (GB0.statsReady || Promise.resolve(null)).then((stats) => {
       if (!stats) {
         document.getElementById("impact-planted").textContent = "—";
@@ -88,7 +85,6 @@
     });
   })();
 
-  /* آخر زراعة في الهيرو + تقدم الحملة: من site_stats (GB.statsReady) */
   (function () {
     const goal = GB0.campaignGoal || 150;
     document.getElementById("camp-goal").textContent = goal.toLocaleString("ar-EG");
@@ -126,7 +122,6 @@
   };
   let status = "";
 
-  /* ربط الشجرة المسجلة بنوعها المعتمد لعرض صورته: بالمعرّف species إن وُجد، وإلا بتطابق الاسم (بدون "ال") */
   const norm = (s) => String(s || "").trim().replace(/^ال/, "");
   function speciesOf(t) {
     const list = window.GB.species || [];
@@ -190,7 +185,6 @@
   $("f-reset").addEventListener("click", resetFilters);
   $("empty-reset").addEventListener("click", resetFilters);
 
-  /* تحميل السجل من الداتابيز: المناطق + الكليات + التوثيقات المعتمدة (بدون أسماء الطلاب) */
   $("tree-count").textContent = "جاري تحميل الأشجار…";
   Promise.all([
     GB0.zonesReady || Promise.resolve(),
@@ -209,7 +203,6 @@
     $("tree-grid").hidden = true;
   });
 
-  /* ---------- ساهم بشجرة ---------- */
   const { species, whatsapp } = window.GB;
   let kind = "shade", picked = null;
   const pickImg = $("pick-img"), pickBar = $("pick-bar"), spGrid = $("sp-grid"), pickText = $("pick-text"), pickGo = $("pick-go"), pickName = $("pick-name");

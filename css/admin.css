@@ -1,4 +1,3 @@
-/* خط ثمانية — نفس خط الصفحة الرئيسية */
 :root { --g: #245c45; --d: #173f30; --l: #e8f1e9; --bg: #f8f6f0; --card: #fff; --line: #dfe5dc; --ink: #26352d; --mute: #718078; --red: #b3382c; }
 @media (prefers-color-scheme: dark) { :root { --g: #a4c3a2; --d: #e4efe2; --l: #1c2a22; --bg: #101712; --card: #17211b; --line: #2a3a31; --ink: #e6eee8; --mute: #94a69b; --red: #ff8a7c; } }
 * { box-sizing: border-box; }
@@ -41,7 +40,6 @@ input, select, textarea { width: 100%; margin-top: .25rem; padding: .6rem; font:
 .ad-zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: grid; place-items: center; z-index: 9; cursor: zoom-out; }
 .ad-zoom img { max-width: 96vw; max-height: 92vh; border-radius: .5rem; }
 
-/* ===== إضافات التبويبات ===== */
 .ad-tabs { overflow-x: auto; scrollbar-width: thin; } .ad-tab { white-space: nowrap; flex: none; }
 .ad-sec { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem; margin-bottom: 1rem; }
 .ad-sec h2 { margin: 0 0 .7rem; font-size: 1rem; color: var(--d); }
@@ -66,7 +64,6 @@ input, select, textarea { width: 100%; margin-top: .25rem; padding: .6rem; font:
 .ad-toast.bad { background: #b3382c; color: #fff; }
 .ad-ghost.ad-btn, .ad-row .ad-ghost { color: var(--g); }
 
-/* ===== الدوري (المرحلة 2) ===== */
 .ad-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
 .ad-imgs figure { margin: 0; position: relative; } .ad-imgs img { height: 10rem; }
 .ad-imgs figcaption { position: absolute; top: .4rem; inset-inline-start: .4rem; background: rgba(0,0,0,.6); color: #fff; font-size: .7rem; font-weight: 800; padding: .1rem .55rem; border-radius: 1rem; }

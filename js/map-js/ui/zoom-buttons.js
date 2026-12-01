@@ -1,8 +1,4 @@
 "use strict";
-/* 
- * zoom-buttons.js - أزرار التكبير والتصغير
- * يستند إلى sudmap (https://sudamap.pages.dev)
- */
 
 export function createZoomButtons(mapInstance) {
   if (document.querySelector('.zoom-container')) return;

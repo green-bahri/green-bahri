@@ -1,26 +1,14 @@
-/* =========================================================
-   جرين بحري — Green Bahri
-   المرحلة 1: الأساس (الألوان، الخطوط، شريط التنقل، الهيرو، الفوتر)
-   كل الألوان والمقاسات في :root — عدّل هناك ويتغير الموقع كله.
-   ========================================================= */
-
-/* ---------- الخطوط ----------
-   الخط الموحّد لكل الصفحات: Tajawal (يُحمَّل من Google Fonts في ملفات HTML). العناوين Bold (700/800). */
-
-/* ---------- المتغيرات ---------- */
 :root {
-  /* ===== الديزاين سيستم (جرين بحري) ===== */
-  --color-primary: #166534;   /* الأخضر الرئيسي: أزرار وعناوين */
-  --color-dark: #14532d;      /* أخضر غامق: فوتر وأقسام قوية */
-  --color-natural: #6b8f71;   /* أخضر طبيعي: أيقونات وتمييز */
-  --color-bg-green: #eaf2eb;  /* خلفية الأقسام الناعمة */
-  --color-brown: #64748b;     /* بني ترابي: زر ثانوي وشارات */
-  --color-cream: #f8faf8;     /* الخلفية الرئيسية */
-  --color-text: #1f2937;      /* النص (رمادي غامق) */
-  --heading: #14532d;         /* العناوين الرئيسية: أخضر غامق */
-  --note: #a7f3d0;            /* الملاحظات والنصوص الصغيرة فوق الخلفيات الغامقة: أخضر فاتح */
+  --color-primary: #166534;
+  --color-dark: #14532d;
+  --color-natural: #6b8f71;
+  --color-bg-green: #eaf2eb;
+  --color-brown: #64748b;
+  --color-cream: #f8faf8;
+  --color-text: #1f2937;
+  --heading: #14532d;
+  --note: #a7f3d0;
 
-  /* سلّم الأخضر القديم مربوط بألوان الديزاين سيستم */
   --green-50: #f1f6f1;
   --green-100: var(--color-bg-green);
   --green-400: var(--color-natural);
@@ -45,7 +33,7 @@
   --nav-link: #3a4a40;
   --nav-link-hover: var(--green-700);
 
-  --font: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif; /* خط الموقع الموحّد: Tajawal (يُحمَّل من Google Fonts في ملفات HTML) */
+  --font: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
   --container: 72rem;
   --radius: 1rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -66,7 +54,6 @@
   --nav-link-hover: var(--green-400);
 }
 
-/* ---------- القواعد الأساسية ---------- */
 *,
 *::before,
 *::after {
@@ -116,9 +103,6 @@ input, select, textarea, optgroup { font-family: inherit; }
   padding-inline: 1.25rem;
 }
 
-/* =========================================================
-   ليكويد جلاس (الانكسار الحقيقي من main.js: initLiquidGlass، وهذا الاحتياطي لسفاري/فايرفوكس)
-   ========================================================= */
 .liquid-glass {
   position: relative; isolation: isolate;
   -webkit-backdrop-filter: blur(12px) saturate(1.7) brightness(1.06);
@@ -135,7 +119,6 @@ input, select, textarea, optgroup { font-family: inherit; }
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.16) 100%);
 }
 
-/* ---------- الأزرار ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -151,8 +134,6 @@ input, select, textarea, optgroup { font-family: inherit; }
 }
 .btn:active { transform: translateY(1px); box-shadow: 0 3px 6px -5px rgba(0, 0, 0, 0.35); }
 
-/* تأثير الريبل (زي زر Get started في الفيديو): دائرة تنتشر من مكان اللمس وتتلاشى.
-   لونها من لون نص الزر (currentColor) فتناسب كل الأزرار. يُضاف من main.js */
 .btn-ripple {
   position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
   background: currentColor; opacity: 0; transform: scale(0);
@@ -170,7 +151,6 @@ input, select, textarea, optgroup { font-family: inherit; }
   color: #fff;
 }
 .btn-primary:hover { background: var(--color-dark); }
-/* الزر الثانوي (بني) والزر المحدّد — من الديزاين سيستم */
 .btn-outline { background: var(--color-bg-green); color: var(--color-primary); border: 1.5px solid var(--color-primary); }
 .btn-outline:hover { background: var(--color-natural); }
 
@@ -183,15 +163,12 @@ input, select, textarea, optgroup { font-family: inherit; }
 }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
 
-/* =========================================================
-   شريط التنقل الزجاجي
-   ========================================================= */
 .nav-wrap {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
   padding: 1rem 1rem 0;
-  pointer-events: none; /* الشريط نفسه فقط يستقبل النقر */
+  pointer-events: none;
 }
 
 .nav {
@@ -208,8 +185,6 @@ input, select, textarea, optgroup { font-family: inherit; }
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.18);
   transition: box-shadow 0.3s;
 }
-/* خلفية النافبار الزجاجية في طبقة مستقلة: لو وضعنا backdrop-filter على .nav نفسه
-   فالفقاعة المتحركة جواه ما تشوف إلا خلفية النافبار ولا ينكسر شيء خلفها */
 .nav::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   background: var(--glass-bg);
@@ -266,7 +241,6 @@ input, select, textarea, optgroup { font-family: inherit; }
   background: var(--nav-hover);
 }
 
-/* الوضع الليلي: تمييز أخضر ناعم (من ألوان الديزاين سيستم) بدل الرمادي */
 [data-theme="dark"] .nav-links a:hover {
   color: #e3f2e2;
   background: rgba(164, 195, 162, 0.14);
@@ -279,9 +253,6 @@ input, select, textarea, optgroup { font-family: inherit; }
 
 .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
 
-/* زر الدعوة الليموني (مثل نافبار الطاحونة) */
-
-/* فوق الهيرو: زجاج شفاف ونص أبيض */
 .has-hero .nav-wrap:not(.is-scrolled) {
   --glass-bg: rgba(255, 255, 255, 0.12);
   --glass-line: rgba(255, 255, 255, 0.32);
@@ -293,10 +264,6 @@ input, select, textarea, optgroup { font-family: inherit; }
 .has-hero .nav-wrap:not(.is-scrolled) .brand-text small { color: #86efac; }
 .has-hero .nav-wrap:not(.is-scrolled) .brand-mark { background: var(--lime); color: #fff; }
 
-/* =========================================================
-   زر الوضع الليلي: لمبة بحبل (تتدلّى من أعلى الشريط)
-   اسحب الحبل ← الضوء يشتغل (الوضع الليلي) / اسحبه تاني ← يطفي
-   ========================================================= */
 .nav-actions { align-self: stretch; align-items: flex-start; }
 .lamp-switch {
   --lamp-shade: var(--color-primary);
@@ -331,16 +298,13 @@ input, select, textarea, optgroup { font-family: inherit; }
 [data-theme="dark"] .lamp-switch { --lamp-shade: #e8f0ea; --lamp-shade-line: rgba(255, 255, 255, 0.25); --lamp-cord: rgba(255, 255, 255, 0.5); --lamp-bulb: #fef9c3; }
 [data-theme="dark"] .lamp-cone { opacity: 1; transform: none; }
 [data-theme="dark"] .lamp-shade { filter: drop-shadow(0 0 7px rgba(var(--lamp-glow), 0.6)); }
-/* الأباجورة لها شكل واحد في كل وضع (نهاري/ليلي) سواء كنت فوق الهيرو أو بعد النزول، فلا نغيّر لونها حسب التمرير */
 .lamp-switch:focus-visible { outline-offset: 2px; border-radius: 0.5rem; }
 
-/* سحب الحبل: الخرزة تنزل وترجع بنطّة، واللمبة تتأرجح شوية */
 .lamp-switch.is-pulling .lamp-pull { animation: lamp-pull 0.55s var(--ease); }
 .lamp-switch.is-pulling svg { animation: lamp-sway 0.9s ease-out; }
 @keyframes lamp-pull { 0% { transform: translateY(0); } 30% { transform: translateY(7px); } 62% { transform: translateY(-1.5px); } 100% { transform: translateY(0); } }
 @keyframes lamp-sway { 0% { transform: rotate(0); } 25% { transform: rotate(4deg); } 55% { transform: rotate(-2.4deg); } 80% { transform: rotate(0.8deg); } 100% { transform: rotate(0); } }
 
-/* انتقال ناعم للألوان وقت التبديل */
 .theme-anim *, .theme-anim *::before, .theme-anim *::after { transition: background-color 0.55s, color 0.55s, border-color 0.55s, fill 0.55s !important; }
 @media (prefers-reduced-motion: reduce) {
   .lamp-cone, .lamp-shade, .lamp-bulb { transition-duration: 0.01ms; }
@@ -348,7 +312,6 @@ input, select, textarea, optgroup { font-family: inherit; }
   .lamp-switch { transform: none; }
 }
 
-/* النافبار في الموبايل: صف الشعار + الأزرار، وتحتو صف الروابط جنب بعض (زي الكمبيوتر) */
 .nav { flex-wrap: wrap; row-gap: 0.35rem; column-gap: 0.4rem; padding: 0.5rem; }
 .nav .brand {
   gap: 0.65rem;
@@ -370,8 +333,6 @@ input, select, textarea, optgroup { font-family: inherit; }
 .nav .brand-text strong { font-size: 1.1rem; }
 .nav .brand-text small { font-size: 0.76rem; }
 .nav-actions { gap: 0.35rem; }
-/* الروابط في الموبايل: صف واحد ثابت (بدون تمرير). الرئيسية على اليمين،
-   والكلمات المركّبة (مساهمات الكليات، معرض المبادرة) تنزل لسطرين داخل نفس الشريط. */
 .nav-links {
   display: flex;
   position: static;
@@ -383,7 +344,6 @@ input, select, textarea, optgroup { font-family: inherit; }
   padding: 0.45rem 0 0.1rem;
 }
 
-/* min-content: الرابط ما ينقص عن عرض أطول كلمة فيه، فما تركب كلمة على جارتها */
 .nav-links li { flex: 1 1 0; min-width: min-content; display: flex; }
 
 .nav-links a {
@@ -403,8 +363,6 @@ input, select, textarea, optgroup { font-family: inherit; }
 @media (max-width: 380px) { .nav-links a { font-size: 0.72rem; padding: 0.4rem 0.1rem; } }
 @media (max-width: 335px) { .nav-links a { font-size: 0.66rem; } }
 
-/* مقاسات النافبار في الموبايل — موحّدة لكل الصفحات (كانت في home.css للرئيسية بس، فكانت باقي الصفحات أطول).
-   الألوان الخاصة بالهيرو تبقى في home.css. */
 @media (max-width: 899px) {
   .nav-wrap { padding: .55rem .55rem 0; }
   .nav { padding: .48rem .55rem .42rem; border-radius: 1.05rem; column-gap: .35rem; row-gap: .35rem; }
@@ -424,7 +382,6 @@ input, select, textarea, optgroup { font-family: inherit; }
 }
 @media (max-width: 380px) { .nav-links a { font-size: .68rem; padding-inline: .03rem; } }
 
-/* تنسيق اللابتوب والشاشات الكبيرة */
 @media (min-width: 900px) {
 
   .nav {
@@ -433,7 +390,6 @@ input, select, textarea, optgroup { font-family: inherit; }
     column-gap: 1rem;
   }
 
-  /* إعادة الشعار إلى اليمين في اللابتوب */
   .nav .brand {
     gap: 0.7rem;
     margin-inline: 0;
@@ -490,9 +446,6 @@ input, select, textarea, optgroup { font-family: inherit; }
 }
 
 
-/* =========================================================
-   الهيرو (الصفحة الرئيسية)
-   ========================================================= */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -501,7 +454,6 @@ input, select, textarea, optgroup { font-family: inherit; }
   place-items: center;
   overflow: hidden;
   color: #fff;
-  /* خلفية بديلة تظهر لو الفيديو غير موجود */
   background: url("../assets/hero-poster.webp") center 55% / cover no-repeat, linear-gradient(160deg, var(--green-950), #14532d 55%, var(--green-800));
 }
 
@@ -534,7 +486,6 @@ input, select, textarea, optgroup { font-family: inherit; }
   text-align: center;
 }
 
-/* العنوان الضخم الشفاف أسفل الهيرو (مثل كلمة AGRICULTURE) */
 .hero-giant {
   position: absolute;
   inset-inline: 0;
@@ -542,14 +493,11 @@ input, select, textarea, optgroup { font-family: inherit; }
   z-index: 1;
   text-align: center;
   white-space: nowrap;
-  /* الحجم يُضبط بالجافاسكربت (home.js) ليملأ العرض، وهذا بديل */
   font-size: 14.5vw;
   font-family: var(--font);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: 0;
-  /* زجاج أبيض شفاف يخفت من تحت (مثل كلمة AGRICULTURE) */
-  /* زجاج أخضر طبيعي شفاف يخفت من تحت (لون الديزاين سيستم #A4C3A2) */
 background: linear-gradient(to bottom, rgba(164, 195, 162, 0.9), rgba(248, 246, 240, 0.12) 90%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -583,7 +531,6 @@ background: linear-gradient(to bottom, rgba(164, 195, 162, 0.9), rgba(248, 246, 
   .hero-actions { flex-direction: row; align-items: center; }
 }
 
-/* حركة واحدة عند فتح الصفحة (الأشياء الأخرى ثابتة) */
 @keyframes rise {
   from { opacity: 0; transform: translateY(1.5rem); }
   to   { opacity: 1; transform: none; }
@@ -594,9 +541,6 @@ background: linear-gradient(to bottom, rgba(164, 195, 162, 0.9), rgba(248, 246, 
 .hero-content > :nth-child(2) { animation-delay: 0.12s; }
 .hero-content > :nth-child(3) { animation-delay: 0.24s; }
 
-/* =========================================================
-   الفوتر
-   ========================================================= */
 .footer {
   background: var(--color-dark);
   color: #d6e2d8;
@@ -625,7 +569,6 @@ background: linear-gradient(to bottom, rgba(164, 195, 162, 0.9), rgba(248, 246, 
   text-align: center;
 }
 
-/* احترام من يفضّل تقليل الحركة */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-content > * { animation: none; }
@@ -633,9 +576,6 @@ background: linear-gradient(to bottom, rgba(164, 195, 162, 0.9), rgba(248, 246, 
 }
 
 
-/* =========================================================
-   أقسام الصفحة الرئيسية
-   ========================================================= */
 .section { padding: 6rem 0; }
 .section-alt { background: color-mix(in srgb, var(--surface) 45%, transparent); }
 .section-head { text-align: center; max-width: 42rem; margin: 0 auto 3.5rem; }
@@ -668,7 +608,6 @@ a.card-link { display: block; color: inherit; text-decoration: none; }
 
 .vision {
   position: relative; color: #fff;
-  /* صورة الغابة الخضراء + تعتيم خفيف عشان النص يقرأ */
   background:
     linear-gradient(rgba(3,30,14,.6), rgba(3,30,14,.72)),
     url("../assets/forest.webp") center / cover no-repeat, #14532d;
@@ -695,9 +634,6 @@ a.card-link { display: block; color: inherit; text-decoration: none; }
 .gallery figure:hover img { transform: scale(1.08); }
 
 
-/* =========================================================
-   صفحات داخلية + دليل الأشجار
-   ========================================================= */
 .page-head { padding: 8.5rem 0 3rem; text-align: center; background: var(--surface); border-bottom: 1px solid var(--line); }
 .page-head h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: .8rem 0 1rem; }
 .page-head p { color: var(--text-soft); font-size: 1.15rem; }
@@ -725,10 +661,6 @@ a.card-link { display: block; color: inherit; text-decoration: none; }
 [data-theme="dark"] .badge-planted { background: rgba(20,83,45,.5); color: var(--green-400); }
 .tree-empty { text-align: center; color: var(--text-soft); padding: 3rem 0; }
 
-/* =========================================================
-   الصفحة الرئيسية المدمجة: بطاقة الهيرو، نظرة عامة، الأثر، المشاركة
-   ========================================================= */
-/* بدون بطاقة: النص مباشرة على الخلفية */
 .hero-card { padding: 0; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
 .hero-card .eyebrow {
   display: inline-block; padding: .3rem 1rem; border-radius: 999px; color: #fff; font-size: .85rem;
@@ -774,27 +706,19 @@ a.card-link { display: block; color: inherit; text-decoration: none; }
 
 main, #site-footer { position: relative; z-index: 1; }
 
-/* =========================================================
-   بطاقة «تبنَّ شجرة» (صورة الأوراق + الشجرة)
-   ========================================================= */
 .btn-lime { background: var(--lime); color: #fff; }
 .btn-lime:hover { background: var(--lime-hover); }
 
 
-/* بطاقة السقاية: فيديو في الخلفية (النص فوق، والفيديو في النصف السفلي) */
 .jv-bg {
   position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56%; z-index: 0;
   object-fit: contain; object-position: center bottom; pointer-events: none;
-  mix-blend-mode: multiply; /* الخلفية البيضاء للفيديو تذوب في البطاقة */
+  mix-blend-mode: multiply;
 }
 [data-theme="dark"] .jv-bg { filter: invert(1) hue-rotate(180deg) brightness(.95); mix-blend-mode: lighten; }
 
-/* =========================================================
-   الديزاين سيستم: بطاقات بخط علوي + ورقتين صغيرة في الزاوية
-   ========================================================= */
 .card, .h-card {
   position: relative; --accent: var(--color-primary);
-  /* صورة الورقة (قناع) مكتوبة مرة واحدة هنا */
   --leaf: url("data:image/png;base64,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");
 }
 .cards > :nth-child(3n + 2), .overview > :nth-child(3n + 2) { --accent: var(--color-natural); }
@@ -810,9 +734,6 @@ main, #site-footer { position: relative; z-index: 1; }
   mask: var(--leaf) center / contain no-repeat;
 }
 
-/* =========================================================
-   مساهمة الكليات
-   ========================================================= */
 .sum { text-align: center; padding: 1.1rem .5rem; border-radius: 1.2rem; background: var(--color-bg-green); color: var(--color-primary); }
 [data-theme="dark"] .sum { background: color-mix(in srgb, var(--color-primary) 35%, var(--surface)); color: #fff; }
 .sum strong { display: block; font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 900; line-height: 1.2; }
@@ -825,9 +746,6 @@ main, #site-footer { position: relative; z-index: 1; }
 .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-primary), var(--color-natural)); }
 .college small { color: var(--text-soft); }
 
-/* =========================================================
-   معرض المبادرة
-   ========================================================= */
 .gallery-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 900px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; } }
 .lightbox { max-width: min(92vw, 70rem); max-height: 90vh; padding: 0; border: 0; border-radius: 1.2rem; background: transparent; overflow: visible; }
@@ -835,9 +753,6 @@ main, #site-footer { position: relative; z-index: 1; }
 .lightbox img { max-width: 100%; max-height: 86vh; border-radius: 1.2rem; margin: auto; }
 .lb-close { position: absolute; top: -.6rem; inset-inline-end: -.6rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #fff; color: #111; font-weight: 800; z-index: 2; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
 
-/* =========================================================
-   خريطة الجامعة
-   ========================================================= */
 .chip { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .9rem; border-radius: 999px; font-size: .9rem; font-weight: 700; background: var(--color-bg-green); color: var(--color-primary); border: 1.5px solid transparent; transition: background-color .15s, color .15s; }
 .chip b { display: grid; place-items: center; min-width: 1.4rem; height: 1.4rem; border-radius: 999px; background: var(--color-primary); color: #fff; font-size: .75rem; padding: 0 .3rem; }
 .chip.is-on { background: var(--color-primary); color: #fff; }
@@ -845,14 +760,12 @@ main, #site-footer { position: relative; z-index: 1; }
 [data-theme="dark"] .chip { background: color-mix(in srgb, var(--color-primary) 30%, var(--surface)); color: #fff; }
 @media (min-width: 900px) { .hero-content { padding-top: 7rem; } }
 
-/* ثلاث خطوات */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
 .steps .card { position: relative; padding: 1.6rem; }
 .steps h3 { margin: .8rem 0 .3rem; }
 .steps p { margin: 0; color: var(--text-soft); }
 
-/* ساهم بشجرة */
 .donate-card { padding: 1.6rem 1.2rem; }
 @media (min-width: 800px) { .donate-card { padding: 2.2rem; } }
 .donate .section-head { margin-bottom: 1.2rem; }
@@ -875,7 +788,6 @@ main, #site-footer { position: relative; z-index: 1; }
 .donate-foot { text-align: center; margin: 1.2rem 0 0; color: var(--text-soft); }
 .donate-foot a { color: var(--color-primary); font-weight: 800; }
 
-/* شهادة زراعة */
 .cert-layout { display: grid; gap: 1.4rem; }
 @media (min-width: 900px) { .cert-layout { grid-template-columns: 22rem 1fr; align-items: start; } }
 .cert-form { display: grid; gap: .9rem; padding: 1.4rem; }
@@ -883,7 +795,6 @@ main, #site-footer { position: relative; z-index: 1; }
 .cert-form input, .cert-form select { font: inherit; padding: .65rem .9rem; border-radius: .8rem; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
 .cert-preview canvas { width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 12px 40px rgba(0,0,0,.18); background: #fff; }
 
-/* لوحة الصدارة */
 .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; align-items: end; height: 21rem; margin-bottom: 2.4rem; padding-top: 2.4rem; }
 .pod { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; height: 100%; min-width: 0; }
 .pod small { color: var(--text-soft); font-weight: 700; margin-bottom: .5rem; }
@@ -895,14 +806,12 @@ main, #site-footer { position: relative; z-index: 1; }
 .board .bar i { transition: width 1.2s var(--ease); width: 0; }
 @media (prefers-reduced-motion: reduce) { .pod-step, .board .bar i { transition: none; } }
 
-/* شارة آخر زراعة */
 .today-pill { display: inline-flex; align-items: center; gap: .55rem; margin: 0 auto 1rem; padding: .45rem 1rem; border-radius: 999px; background: rgba(255,255,255,.16); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.3); color: #fff; font-weight: 800; font-size: .9rem; }
 .today-pill[hidden] { display: none; }
 .live-dot { width: .6rem; height: .6rem; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.7); animation: live 1.8s infinite; }
 @keyframes live { 70% { box-shadow: 0 0 0 .6rem rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
 @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
 
-/* قبل / بعد */
 .ba { position: relative; overflow: hidden; border-radius: 1.4rem; aspect-ratio: 16 / 10; user-select: none; touch-action: pan-y; margin-bottom: 1.4rem; background: #000; --pos: 50%; }
 .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .ba .ba-after { clip-path: inset(0 0 0 calc(100% - var(--pos))); }
@@ -913,10 +822,6 @@ main, #site-footer { position: relative; z-index: 1; }
 .ba-handle::after { content: "\2194"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; color: var(--color-primary); display: grid; place-items: center; font-weight: 900; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
 .ba input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
 
-/* =========================================================
-   ليكويد جلاس للنافبار (فقاعة زجاجية تنزلق بين الروابط)
-   الفقاعة يضيفها main.js → initGlassNav
-   ========================================================= */
 .nav {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(255,255,255,.08), 0 12px 32px -14px rgba(0,0,0,.35);
 }
@@ -953,7 +858,6 @@ main, #site-footer { position: relative; z-index: 1; }
   70%  { scale: .97 1.05; filter: blur(0); }
   100% { scale: 1 1;      filter: blur(0); }
 }
-/* بعد النزول: نفس الزجاج الشفاف، بحافة وظل أخضرين خفيفين ليظهر فوق الشريط الفاتح (بدون لون أخضر مليان) */
 .nav-wrap.is-scrolled .glass-pill,
 body:not(.has-hero) .glass-pill {
   background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.04));
@@ -971,9 +875,6 @@ body:not(.has-hero) .glass-pill {
   .glass-pill.is-moving { animation: none; }
 }
 
-/* ---------- انتقال ناعم بين الصفحات (View Transitions) ----------
-   المتصفحات الحديثة (كروم/إيدج/سفاري 18.2+) تعمل تلاشي قصير بدل الوميض الأبيض.
-   المتصفحات الأقدم تتجاهله وتفتح الصفحة عادي. */
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: vt-out .18s ease both; }
 ::view-transition-new(root) { animation: vt-in .28s ease both; }
@@ -983,9 +884,6 @@ body:not(.has-hero) .glass-pill {
   @view-transition { navigation: none; }
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
 }
-/* =========================================================
-   تمييز الكلمات المهمة في العناوين والنصوص (نفس الخط، لون أخضر فقط)
-   ========================================================= */
 .mark { font-style: normal; color: #1b8f3f; }
 [data-theme="dark"] .mark { color: #5df283; }
 .vision .mark, .cta .mark, [data-theme="dark"] .vision .mark, [data-theme="dark"] .cta .mark { color: #8bffa6; }
@@ -993,7 +891,6 @@ body:not(.has-hero) .glass-pill {
 [data-theme="dark"] .key { color: var(--color-natural); }
 .hero-card .key, .vision .key, .cta .key { color: #9dffb4; }
 
-/* عنوان فرعي صغير على شكل حبّة مع ورقة */
 .eyebrow {
   display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .9rem .3rem 1rem; border-radius: 999px;
   color: var(--color-primary); letter-spacing: .04em;

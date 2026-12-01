@@ -1,25 +1,15 @@
-/* =========================================================
-   ألوان النصوص الموحّدة لكل الصفحات (من لوحة الألوان المعتمدة)
-   العناوين الرئيسية: #14532D  |  النصوص: #1F2937  |  الملاحظات الفاتحة: #A7F3D0
-   يُحمَّل آخر ملف في كل صفحة. الألوان نفسها معرّفة في :root داخل style.css (--heading / --color-text / --note).
-   ========================================================= */
-
-/* ---- عناوين فوق خلفيات غامقة: تبقى بيضاء ---- */
 .hero h1, .hero-card h1, .gx-hero h1, .ch-hero h1,
 .vision .section-head h2, .leader-section h2, .impact-section h2 { color: #fff; }
 
-/* ---- عناوين فوق خلفيات فاتحة: الأخضر الغامق الموحّد ---- */
 .field-note-copy h2, .gxc-submit-intro h2, .gx-ch-body h3,
 .campus-copy h2, .missions-section .section-heading h2, .mission-body h3,
 .awards-section .section-heading h2, .award-card h3, .creators-section .section-heading h2,
 .donate .section-head h2, .donate .card h2, .donate .card h3, .section-alt .section-head h2, .rf-empty h3, .ad-card h1, .ad-card h2, .ad-card h3, .ad-center h1, .ad-center h2, .ad-center h3 { color: var(--heading) !important; }
 .vision .section-head h2 { color: #fff !important; }
 
-/* ---- ملاحظات وعناوين صغيرة فوق الخلفيات الغامقة: الأخضر الفاتح ---- */
 .vision .eyebrow, .vision .section-head p, .hero-card .eyebrow { color: var(--note); }
 
 
-/* لوحة Green Bahri المعتمدة — ألوان موحدة للموقع وصفحاته */
 :root {
   --gb-green-deep: #14532D;
   --gb-green: #166534;

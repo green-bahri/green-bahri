@@ -1,59 +1,13 @@
-/* ===== gallery.js ===== */
-/* =========================================================
-   Green Bahri — gallery.js  (معرضنا)
-
-   كل ما تحتاج تعدّله لاحقاً موجود في القسم (1) و(2) تحت.
-   باقي الملف هو المحرك: لا تغيّره إلا لو عرفت وظيفته.
-
-   ترتيب الملف:
-   1) إعدادات عامة
-   2) الصور (SHOTS) وفصول الحكاية (STORY)   ← هنا تضيف صورك ونصوص مريم
-   3) أدوات صغيرة
-   4) الهيرو (ضوء + شريط التقدم)
-   5) الإحصائيات
-   6) فصول الحكاية
-   7) الفلاتر والشبكة + الميلان ثلاثي الأبعاد
-   8) عارض الصور (Lightbox)
-   9) قبل / بعد
-   10) مشاركة واتساب + الختام
-   11) الظهور عند التمرير
-   ========================================================= */
 (function () {
   "use strict";
 
-  /* =======================================================
-     1) إعدادات عامة
-     ======================================================= */
   const SETTINGS = {
-    /* اسم المصور الافتراضي لكل الصور. لو كل الصور من تصوير شخص واحد اكتب اسمه هنا،
-       مثلاً "عبد الباسط". اتركه فاضياً "" فلا يظهر اسم لأي صورة إلا التي تحدده بنفسك. */
     defaultPhotographer: "",
-    /* هل نسمح بتحميل الصور؟ (يمكن منعها لصورة معيّنة بكتابة download: false) */
     allowDownload: true,
-    /* رسالة واتساب الجاهزة */
-    /* مدة كل صورة في العرض التلقائي (بالملّي ثانية) */
     slideshowMs: 5000,
     whatsappText: "السلام عليكم، عندي لقطة من فعاليات جرين بحري وأريد مشاركتها في المعرض.",
   };
 
-  /* =======================================================
-     2) الصور وفصول الحكاية
-     -------------------------------------------------------
-     لإضافة صورة جديدة:
-       1. ضع ملف webp في assets/gallery/  (والمصغّر باسم xxx-sm.webp بعرض 800)
-       2. انسخ أي سطر من الأسطر تحت وعدّل بياناته.
-     الحقول:
-       id          اسم قصير بالإنجليزي بلا مسافات (يُستخدم في رابط المشاركة)
-       src / sm    الصورة الكبيرة والمصغّرة      w / h  أبعاد الصورة الكبيرة
-       title       عنوان الصورة          alt  وصف للمكفوفين (مهم)
-       cat         التصنيف (يظهر كفلتر تلقائياً)
-       year        السنة (اختياري، يظهر فلتر السنوات لو وُجدت سنتان مختلفتان)
-       photographer اسم المصور (اختياري)
-       area        رقم المنطقة من data.js → areas (اختياري، لا تخمّن: اتركه null لو ما متأكد)
-       focus       نقطة التركيز عند القص، مثل "50% 40%"
-       approved    ضع false لإخفاء الصورة مؤقتاً (مثلاً حتى تصل موافقة النشر)
-       download    false لمنع تحميل هذه الصورة
-     ======================================================= */
   const SHOTS = [
     {
       id: "seedlings", src: "assets/gallery/about.webp", sm: "assets/gallery/about-sm.webp", w: 1600, h: 1200,
@@ -80,22 +34,8 @@
       photographer: "", year: null, area: null, approved: true,
     },
 
-    /* ----- صور بانتظار القرار (لا تُنشر قبل الموافقة) -----
-       ① صورة الطفل (g2): فعّلها بعد الحصول على موافقة ولي الأمر/الجهة.
-       ② صورة الري (g3): مولّدة بالذكاء الاصطناعي، لا تُستخدم. أضف بدلها صورة ري حقيقية.
-    {
-      id: "child", src: "assets/gallery/g2.webp", sm: "assets/gallery/g2-sm.webp", w: 1600, h: 1066,
-      title: "...", cat: "الشتلة", alt: "...", approved: true,
-    },
-    {
-      id: "watering", src: "assets/gallery/watering.webp", sm: "assets/gallery/watering-sm.webp", w: 1600, h: 1200,
-      title: "...", cat: "الري", alt: "...", approved: true,
-    },
-    */
   ];
 
-  /* فصول الحكاية: photo = id صورة من SHOTS (أو null لو الصورة ناقصة).
-     text = نص زميلتك مريم. لو فاضي لا يظهر شيء (لا نخترع نصوصاً). */
   const STORY = [
     { title: "الشتلة", sub: "بداية الحكاية.", text: "", photo: "sprout" },
     { title: "الزراعة", sub: "أول أثر.", text: "", photo: "planting" },
@@ -103,9 +43,6 @@
     { title: "الفريق", sub: "الأيدي التي صنعت الفرق.", text: "", photo: "team" },
   ];
 
-  /* =======================================================
-     3) أدوات صغيرة
-     ======================================================= */
   const $ = (s, r) => (r || document).querySelector(s);
   const GB = window.GB || {};
   const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -114,7 +51,6 @@
   const photos = SHOTS.filter((s) => s.approved !== false);
   const byId = (id) => photos.find((p) => p.id === id) || null;
   const photographerOf = (p) => p.photographer || SETTINGS.defaultPhotographer || "";
-  /* واجهة صغيرة يستخدمها كتاب الصور (gallery-book.js) */
   window.GXBook = { visible: () => visiblePhotos(), open: (id, el) => openLightbox(id, el), photographerOf: photographerOf };
 
   function h(tag, cls, html) {
@@ -142,14 +78,12 @@
     return GB.areas.find((a) => a.id === p.area) || null;
   }
 
-  /* مركز واحد للتمرير: كل الحركات المرتبطة بالتمرير تمر من هنا بـ requestAnimationFrame واحد (أخف على الهاتف) */
   const scrollTasks = [];
   let scrollTick = false;
   function runScroll() { scrollTick = false; scrollTasks.forEach((f) => { try { f(); } catch (e) {} }); }
   addEventListener("scroll", () => { if (!scrollTick) { scrollTick = true; requestAnimationFrame(runScroll); } }, { passive: true });
   addEventListener("resize", () => requestAnimationFrame(runScroll));
 
-  /* تقسيم العناوين إلى كلمات (لا حروف!) كي تظهر كلمة كلمة وتبقى الحروف متصلة */
   function splitWords(root) {
     let i = 0;
     (function walk(node) {
@@ -171,9 +105,6 @@
   }
   if (!reduced) document.querySelectorAll("[data-split]").forEach(splitWords);
 
-  /* =======================================================
-     4) الهيرو: كرات الضوء + عمق التمرير + بقعة ضوء المؤشر + شريط التقدم
-     ======================================================= */
   (function hero() {
     const box = $("#gx-bokeh");
     if (box && !reduced) {
@@ -197,7 +128,6 @@
       const p = max > 0 ? Math.min(1, scrollY / max) : 0;
       if (bar) bar.style.setProperty("--p", p.toFixed(4));
       if (fab) { fab.style.setProperty("--p", p.toFixed(4)); fab.classList.toggle("is-on", scrollY > innerHeight * 0.8); }
-      /* عمق الهيرو: الصورة أبطأ والنص يرتفع ويخفت أثناء النزول */
       if (heroEl && !reduced) {
         const hh = heroEl.offsetHeight || 1;
         if (scrollY < hh * 1.3) heroEl.style.setProperty("--hs", Math.min(1, scrollY / hh).toFixed(3));
@@ -205,7 +135,6 @@
     });
     runScroll();
 
-    /* بقعة الضوء + ميلان خفيف للنص مع المؤشر (كمبيوتر فقط) */
     if (heroEl && finePointer && !reduced) {
       let raf = 0;
       heroEl.addEventListener("pointermove", (e) => {
@@ -221,11 +150,6 @@
     }
   })();
 
-  /* =======================================================
-     5) الإحصائيات — أرقام حقيقية فقط
-        - عدد الصور: من SHOTS      - الأنواع: من data.js → species (ملصق الحملة)
-        - الفصول: من STORY
-     ======================================================= */
   (function stats() {
     const box = $("#gx-stats");
     if (!box) return;
@@ -251,9 +175,6 @@
     };
   })();
 
-  /* =======================================================
-     6) فصول الحكاية
-     ======================================================= */
   (function story() {
     const box = $("#gx-chapters");
     if (!box) return;
@@ -282,7 +203,6 @@
       art.innerHTML = fig + body;
       box.appendChild(art);
     });
-    /* خط زمني برونزي يتقدم مع التمرير + تحريك الصورة داخل إطارها (Parallax) */
     box.insertAdjacentHTML("afterbegin", '<div class="gx-spine" aria-hidden="true"><i></i></div>');
     const chs = Array.from(box.querySelectorAll(".gx-ch"));
     scrollTasks.push(() => {
@@ -302,9 +222,6 @@
     runScroll();
   })();
 
-  /* =======================================================
-     6-ب) نباتات الحملة: شريطان يتحركان بعكس بعض (الأسماء من data.js → species)
-     ======================================================= */
   (function species() {
     const sec = $("#gx-species"), box = $("#gx-mq");
     const list = GB.species || [];
@@ -325,17 +242,13 @@
     sec.hidden = false;
   })();
 
-  /* =======================================================
-     7) الفلاتر + شبكة Bento + الميلان ثلاثي الأبعاد
-     ======================================================= */
   const grid = $("#gallery-grid");
   const filtersBox = $("#gx-filters");
   const yearsBox = $("#gx-years");
   const countEl = $("#gx-count");
   const state = { cat: "all", year: "all" };
-  let items = []; // عناصر DOM بنفس ترتيب photos
+  let items = [];
 
-  /* توزيع الأحجام: دورة من 6 صور تملأ الصفوف بلا فراغات، وللبقية توزيع خاص */
   function layoutFor(n) {
     const full = ["is-lg", "is-tall", "", "", "is-wide", "is-wide"];
     const rest = { 1: ["is-full"], 2: ["is-wide", "is-wide"], 3: ["is-lg", "is-tall", "is-tall"], 4: ["is-lg", "is-tall", "", ""], 5: ["is-lg", "is-tall", "", "", "is-full"] };
@@ -382,7 +295,6 @@
 
   function applyFilter(animate) {
     if (!grid) return;
-    /* نسجّل أماكن الصور قبل التغيير لنحرّكها بسلاسة إلى أماكنها الجديدة (FLIP) */
     const before = new Map();
     const doAnim = animate === true && !reduced && grid.animate;
     if (doAnim) items.forEach((el) => { if (!el.hidden) before.set(el, el.getBoundingClientRect()); });
@@ -423,7 +335,6 @@
         }
       });
     }
-    /* أي عنصر ظهر الآن وهو داخل الشاشة نكشفه فوراً */
     requestAnimationFrame(() => items.forEach((el) => { if (!el.hidden && !el.classList.contains("is-in") && inView(el)) el.classList.add("is-in"); }));
   }
   function inView(el) {
@@ -435,7 +346,6 @@
     if (!filtersBox) return;
     const cats = [];
     photos.forEach((p) => { if (p.cat && cats.indexOf(p.cat) < 0) cats.push(p.cat); });
-    /* «الحبة» المتحركة خلف الفلتر النشط */
     const moveInk = (box) => {
       const ink = box.querySelector(".gx-ink"), on = box.querySelector('.gx-chip[aria-pressed="true"]');
       if (!ink || !on || box.hidden) return;
@@ -473,7 +383,6 @@
     }
   }
 
-  /* الميلان ثلاثي الأبعاد (التأثير الثاني): فقط حين يوجد مؤشر ماوس */
   function tilt(el) {
     let raf = 0;
     el.addEventListener("pointermove", (e) => {
@@ -499,11 +408,6 @@
   buildFilters();
   applyFilter();
 
-  /* =======================================================
-     8) عارض الصور (Lightbox)
-        - أسهم الكيبورد: في العربي السهم الأيسر = التالي
-        - سحب الإصبع: يميناً = التالي
-     ======================================================= */
   const lb = $("#lightbox");
   const media = $("#gx-lb-media");
   const cap = $("#gx-lb-cap");
@@ -514,7 +418,6 @@
   const lbBar = $("#gx-lb-bar");
   let list = [], cur = 0, opener = null, showTimer = null;
 
-  /* العرض التلقائي: يتقدم كل slideshowMs وشريط ذهبي يوضح الوقت المتبقي */
   function isPlaying() { return !!playBtn && playBtn.getAttribute("aria-pressed") === "true"; }
   function stopShow() {
     clearTimeout(showTimer); showTimer = null;
@@ -628,7 +531,6 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); go(1); }
       else if (e.key === "ArrowRight") { e.preventDefault(); go(-1); }
     });
-    /* تكبير الصورة بالنقر (ويتبع المؤشر على الكمبيوتر) */
     media.addEventListener("click", (e) => {
       const img = e.target.closest("img");
       if (!img) return;
@@ -643,7 +545,6 @@
       const img = $("img", media), r = media.getBoundingClientRect();
       img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100).toFixed(1) + "% " + ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%";
     });
-    /* السحب باللمس */
     const stage = $("#gx-lb-stage");
     let sx = 0, sy = 0, down = false;
     stage.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") return; down = true; sx = e.clientX; sy = e.clientY; });
@@ -669,7 +570,6 @@
     }
   }
 
-  /* فتح صورة مباشرة من الرابط: gallery.html#planting */
   function openFromHash() {
     const id = decodeURIComponent((location.hash || "").slice(1));
     if (!id || !byId(id)) return;
@@ -679,15 +579,10 @@
     openLightbox(id, items[photos.findIndex((p) => p.id === id)]);
   }
 
-  /* =======================================================
-     9) قبل / بعد  (البيانات من data.js → compare)
-        كل عنصر: { title, before: "مسار", after: "مسار" }
-     ======================================================= */
   (function compare() {
     const box = $("#compare");
     if (!box) return;
     let list2 = (GB.compare || []).filter((c) => c && c.before && c.after);
-    /* معاينة الشكل فقط: افتح gallery.html?demo=1 (لا تُنشر هذه الصور كأنها قبل/بعد حقيقية) */
     const demo = !list2.length && /[?&]demo=1/.test(location.search);
     if (demo) list2 = [{ title: "نموذج للشكل فقط", before: "assets/gallery/g1.webp", after: "assets/gallery/g4.webp", demo: true }];
 
@@ -714,7 +609,6 @@
       };
       input.addEventListener("input", () => { wrap.classList.remove("is-hint"); set(); });
       wrap.classList.add("is-hint");
-      /* حركة تعريفية مرة واحدة: المقبض يتمايل ليفهم الزائر أنه قابل للسحب */
       card.__sweep = () => {
         if (reduced) return;
         let stop = false;
@@ -732,16 +626,12 @@
     });
   })();
 
-  /* =======================================================
-     10) مشاركة واتساب + سنة الحقوق
-     ======================================================= */
   (function cta() {
     const a = $("#gx-share-btn");
     if (a) a.href = "#gx-submit";
     const y = $("#gx-year");
     if (y) y.textContent = new Date().getFullYear();
 
-    /* ضوء يتبع المؤشر داخل البطاقة + زر «مغناطيسي» (كمبيوتر فقط) */
     if (finePointer && !reduced) {
       const cta = $(".gx-cta");
       if (cta) cta.addEventListener("pointermove", (e) => {
@@ -760,7 +650,6 @@
     }
   })();
 
-  /* شرارات برونزية تنطلق مرة واحدة عند وصول الزائر للبطاقة الختامية */
   function burst(card) {
     if (reduced || card.__burst) return;
     card.__burst = true;
@@ -774,9 +663,6 @@
     }
   }
 
-  /* =======================================================
-     11) الظهور عند التمرير (التأثير الأول)
-     ======================================================= */
   (function reveal() {
     const els = document.querySelectorAll(".gx-reveal, .gx-curtain-fig, [data-split]");
     const showAll = () => {
@@ -799,7 +685,6 @@
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     els.forEach((e) => io.observe(e));
 
-    /* صور الشبكة: نفحصها بالتمرير مباشرة، لأن المتصفح لا يرصد عنصراً مقصوصاً بالكامل (clip-path) */
     let tick = false;
     const check = () => {
       tick = false;
@@ -815,10 +700,6 @@
   window.__gxReady = true;
 })();
 
-/* ===== gallery-community.js ===== */
-/* Green Bahri — Community Gallery
-   يعتمد على الجداول الموجودة: gallery_photos, competition_entries, competitions, colleges, participants.
-   لا ينشر إلا الصور التي status=approved، ولا يقرأ بيانات الاتصال الخاصة. */
 (function () {
   "use strict";
   const GB = window.GB || {}, cfg = GB.supabase || {};
@@ -875,7 +756,7 @@
     try {
       const rows = await rest("gallery_comparisons?select=id,title,description,location_name,before_path,after_path,before_date,after_date,college_name,status&status=eq.approved&order=sort_order.asc,created_at.desc&limit=12");
       const valid = (rows || []).filter(r => r.before_path && r.after_path);
-      if (!valid.length) return; // يظل Empty State الأصلي واضحاً بدلاً من اختراع صور.
+      if (!valid.length) return;
       box.innerHTML = "";
       valid.forEach(c => {
         const card = document.createElement("figure"); card.className = "gx-ba-card gx-reveal";
@@ -887,7 +768,6 @@
         input.addEventListener("input", set); set(); box.appendChild(card);
       });
     } catch (e) {
-      // الجدول يُضاف في ملف SQL المرفق؛ لا نكسر بقية الصفحة إذا لم يُطبّق بعد.
       console.info("[gallery comparisons]", e.message);
     }
   }
@@ -907,7 +787,6 @@
   }
   function renderWinners() {
     const box = $("#gxc-winners-grid"); if (!box) return;
-    /* أول 3 فائزين: نعرض مراكز آخر مسابقة اعتُمدت نتيجتها (الأول والثاني والثالث) */
     const latest = state.winners.reduce((best, r) => (!best || new Date(r.created_at) > new Date(best.created_at)) ? r : best, null);
     const rows = latest ? state.winners.filter(r => r.competition_id === latest.competition_id).sort((a,b) => Number(a.place)-Number(b.place)).slice(0, 3) : [];
     box.innerHTML = "";
@@ -928,7 +807,6 @@
     try {
       const rows = await rest("gallery_photos?select=id,storage_path,title,alt_text,category,photographer_name,college_id,taken_on,created_at,description,colleges(name)&status=eq.approved&source=eq.submission&order=created_at.desc&limit=100");
       state.photos = rows || [];
-      // نسترجع بيانات المسابقات المرتبطة بالصور مرة واحدة، لتمييز المشاركة العامة من عمل المسابقة.
       try {
         const entries = await rest("competition_entries?select=photo_id,competition_id,place,status,competitions(title,series)&status=eq.approved&limit=200");
         const byPhoto = new Map((entries || []).filter(e => e.photo_id).map(e => [e.photo_id, e]));
@@ -1002,7 +880,6 @@
         const name = form.elements.name.value.trim(), college = form.elements.college.value, title = form.elements.title.value.trim();
         const desc = form.elements.description.value.trim(), showName = form.elements.publicName.checked, image = await compress(file.files[0]);
         const participantId = uuid(), photoId = uuid(), path = "pending/" + uuid() + "." + image.ext;
-        // الاسم العام اختياري. لا نجمع رقم هاتف أو رقم جامعي لهذا النموذج.
         await rest("participants", { method:"POST", headers:{ "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify({ id:participantId, full_name:name, college_id:college, public_name_ok:showName }) });
         await upload(path, image.blob);
         await rest("gallery_photos", { method:"POST", headers:{ "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify({
@@ -1040,8 +917,6 @@
   });
 })();
 
-/* ===== gallery-book.js ===== */
-/* كتاب الصور — تقليب صفحات ثلاثي الأبعاد لقاعة العرض (يعتمد على window.GXBook من gallery.js) */
 (function () {
   "use strict";
   var API = function () { return window.GXBook; };
@@ -1055,7 +930,6 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   var chev = function (d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
 
-  /* ---------- الهيكل ---------- */
   var root = document.createElement("div");
   root.className = "gxb";
   root.innerHTML =
@@ -1085,7 +959,6 @@
   }
   toggle.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
 
-  /* ---------- بناء الصفحات ---------- */
   function face(p, cls, num) {
     if (!p) return '<div class="gxb-face ' + cls + ' is-blank"><i class="gxb-mark" aria-hidden="true"></i></div>';
     var who = API().photographerOf(p);
@@ -1156,7 +1029,6 @@
     paint(true);
   }
 
-  /* ---------- التفاعل ---------- */
   root.querySelector(".gxb-ctrl").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (b) turn(+b.dataset.d); });
   stage.addEventListener("keydown", function (e) {
     if (e.key === "ArrowLeft") { e.preventDefault(); turn(1); }
@@ -1176,7 +1048,6 @@
     var photo = e.target.closest(".gxb-photo");
     var keyboard = e.detail === 0;
     if (photo && (keyboard || (ratio > 0.2 && ratio < 0.8))) { API().open(photo.dataset.id, photo); return; }
-    /* طرف الصفحة: اليمين للأمام، واليسار للخلف (اتجاه القراءة العربي) */
     var bookR = book.getBoundingClientRect();
     var onRight = single ? true : (e.clientX > bookR.left + bookR.width / 2);
     if (single) turn(ratio < 0.5 ? 1 : -1); else turn(onRight ? 1 : -1);
@@ -1190,9 +1061,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 
-/* ===== field-carousel.js ===== */
-/* كاروسيل Coverflow ثلاثي الأبعاد لصور الميدان (نُقل من الرئيسية إلى المعرض): اسحب، أو الأسهم، أو اضغط أي صورة جانبية.
-   لتغيير الصور عدّل المصفوفة SHOTS (الصور في assets/) */
 (function () {
   "use strict";
     const SHOTS = [
@@ -1235,7 +1103,7 @@
     const offset = (i) => { let d = i - index; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; };
     function render() {
       cards.forEach((c, i) => {
-        const d = offset(i), a = Math.abs(d), side = Math.sign(d), vis = a <= 2; /* RTL: التالي على اليسار */
+        const d = offset(i), a = Math.abs(d), side = Math.sign(d), vis = a <= 2;
         c.style.setProperty("--x", (-side * (a === 0 ? 0 : 52 + (a - 1) * 30)) + "%");
         c.style.setProperty("--z", (-a * 150) + "px");
         c.style.setProperty("--r", (side * 42) + "deg");
@@ -1263,7 +1131,6 @@
       if (e.key === "ArrowLeft") { halt(); next(); e.preventDefault(); }
       else if (e.key === "ArrowRight") { halt(); prev(); e.preventDefault(); }
     });
-    /* السحب لليمين = التالي (لأن التالي على اليسار) */
     stage.addEventListener("pointerdown", (e) => { drag.on = true; drag.moved = false; drag.x = e.clientX; });
     window.addEventListener("pointerup", (e) => {
       if (!drag.on) return;

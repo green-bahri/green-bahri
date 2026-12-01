@@ -12,8 +12,6 @@
   };
   document.querySelectorAll("[data-icon]").forEach((el) => { el.innerHTML = ICONS[el.dataset.icon] || ""; });
 
-  /* فيديو بطاقة السقاية: يتوقف لو الجهاز مفعّل «تقليل الحركة» */
-  /* فيديو بطاقة «تبنَّ شجرة»: يعمل فقط حين يكون ظاهراً، ويتوقف لو «تقليل الحركة» مفعّل */
   (function () {
     const v = document.querySelector(".cta-video");
     if (!v) return;
@@ -25,7 +23,6 @@
   const jv = document.querySelector(".jv-bg");
   if (jv && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { jv.removeAttribute("autoplay"); jv.pause(); }
 
-  /* العنوان الضخم: نضبط حجم الخط ليملأ عرض الهيرو */
   const giant = document.querySelector(".hero-giant");
   if (giant) {
     const span = giant.firstElementChild, hero = giant.parentElement;
@@ -34,11 +31,10 @@
       const w = span.getBoundingClientRect().width;
       if (!w) return;
       let size = (100 * hero.clientWidth * 0.94) / w;
-      /* في اللابتوب: لا نخلّي الكلمة أطول من ٢٢٪ من ارتفاع الشاشة، حتى يدخل الهيرو كله في شاشة واحدة */
       if (window.innerWidth >= 900) size = Math.min(size, window.innerHeight * 0.14);
       giant.style.fontSize = size + "px";
       hero.style.setProperty("--giant-h", giant.getBoundingClientRect().height + "px");
-      document.documentElement.style.setProperty("--giant-h", giant.getBoundingClientRect().height + "px"); /* تقرأه بطاقة الأرقام عشان تغطي جزء بس من الكلمة */
+      document.documentElement.style.setProperty("--giant-h", giant.getBoundingClientRect().height + "px");
     };
     fit();
     window.addEventListener("resize", fit);
@@ -58,7 +54,6 @@
     setTimeout(() => (toast.hidden = true), 3500);
   });
 
-  /* آخر زراعة + أرقام الأثر: من الداتابيز (GB.statsReady). لو ما رجعت بيانات نخفي الشارة ونعرض ٠ بدل أرقام وهمية. */
   (function () {
     const GB = window.GB || {};
     const n = (v) => v.toLocaleString("ar-EG");
@@ -72,7 +67,6 @@
       const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.2 });
       io.observe(el);
     };
-    /* تطابق العدد والمعدود في العربية: 1 مفرد، 2 مثنى، 3–10 جمع، 11 وأكثر مفرد (13 شجرة، 8 أشجار) */
     const FORMS = {
       trees:     { one: "شجرة موثّقة",  two: "شجرتان موثّقتان",       few: "أشجار موثّقة",  many: "شجرة موثّقة" },
       colleges:  { one: "كلية مشاركة",  two: "كليتان مشاركتان",       few: "كليات مشاركة",  many: "كلية مشاركة" },
@@ -91,7 +85,7 @@
       const vals = {
         trees: st ? st.trees : 0,
         colleges: st ? st.colleges : 0,
-        seedlings: typeof GB.seedlings === "number" ? GB.seedlings : 150, /* رقم تحدده الإدارة: أضف seedlings في data.js لتغييره */
+        seedlings: typeof GB.seedlings === "number" ? GB.seedlings : 150,
       };
       document.querySelectorAll("[data-stat]").forEach((el) => { const v = vals[el.dataset.stat] || 0; label(el.dataset.stat, v); countUp(el, v); });
 
@@ -106,7 +100,6 @@
     });
   })();
 
-  /* زر «ازرع أثر» الثابت: يظهر بعد الهيرو ويختفي عند قسم الدعوة والفوتر */
   (function () {
     const bar = document.getElementById("sticky-cta"), hero = document.getElementById("home");
     if (!bar || !hero || !("IntersectionObserver" in window)) return;
@@ -124,8 +117,6 @@
   })();
 })();
 
-/* فيديو الهيرو: عمودي، فبنشغّله في الموبايل بس. في اللابتوب بنستخدم صورة عريضة (hero-desktop.webp).
-   لو "تقليل الحركة" أو "توفير البيانات" أو نت 2G بنخلي الصورة الثابتة (poster) */
 (function () {
   const v = document.querySelector(".hero-video");
   if (!v) return;
@@ -133,7 +124,7 @@
   const lite = (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const desktop = window.matchMedia("(min-width: 900px)").matches;
-  if (lite || desktop) return; // بدون src: ما بينزّل شيء
+  if (lite || desktop) return;
   v.src = v.dataset.src;
   v.play().catch(() => {});
 })();

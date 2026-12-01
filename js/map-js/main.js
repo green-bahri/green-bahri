@@ -1,11 +1,4 @@
 "use strict";
-/*
- * main.js - map entry point
- *
- * Debug flags (URL query):
- *   ?debug=1  exposes the Leaflet map as window.__map for console experiments
- *   ?snap=1   rounds map-pane dragging to whole device pixels (pan-jitter experiment)
- */
 
 import { CONFIG } from "./config.js";
 import {
@@ -50,11 +43,6 @@ function hideSkeleton() {
   setTimeout(() => skeleton.remove(), 600);
 }
 
-/**
- * Keeps Leaflet's cached container size in sync (mobile keyboard, rotation, resize).
- * One debounced handler; never resizes mid-pan/zoom (that causes visible shaking).
- * invalidateSize() is a cheap no-op when the container size did not actually change.
- */
 function bindMapResize(mapInstance, signal) {
   let timer = null;
   let moving = false;
@@ -96,7 +84,7 @@ async function start() {
   document.body.classList.add("on-map-page");
 
   const params = new URLSearchParams(window.location.search);
-  if (params.has("snap")) enablePixelSnappedPanning(); // must run before the map is created
+  if (params.has("snap")) enablePixelSnappedPanning();
 
   const lifecycle = new AbortController();
   const { signal } = lifecycle;
@@ -116,24 +104,21 @@ async function start() {
 
   let mapInstance = null;
 
-  // Full teardown only when the page is really going away (not when it enters the bfcache)
   window.addEventListener(
     "pagehide",
     (e) => {
       if (e.persisted) return;
       lifecycle.abort();
       stopAllSync();
-      teardown.forEach((fn) => { try { fn(); } catch (_) { /* best effort */ } });
+      teardown.forEach((fn) => { try { fn(); } catch (_) { } });
       if (mapInstance) destroyMap(mapInstance);
     },
     { signal }
   );
 
-  // Arrays are mutated in place on refresh, so the search bar (which holds the references) stays current
   const zonesData = [];
   const areasData = [];
 
-  // ?zone=<uuid> deep link: open once the zone exists in the loaded data
   let pendingZoneId = readZoneParam();
   const tryOpenPendingZone = () => {
     if (!pendingZoneId) return;
@@ -143,11 +128,9 @@ async function start() {
       pendingZoneId = null;
       openZoneById(id, { animate: false });
     } else if (getZonesLoadSource() === "network") {
-      // Server data is authoritative: the zone really isn't there (deleted / deactivated)
       pendingZoneId = null;
       showToast("⚠️ المنطقة المطلوبة غير موجودة", 3000);
     }
-    // else: cache only -> wait for the fresh data
   };
 
   let syncErrorShown = false;
@@ -163,14 +146,12 @@ async function start() {
     bindMapResize(mapInstance, signal);
     initTreeZoneSheet(mapInstance);
 
-    // Building / place names load independently; they are non-critical
     const applyAreas = (items) => {
       areasData.splice(0, areasData.length, ...items);
       renderAreasFromData(mapInstance, areasData);
     };
     loadAreasData(applyAreas).then(applyAreas).catch((err) => console.warn("[Areas]", err));
 
-    // Cache-first, then a background refresh (the renderer skips identical data)
     const applyZones = (items) => {
       zonesData.splice(0, zonesData.length, ...items);
       window._currentTreeZones = zonesData;

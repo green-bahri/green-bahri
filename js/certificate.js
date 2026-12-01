@@ -1,5 +1,3 @@
-/* شهادة زراعة: تُرسم على canvas في المتصفح فقط، لا يُرسل أي شيء لأي مكان.
-   - الألوان والنصوص في الدالة draw(). */
 (function () {
   const { species, colleges } = window.GB;
   const $ = (id) => document.getElementById(id);
@@ -20,7 +18,7 @@
   }
   const serial = "GB-" + Math.random().toString(36).slice(2, 7).toUpperCase();
 
-  function fit(text, max, size, weight) { // يصغّر الخط لو النص طويل
+  function fit(text, max, size, weight) {
     let s = size; ctx.font = `${weight} ${s}px Tajawal, sans-serif`;
     while (ctx.measureText(text).width > max && s > 30) { s -= 4; ctx.font = `${weight} ${s}px Tajawal, sans-serif`; }
     return s;
@@ -42,10 +40,8 @@
     ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#ffffff"); g.addColorStop(1, C.bg);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // إطار مزدوج
     ctx.strokeStyle = C.primary; ctx.lineWidth = 14; ctx.strokeRect(40, 40, W - 80, H - 80);
     ctx.strokeStyle = C.natural; ctx.lineWidth = 3; ctx.strokeRect(68, 68, W - 136, H - 136);
-    // أوراق في الزوايا
     [[68, 68, 1, 1], [W - 68, 68, -1, 1], [68, H - 68, 1, -1], [W - 68, H - 68, -1, -1]].forEach(([x, y, sx, sy]) => {
       ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy); ctx.fillStyle = C.primary;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(70, 0, 110, 40, 110, 110); ctx.bezierCurveTo(40, 110, 0, 70, 0, 0); ctx.fill(); ctx.restore();

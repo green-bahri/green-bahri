@@ -1,8 +1,4 @@
 "use strict";
-/*
- * search-bar.js - search zones (name or code) and areas (buildings / places), Arabic-aware,
- * plus pasted share links (?zone=<uuid> or ?lat=&lng=)
- */
 
 import { CONFIG } from "../config.js";
 import { showToast } from "./toast.js";
@@ -13,7 +9,7 @@ export function setAddTemporaryMarker(fn) { tempMarkerFn = fn; }
 
 const MAX_RESULTS = 30;
 const DEBOUNCE_MS = 250;
-const KEYBOARD_SETTLE_MS = 300; // let the mobile keyboard finish closing before framing the map
+const KEYBOARD_SETTLE_MS = 300;
 
 function escapeHtml(str) {
   return String(str ?? "").replace(/[&<>"']/g, (m) => ({
@@ -21,7 +17,6 @@ function escapeHtml(str) {
   }[m]));
 }
 
-/** Highlights the matched part in the ORIGINAL name even though matching ran on normalized text. */
 function highlight(name, queryNorm) {
   const { text, map } = normalizeWithMap(name);
   const start = text.indexOf(queryNorm);
@@ -35,7 +30,6 @@ function highlight(name, queryNorm) {
   );
 }
 
-/** Items whose name (or code) contains the normalized query, best matches first. */
 function findMatches(items, queryNorm, getName, getCode) {
   const scored = [];
   for (const item of items) {
@@ -47,7 +41,6 @@ function findMatches(items, queryNorm, getName, getCode) {
     if (nameIdx === -1 && codeIdx === -1) continue;
     scored.push({ item, rank: nameIdx !== -1 ? nameIdx : 1000 + codeIdx });
   }
-  // Earlier matches first, then alphabetical (Arabic collation)
   scored.sort((a, b) => a.rank - b.rank || String(getName(a.item)).localeCompare(String(getName(b.item)), "ar"));
   return scored.map((s) => s.item);
 }
@@ -57,7 +50,6 @@ const zoneCode = (z) => (z && z.code ? String(z.code) : "");
 const areaName = (a) => (a && (a.name || a.name_ar) ? String(a.name || a.name_ar) : "");
 const areaKey = (a, index) => String(a && a.id != null ? a.id : `area-${index}`);
 
-/** Recognizes pasted share links. Returns { type: 'zone'|'coords'|'invalid-zone', ... } or null. */
 function parseLocationInput(raw) {
   if (!/^https?:\/\//i.test(raw) && !/[?&](zone|lat)=/i.test(raw)) return null;
 
@@ -78,13 +70,6 @@ function parseLocationInput(raw) {
   return null;
 }
 
-/**
- * @param treeZonesData  zones array. It is read on every search, so in-place updates
- *                       (main.js splices fresh data into it) are picked up automatically.
- * @param options.areasData  areas array (building / place names), also read on every search
- * @param options.onSelectZone(zoneId) => boolean   opens the zone (sheet + framing)
- * @returns destroy function
- */
 export function createSearchBar(mapInstance, treeZonesData, { onSelectZone, areasData } = {}) {
   const lifecycle = new AbortController();
   const { signal } = lifecycle;
@@ -155,7 +140,6 @@ export function createSearchBar(mapInstance, treeZonesData, { onSelectZone, area
     searchClear.style.display = "block";
     hideDropdown();
 
-    // If the keyboard is open, wait for it to close so the map size (and fit padding) is final
     const vv = window.visualViewport;
     const keyboardLikelyOpen = !!vv && vv.height < window.innerHeight - 100;
     searchInput.blur();
@@ -258,7 +242,6 @@ export function createSearchBar(mapInstance, treeZonesData, { onSelectZone, area
     clearInput();
   }
 
-  /* ─── Events (all removed by destroy via the abort signal) ─── */
   searchInput.addEventListener(
     "input",
     (e) => {

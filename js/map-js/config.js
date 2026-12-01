@@ -1,18 +1,13 @@
 "use strict";
-/*
- * config.js - الثوابت والإعدادات الأساسية للخريطة
- */
 
 export const CONFIG = {
-  center: [15.7515, 32.5950],  // منتصف جامعة بحري
+  center: [15.7515, 32.5950],
   zoom: 17,
   minZoom: 15,
   maxZoom: 19,
   bounds: [[15.7350, 32.5750], [15.7680, 32.6150]]
 };
 
-/* أنواع النباتات (18 نوعاً): المفاتيح = نفس معرّفات الأنواع المعتمدة في js/data.js (وفي planting_submissions.species).
-   أي مفتاح غير موجود هنا يُحسب ضمن «أخرى». acacia قديم (من بيانات منطقة المشتل). */
 export const SPECIES = [
   { key: 'poinciana', ar: 'البونسيانا' },
   { key: 'neem', ar: 'النيم السعودي' },

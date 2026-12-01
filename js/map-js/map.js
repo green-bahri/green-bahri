@@ -1,16 +1,10 @@
 "use strict";
-/*
- * map.js - map setup, tree-zone polygons, count labels and species filtering
- */
 
 import { showToast } from "./ui/toast.js";
 import { SPECIES } from "./config.js";
 
-/* ═══════════════════════════════════════════════════════════
-   Constants
-   ═══════════════════════════════════════════════════════════ */
-const LABEL_MIN_ZOOM = 17;       // zone tree-count labels
-const AREA_LABEL_MIN_ZOOM = 16;  // building / place name labels (from the `areas` table)
+const LABEL_MIN_ZOOM = 17;
+const AREA_LABEL_MIN_ZOOM = 16;
 const FALLBACK_SPECIES_KEY = "other";
 const ALL_SPECIES_KEYS = SPECIES.map((s) => s.key);
 
@@ -32,14 +26,10 @@ const ZONE_STYLE_SELECTED = Object.freeze({
 const TREE_SVG =
   '<svg viewBox="0 0 24 24" width="12" height="12" fill="#145a32" aria-hidden="true"><path d="M12 2L4 14h5v5h6v-5h5L12 2z"/></svg>';
 
-/* ═══════════════════════════════════════════════════════════
-   Module state
-   ═══════════════════════════════════════════════════════════ */
 const treeZonesLayer = L.layerGroup();
-const treeZoneLabelsLayer = L.layerGroup(); // separate group so labels can be toggled by zoom
-const areaLabelsLayer = L.layerGroup();     // building / place names, toggled by zoom
+const treeZoneLabelsLayer = L.layerGroup();
+const areaLabelsLayer = L.layerGroup();
 
-/** zoneId -> { id, zone, polygon, label, keys:Set<string>, visible:boolean } */
 const zoneEntries = new Map();
 
 let osmLayer = null;
@@ -47,13 +37,13 @@ let satelliteLayer = null;
 let currentBaseLayer = null;
 let baseLayerBtn = null;
 let zoomHandler = null;
-let zoneRenderer = null; // shared canvas renderer with extra padding (fewer edge repaints while panning)
+let zoneRenderer = null;
 
 let selectedZoneId = null;
 let lastAreasSignature = null;
-let lastSignature = null; // skips re-rendering identical data (cache -> fresh refresh)
+let lastSignature = null;
 
-let activeSpecies = null; // Set<string> | null
+let activeSpecies = null;
 let filterActive = false;
 
 function escapeHtml(str) {
@@ -62,12 +52,6 @@ function escapeHtml(str) {
   }[m]));
 }
 
-/**
- * Leaflet's canvas renderer scales the bitmap by 2 on ANY retina screen. On phones with a
- * devicePixelRatio of 2.625 / 3 the browser then resamples the canvas, which makes thin polygon
- * edges blur and shimmer against the crisp tiles. This renderer uses the real device ratio.
- * Written against Leaflet 1.9.x internals (L.Canvas._update).
- */
 function createHiDpiRenderer(options) {
   const HiDpiCanvas = L.Canvas.extend({
     _update() {
@@ -77,7 +61,7 @@ function createHiDpiRenderer(options) {
       const b = this._bounds;
       const container = this._container;
       const size = b.getSize();
-      const ratio = Math.min(window.devicePixelRatio || 1, 3); // cap: keeps the bitmap under iOS limits
+      const ratio = Math.min(window.devicePixelRatio || 1, 3);
 
       L.DomUtil.setPosition(container, b.min);
       container.width = Math.round(size.x * ratio);
@@ -92,11 +76,6 @@ function createHiDpiRenderer(options) {
   return new HiDpiCanvas(options);
 }
 
-/**
- * EXPERIMENT (enabled with ?snap=1 in main.js): while dragging, Leaflet translates the map pane by
- * fractional CSS pixels, so thin canvas lines get resampled differently from tiles. This rounds the
- * drag offset to whole DEVICE pixels. Overrides L.Draggable#_updatePosition (Leaflet 1.9.x).
- */
 export function enablePixelSnappedPanning() {
   if (L.Draggable.prototype.__pixelSnapped) return;
   L.Draggable.prototype._updatePosition = function () {
@@ -113,9 +92,6 @@ export function enablePixelSnappedPanning() {
   L.Draggable.prototype.__pixelSnapped = true;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Map initialisation
-   ═══════════════════════════════════════════════════════════ */
 export function initMap(config) {
   const mapInstance = L.map("map", {
     center: config.center,
@@ -135,8 +111,6 @@ mapInstance.on("moveend", () => {
   if (canvas) canvas.style.visibility = 'visible';
 });
 
-  // Default padding is 0.1, which forces a re-center/repaint almost immediately during a pan.
-  // 0.25 keeps the canvas well under iOS's canvas size limit while removing the visible "jump".
   zoneRenderer = createHiDpiRenderer({ padding: 0.25 });
 
   osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -156,7 +130,6 @@ mapInstance.on("moveend", () => {
   currentBaseLayer.addTo(mapInstance);
 
   treeZonesLayer.addTo(mapInstance);
-  // The labels group is added/removed by updateLabelsVisibility, not here.
 
   zoomHandler = () => updateLabelsVisibility(mapInstance);
   mapInstance.on("zoomend", zoomHandler);
@@ -166,7 +139,6 @@ mapInstance.on("moveend", () => {
   return mapInstance;
 }
 
-/** Tears everything down (listeners, layers, DOM we created). Safe to call once per page lifetime. */
 export function destroyMap(mapInstance) {
   if (mapInstance && zoomHandler) mapInstance.off("zoomend", zoomHandler);
   zoomHandler = null;
@@ -209,9 +181,6 @@ function addBaseLayerToggle(mapInstance) {
   });
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Helpers
-   ═══════════════════════════════════════════════════════════ */
 function normalizeSpeciesKey(key) {
   return ALL_SPECIES_KEYS.includes(key) ? key : FALLBACK_SPECIES_KEY;
 }
@@ -257,13 +226,9 @@ function clearZones() {
   lastSignature = null;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Rendering: polygons + count labels
-   ═══════════════════════════════════════════════════════════ */
 export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
   const zones = Array.isArray(zonesArray) ? zonesArray : [];
 
-  // Cache-first loading renders twice (cache, then fresh). Skip if nothing changed.
   const signature = zones
     .map((z) => (z && z.updated_at ? `${z.id}@${z.updated_at}` : JSON.stringify(z)))
     .join("|");
@@ -274,7 +239,6 @@ export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
 
   const canHover = !!(window.matchMedia && window.matchMedia("(hover: hover)").matches);
 
-  // Draw large zones first so small zones nested inside/over them end up on top (and stay tappable)
   const boxArea = (z) => {
     const pts = z && Array.isArray(z.polygon) ? z.polygon : [];
     if (pts.length < 3) return 0;
@@ -297,7 +261,6 @@ export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
 
     const id = String(zone.id ?? `zone-${index}`);
 
-    // Total + set of species present (count > 0)
     const counts =
       zone.species_counts && typeof zone.species_counts === "object" ? zone.species_counts : {};
     let total = 0;
@@ -313,14 +276,11 @@ export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
     const polygon = L.polygon(latlngs, {
       ...ZONE_STYLE,
       renderer: zoneRenderer || undefined,
-      // Leaflet re-clips and re-simplifies polygons after every pan; for campus-sized zones that
-      // can nudge vertices by ~1px. Zones are small, so draw the exact geometry every time.
       noClip: true,
       smoothFactor: 0
     });
     polygon._zone = zone;
 
-    // Non-interactive count label at the centroid (falls back to polygon centre)
     let label = null;
     if (total > 0) {
       const lat = parseFloat(zone.lat);
@@ -338,7 +298,6 @@ export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
     const entry = { id, zone, polygon, label, keys, visible: false };
     zoneEntries.set(id, entry);
 
-    // Hover is mouse-only: touch devices would leave the polygon "stuck" highlighted after a tap
     if (canHover) {
       polygon.on("mouseover", () => {
         if (entry.id !== selectedZoneId) polygon.setStyle(ZONE_STYLE_HOVER);
@@ -357,7 +316,6 @@ export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
   updateLabelsVisibility(mapInstance);
 }
 
-/** Highlights one zone (by id) and clears the previous highlight. Pass null to clear. */
 export function highlightZone(zoneId) {
   const previous = zoneEntries.get(selectedZoneId);
   selectedZoneId = zoneId == null ? null : String(zoneId);
@@ -371,15 +329,11 @@ export function highlightZone(zoneId) {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Zone lookups (deep links, search, GPS "which zone am I in")
-   ═══════════════════════════════════════════════════════════ */
 export function getZoneEntry(zoneId) {
   const entry = zoneEntries.get(String(zoneId));
   return entry ? { zone: entry.zone, polygon: entry.polygon, visible: entry.visible } : null;
 }
 
-// Ray casting; ring items are [lat, lng]
 function pointInRing(lat, lng, ring) {
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -390,7 +344,6 @@ function pointInRing(lat, lng, ring) {
   return inside;
 }
 
-/** Returns the zone containing the point (the smallest one if zones overlap), or null. */
 export function findZoneAt(latlng) {
   if (!latlng) return null;
   const { lat, lng } = L.latLng(latlng);
@@ -409,11 +362,6 @@ export function findZoneAt(latlng) {
   return best;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Labels: hidden below zoom 17, shown at zoom >= 17
-   Adding/removing the whole group only happens when the threshold
-   is crossed, so panning and in-range zooming cost nothing extra.
-   ═══════════════════════════════════════════════════════════ */
 export function updateLabelsVisibility(mapInstance) {
   if (!mapInstance) return;
   const zoom = mapInstance.getZoom();
@@ -427,10 +375,6 @@ function toggleLayer(mapInstance, layer, shouldShow) {
   else if (!shouldShow && isShown) mapInstance.removeLayer(layer);
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Areas: building / place name labels from the `areas` table (name, lat, lng).
-   Non-interactive text markers shown from zoom 16.
-   ═══════════════════════════════════════════════════════════ */
 export function renderAreasFromData(mapInstance, areasArray) {
   const areas = Array.isArray(areasArray) ? areasArray : [];
   const signature = JSON.stringify(areas);
@@ -449,7 +393,7 @@ export function renderAreasFromData(mapInstance, areasArray) {
       icon: L.divIcon({
         className: "map-area-label",
         html: `<span class="map-area-label__text">${escapeHtml(name)}</span>`,
-        iconSize: [0, 0] // text is centered/styled in CSS around the point
+        iconSize: [0, 0]
       }),
       interactive: false,
       keyboard: false,
@@ -460,13 +404,6 @@ export function renderAreasFromData(mapInstance, areasArray) {
   updateLabelsVisibility(mapInstance);
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Filtering by species
-   - All species selected  -> everything is visible (including zones with no counts)
-   - Otherwise             -> only zones with count > 0 for at least one selected species
-   - Nothing selected      -> everything is hidden
-   The filter is remembered, so background data refreshes keep it applied.
-   ═══════════════════════════════════════════════════════════ */
 export function applyTreeZoneFilters(filters) {
   const species = filters && filters.species;
   const selected = new Set(Array.isArray(species) ? species : ALL_SPECIES_KEYS);
@@ -476,12 +413,10 @@ export function applyTreeZoneFilters(filters) {
 
   zoneEntries.forEach((entry) => setEntryVisible(entry, matchesFilter(entry)));
 
-  // Let the sheet close itself if the open zone was just filtered out
   const openEntry = zoneEntries.get(selectedZoneId);
   if (openEntry && !openEntry.visible) {
     document.dispatchEvent(new CustomEvent("treezone:selected-hidden", { detail: { id: selectedZoneId } }));
   }
 }
 
-// Backwards-compatible global used by older code paths
 window.applyTreeZoneFilters = applyTreeZoneFilters;

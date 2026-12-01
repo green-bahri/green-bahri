@@ -1,10 +1,3 @@
-/* ===== trees.css ===== */
-/* =========================================================
-   Green Bahri — trees.css
-   تنسيقات صفحة ازرع أثر: الترويسة، أنواع الأشجار، وقسم مشاركة الكليات
-   ========================================================= */
-
-/* ---------- صور أنواع الأشجار الواقعية ---------- */
 .sp img {
   width: 100%;
   max-width: none;
@@ -13,7 +6,6 @@
   border-radius: 0.85rem;
 }
 
-/* ---------- قسم مشاركة الكليات ---------- */
 .college-participation {
   overflow: hidden;
   position: relative;
@@ -27,7 +19,6 @@
     url("../assets/college-bg.jpg") center / cover no-repeat;
 }
 
-/* التخطيط الجانبي: بطاقات يمين – شجرة وسط – بطاقات يسار */
 .cp-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -42,14 +33,12 @@
   }
 }
 
-/* الأعمدة الجانبية */
 .cp-side {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
 }
 
-/* ترتيب العرض في الموبايل: شجرة أولاً ثم البطاقات بعمود واحد مرتب */
 @media (max-width: 899px) {
   .cp-layout { gap: 1.4rem; }
   .cp-center { order: -1; }
@@ -75,13 +64,11 @@
   .cp-card small { font-size: 0.72rem; }
 }
 
-/* شاشات صغيرة جداً: عمود واحد */
 @media (max-width: 420px) {
   .cp-side { flex-direction: column; align-items: stretch; }
   .cp-card { max-width: none; flex: none; }
 }
 
-/* ---------- صورة الشجرة في الوسط ---------- */
 .cp-center {
   display: flex;
   justify-content: center;
@@ -127,7 +114,6 @@
   100% { opacity: 1; transform: scale(1.1); }
 }
 
-/* ---------- بطاقات الكليات: ثيم فضي مع لمعة خضراء وشفافية ---------- */
 .cp-card {
   position: relative;
   padding: 1.4rem 1.3rem;
@@ -135,7 +121,6 @@
   overflow: hidden;
   isolation: isolate;
 
-  /* الخلفية الفضية الشفافة */
   background: linear-gradient(
     145deg,
     rgba(164, 195, 162, 0.55) 0%,
@@ -145,10 +130,8 @@
   backdrop-filter: blur(14px) saturate(1.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
 
-  /* حدود فضية لامعة */
   border: 1.5px solid rgba(248, 246, 240, 0.5);
 
-  /* ظل ناعم */
   box-shadow:
     inset 0 1px 0 rgba(248, 246, 240, 0.7),
     inset 0 -1px 2px rgba(248, 246, 240, 0.2),
@@ -168,7 +151,6 @@
     0 4px 12px rgba(36, 92, 69, 0.14);
 }
 
-/* اللمعة الخضراء: خط أعلى البطاقة */
 .cp-card::before {
   content: "";
   position: absolute;
@@ -187,7 +169,6 @@
   z-index: 2;
 }
 
-/* انعكاس زجاجي (لمعة قطرية) */
 .cp-card::after {
   content: "";
   position: absolute;
@@ -206,7 +187,6 @@
   );
 }
 
-/* محتويات البطاقة */
 .cp-card-top {
   display: flex;
   justify-content: space-between;
@@ -257,7 +237,6 @@
   font-size: 0.9rem;
 }
 
-/* شريط التقدم */
 .cp-bar {
   height: 0.4rem;
   border-radius: 999px;
@@ -281,7 +260,6 @@
   font-size: 0.82rem;
 }
 
-/* عدد الطلاب المشاركين */
 .cp-students {
   display: flex;
   align-items: center;
@@ -301,7 +279,6 @@
   color: var(--color-natural, #a4c3a2);
 }
 
-/* ---------- الوضع الليلي ---------- */
 [data-theme="dark"] .cp-card {
   background: linear-gradient(
     145deg,
@@ -349,7 +326,6 @@
   );
 }
 
-/* ---------- حركة الظهور ---------- */
 .cp-card {
   opacity: 0;
   transform: translateY(1.5rem);
@@ -376,10 +352,6 @@
   .cp-tree-glow { animation: none; }
 }
 
-/* =========================================================
-   تحديث صفحة «ازرع أثر» — ثيم الغابة الزجاجي
-   الخلفيات: B7 للواجهة، 11 لقسم اختيار الشجرة، 2 للأقسام السفلية
-   ========================================================= */
 .page-head {
   min-height: 100svh;
   min-height: 100vh;
@@ -407,7 +379,6 @@
 .page-head h1 { max-width: 54rem; margin: 1rem auto 1.1rem; font-size: clamp(2.4rem, 6vw, 4.8rem); }
 .page-head p { max-width: 43rem; font-size: clamp(1rem, 2vw, 1.25rem); }
 
-/* الخلفية الأولى للجزء الذي يبدأ باختيار الشتلة */
 .donate {
   position: relative;
   isolation: isolate;
@@ -429,7 +400,6 @@
 .donate .section-head h2 { color: #fff; }
 .donate .donate-foot a { color: var(--color-natural); }
 
-/* كبسولات تصنيف الأشجار */
 .sp-tabs { gap: .8rem; margin: 0 auto 1.8rem; flex-wrap: wrap; }
 .sp-tabs .chip {
   min-width: 9.5rem;
@@ -451,7 +421,6 @@
   box-shadow: 0 8px 24px rgba(70, 170, 100, .25), inset 0 1px rgba(248, 246, 240, .75);
 }
 
-/* بطاقات النباتات بأسلوب متجر النباتات في المرجع */
 .sp-grid { gap: clamp(.8rem, 2vw, 1.35rem); }
 .sp {
   position: relative;
@@ -508,7 +477,6 @@
   .sp-grid.sp-ornamental, .sp-grid.sp-shade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* شريط إتمام الاختيار */
 .pick-bar {
   color: #f8f6f0;
   background: rgba(23, 63, 48, .78);
@@ -528,7 +496,6 @@
 .pick-text { color: #f8f6f0; }
 .pick-go, #pick-go { white-space: nowrap; }
 
-/* الصورتان 11 و2 تمتدان إلى الأقسام السفلية */
 .college-participation {
   background: linear-gradient(rgba(23, 63, 48, .84), rgba(23, 63, 48, .88)),
     url("../assets/trees-bg-2.jpg") center 42% / cover fixed no-repeat;
@@ -558,7 +525,6 @@
 .section-alt .tree-id { color: rgba(248, 246, 240, .72); }
 .section-alt .tree-id { border-color: rgba(164, 195, 162, .18); }
 
-/* توحيد بطاقة مشاركة الكليات مع خلفية الغابة */
 .college-participation .section-head h2,
 .college-participation .section-head p,
 .college-participation .section-head .eyebrow { color: #f8f6f0; }
@@ -584,7 +550,6 @@
 }
 
 
-/* ---------- معلومات الحملة + ملاحظة المطلوب حالياً ---------- */
 .page-facts {
   list-style: none; margin: 1.8rem auto 0; padding: 0; max-width: 46rem;
   display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem;
@@ -603,7 +568,6 @@
 .page-head h1 .mark, .donate .mark, .college-participation .mark { color: var(--color-natural); }
 @media (max-width: 700px) { .page-facts li { font-size: .85rem; padding: .4rem .8rem; } }
 
-/* ---------- إصلاحات ---------- */
 .page-head h1 { color: #f8f6f0; text-shadow: 0 3px 18px rgba(23, 63, 48, .7); }
 .page-head p { color: rgba(248, 246, 240, .92); margin-inline: auto; }
 .page-head .key { color: var(--color-natural); }
@@ -618,17 +582,12 @@
 }
 .sp img, .sp-shade .sp img { aspect-ratio: 1 / 1; }
 
-/* =========================================================
-   خلفيات الأقسام: الصورة للواجهة فقط، والباقي ألوان الديزاين سيستم
-   ساهم بشجرة = أخضر غامق | مشاركة الكليات = أخضر رئيسي | الأشجار المسجلة = كريمي
-   ========================================================= */
 .donate { background: var(--color-dark); }
 .college-participation { background: var(--color-primary); }
 .section-alt { background: var(--color-cream); color: var(--color-text); }
 .donate-card { background: rgba(255, 255, 255, .05); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .college-participation .cp-card { background: linear-gradient(145deg, rgba(23, 63, 48, .85), rgba(23, 63, 48, .65)); }
 
-/* ---------- الأشجار المسجلة: ألوان فاتحة وبطاقات أنظف ---------- */
 .section-alt .section-head h2 { color: var(--color-dark); }
 .section-alt .section-head p,
 .section-alt .tree-count { color: #5b6b61; }
@@ -664,7 +623,6 @@
 .section-alt .badge-planted { background: var(--color-bg-green); color: var(--color-primary); }
 .section-alt .badge-documented { background: var(--color-primary); color: #fff; }
 
-/* الموبايل: بطاقتان جنب بعض، كل بطاقة مربعة */
 @media (max-width: 639px) {
   .section-alt .tree { aspect-ratio: 1 / 1.1; padding: .85rem .75rem .7rem; border-radius: 1rem; }
   .tree-top { margin-bottom: .5rem; }
@@ -680,13 +638,6 @@
 [data-theme="dark"] .section-alt .tree { background: rgba(255,255,255,.06); border-color: rgba(164,195,162,.22); color: #f8f6f0; }
 [data-theme="dark"] .section-alt .tree h3 { color: #f8f6f0; }
 
-/* ===== trees-v2.css ===== */
-/* =========================================================
-   Green Bahri — trees-v2.css  (ازرع أثر — المرحلة 1)
-   الهيرو + اختيار النبات. يُحمَّل بعد trees.css ويتغلب عليه.
-   ========================================================= */
-
-/* ---------- الهيرو ---------- */
 .th-hero {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: min(92svh, 46rem);
@@ -758,13 +709,11 @@
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
-/* ظهور تدريجي */
 .th-in > * { opacity: 0; transform: translateY(18px); animation: thUp .8s cubic-bezier(.2, .7, .2, 1) forwards; }
 .th-in > :nth-child(2) { animation-delay: .08s; } .th-in > :nth-child(3) { animation-delay: .16s; }
 .th-in > :nth-child(4) { animation-delay: .26s; } .th-in > :nth-child(5) { animation-delay: .36s; }
 
 
-/* ---------- خطوات المساهمة ---------- */
 .donate-steps {
   list-style: none; margin: 1.4rem auto 0; padding: 0; max-width: 40rem;
   display: flex; justify-content: center; align-items: center; gap: .4rem; flex-wrap: wrap;
@@ -776,7 +725,6 @@
 }
 .donate-steps li + li::before { content: ""; width: 1.6rem; height: 2px; margin-inline-end: .4rem; background: rgba(190, 243, 204, .4); border-radius: 2px; }
 
-/* ---------- التبويبات ---------- */
 .donate .sp-tabs {
   display: flex; flex-direction: row; flex-wrap: nowrap; justify-content: center; width: fit-content; max-width: 100%; gap: .3rem; padding: .35rem; margin: 1.6rem auto 1.8rem;
   border-radius: 99px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(190, 243, 204, .2);
@@ -791,7 +739,6 @@
 .chip-n { display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; padding: 0 .35rem; border-radius: 99px; font-size: .75rem; background: rgba(255, 255, 255, .18); }
 .chip.is-on .chip-n { background: rgba(15, 42, 32, .16); }
 
-/* ---------- كروت النباتات ---------- */
 .donate .sp-grid, .donate .sp-grid.sp-shade, .donate .sp-grid.sp-ornamental {
   display: grid; gap: clamp(.7rem, 2vw, 1.2rem); grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -832,7 +779,6 @@
 .donate .sp-grid .sp.is-on::before { transform: scale(1); }
 .donate .sp-grid .sp:focus-visible { outline: 3px solid #8ff0ab; outline-offset: 3px; }
 
-/* ---------- شريط الطلب (المرحلة 2): يلتصق أسفل الشاشة أثناء التصفح ---------- */
 .donate .pick-bar {
   position: sticky; bottom: max(.8rem, env(safe-area-inset-bottom)); z-index: 30;
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .7rem .9rem;
@@ -867,7 +813,6 @@
   .donate .pick-bar:not(.is-picked) #pick-go { grid-column: 3; }
 }
 
-/* ---------- حركات ---------- */
 @keyframes thPop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes thUp { to { opacity: 1; transform: none; } }
 @keyframes thDrift { from { transform: scale(1); } to { transform: scale(1.08) translateY(-1.5%); } }
@@ -876,14 +821,6 @@
   .th-bg, .th-in > *, .donate .sp-grid .sp, .th-cue i { animation: none !important; opacity: 1; transform: none; }
 }
 
-/* ===== trees-v3.css ===== */
-/* =========================================================
-   Green Bahri — trees-v3.css  (ازرع أثر — المرحلة 3)
-   مشاركة الكليات: مشتل في النص، الكليات على الجنبين، وأثر الزراعة.
-   يُحمَّل بعد trees-v2.css.
-   ========================================================= */
-
-/* ---------- التعتيم: الصفحة تظلم ويبقى القسم مضاءً ---------- */
 .cc-dim {
   position: fixed; inset: 0; z-index: 40; pointer-events: none;
   background: rgba(4, 12, 9, .86); opacity: 0; transition: opacity .6s ease;
@@ -902,7 +839,6 @@
   background: url("../assets/trees-bg-2.jpg") center 42% / cover no-repeat;
 }
 
-/* ---------- المسرح: كليات – مشتل – كليات ---------- */
 .cc-stage { display: grid; align-items: center; margin-top: 2.2rem; }
 @media (min-width: 900px) {
   .cc-stage { grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem) minmax(0, 1fr); gap: 2rem; }
@@ -910,11 +846,10 @@
 }
 .cc-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .cc-nursery { grid-column: 1 / -1; margin-bottom: .6rem; }
-.cc-side { display: contents; }               /* الموبايل: كل البطاقات في شبكة واحدة مرتبة بالترتيب */
+.cc-side { display: contents; }
 .cc-card { order: var(--o, 0); }
 @media (min-width: 900px) { .cc-side { display: grid; grid-template-columns: 1fr; gap: 1rem; } .cc-card { order: 0; } }
 
-/* ---------- المشتل ---------- */
 .cc-nursery { order: -1; position: relative; margin: 0; display: grid; justify-items: center; gap: 1rem; }
 .cc-halo {
   position: absolute; width: 130%; aspect-ratio: 1; top: -14%; border-radius: 50%; z-index: 0;
@@ -933,7 +868,6 @@
 .cc-nursery figcaption b { font-size: 1.35rem; font-weight: 900; color: #b6f5c6; }
 .cc-nursery figcaption span { font-size: .92rem; color: rgba(255, 255, 255, .75); }
 
-/* ---------- بطاقات الكليات ---------- */
 .cc-card {
   position: relative; display: flex; flex-direction: column; gap: .55rem; padding: 1rem 1rem .9rem; min-width: 0;
   border-radius: 1.2rem; color: #f8f6f0;
@@ -958,12 +892,10 @@
 .cc-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #6fd592, #c4f7d1); transition: width 1.1s var(--ease) var(--d, 0s); }
 .cc-mini { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; font-size: .8rem; color: rgba(255, 255, 255, .72); }
 
-/* دخول البطاقات مرة واحدة عند ظهور القسم */
 .college-participation .cc-card { opacity: 0; transform: translateY(18px); }
 .college-participation.is-in .cc-card { opacity: 1; transform: none; transition: opacity .7s ease var(--d, 0s), transform .7s var(--ease) var(--d, 0s), border-color .3s ease; }
 .college-participation.is-in .cc-card:hover { transform: translateY(-4px); transition-delay: 0s; }
 
-/* ---------- أثر الزراعة ---------- */
 .cc-impact {
   margin-top: 2.4rem; padding: clamp(1.1rem, 3vw, 1.8rem); border-radius: 1.6rem;
   border: 1px solid rgba(190, 243, 204, .28); color: #fff;
@@ -1006,21 +938,12 @@
   .cc-nursery { order: 0; grid-column: auto; margin-bottom: 0; }
 }
 
-/* الوضع الليلي: نفس الخلفية (يتغلب على قاعدة قديمة في trees.css كانت تشير لصورة غير موجودة) */
 [data-theme="dark"] .college-participation {
   background:
     radial-gradient(60% 45% at 50% 42%, rgba(120, 220, 150, .16), transparent 70%),
     linear-gradient(180deg, #123227, #0a1d15);
 }
 
-/* ===== trees-v4.css ===== */
-/* =========================================================
-   Green Bahri — trees-v4.css  (ازرع أثر — المرحلة 4)
-   الأشجار المسجلة: فلاتر أنظف، كروت أوضح، وحالة «لا توجد نتائج».
-   يُحمَّل بعد trees-v3.css.
-   ========================================================= */
-
-/* ---------- شريط الفلاتر ---------- */
 .section-alt .rf {
   display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: .6rem; margin-bottom: .9rem;
   border-radius: 1.4rem; background: #fff; border: 1px solid #dfe9dd;
@@ -1055,10 +978,8 @@
 .rf-reset { border: 0; background: none; cursor: pointer; font: inherit; font-weight: 800; color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
 .rf-reset[hidden] { display: none; }
 
-/* ---------- كروت الأشجار ---------- */
 .section-alt .tree { padding: 1.2rem 1.1rem 1rem; }
 .section-alt .tree::before { display: none; }
-/* شريط جانبي يدل على الحالة */
 .section-alt .tree { --st: var(--color-natural); box-shadow: inset -5px 0 0 var(--st), 0 8px 22px -14px rgba(23, 63, 48, .35); }
 .section-alt .tree.is-documented { --st: var(--color-primary); }
 .section-alt .tree.is-planted { --st: #c9a24a; }
@@ -1076,7 +997,6 @@
   .section-alt .tree-meta svg { width: .9rem; height: .9rem; }
 }
 
-/* ---------- لا توجد نتائج ---------- */
 .rf-empty {
   display: grid; justify-items: center; gap: .5rem; padding: 2.6rem 1.2rem; text-align: center;
   border-radius: 1.6rem; border: 2px dashed #c9d9c8; background: rgba(255, 255, 255, .6);
@@ -1091,7 +1011,6 @@
 .rf-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: .8rem; }
 .rf-empty-actions .btn:not(.btn-primary) { color: var(--color-primary); background: #fff; border: 1px solid #c9d9c8; }
 
-/* ---------- الوضع الليلي ---------- */
 [data-theme="dark"] .section-alt .rf { background: rgba(255, 255, 255, .06); border-color: rgba(164, 195, 162, .22); box-shadow: none; }
 [data-theme="dark"] .section-alt .rf input, [data-theme="dark"] .section-alt .rf select { color: #f8f6f0; background: rgba(255, 255, 255, .08); }
 [data-theme="dark"] .section-alt .rf input:focus, [data-theme="dark"] .section-alt .rf select:focus { background: rgba(255, 255, 255, .14); outline-color: #8ff0ab; }
@@ -1111,13 +1030,11 @@
 [data-theme="dark"] .section-alt .tree-id { color: rgba(248, 246, 240, .6); border-color: rgba(164, 195, 162, .22); }
 [data-theme="dark"] .section-alt .tree .card-icon { background: rgba(143, 240, 171, .14); color: #8ff0ab; }
 
-/* ---------- لمسات أخيرة (المرحلة 5) ---------- */
-#donate, #college-participation { scroll-margin-top: 5rem; }          /* الرابط لا يختبئ تحت شريط التنقل */
+#donate, #college-participation { scroll-margin-top: 5rem; }
 .th-cue:focus-visible, .rf-reset:focus-visible, .rf-empty .btn:focus-visible { outline: 3px solid #8ff0ab; outline-offset: 3px; }
 .section-alt .tree, .cc-card { -webkit-tap-highlight-color: transparent; }
 .rf-chip, .section-alt .rf select { touch-action: manipulation; }
 
-/* ---------- كرت الشجرة بصورة نوعها باهتة في الخلفية ---------- */
 .section-alt .tree { min-height: 12.5rem; gap: .15rem; isolation: isolate; }
 .section-alt .tree > * { position: relative; z-index: 1; }
 .section-alt .tree .tree-photo {
@@ -1137,18 +1054,9 @@
 .section-alt .tree.has-photo .tree-meta, .section-alt .tree.has-photo .tree-id { color: #33443a; font-weight: 700; }
 [data-theme="dark"] .section-alt .tree.has-photo .tree-meta { color: #f8f6f0; }
 
-/* ===== trees-v5.css ===== */
-/* =========================================================
-   Green Bahri — trees-v5.css  (ازرع أثر — المرحلة 5: الإيقاع والألوان)
-   النهار: هيرو غامق ← اختيار فاتح ← كليات غامقة مُضاءة ← مسجلة أخضر ناعم ← ختام غامق.
-   الليل: كل الأقسام غامقة كما هي. يُحمَّل بعد trees-v4.css.
-   ========================================================= */
-
-/* ---------- الهيرو: حافة منحنية بدل التدرج ---------- */
 [data-theme="light"] .th-hero { border-radius: 0 0 clamp(1.8rem, 5vw, 3.5rem) clamp(1.8rem, 5vw, 3.5rem); }
 [data-theme="light"] .th-hero::after { display: none; }
 
-/* ---------- ساهم بشجرة: قسم فاتح في النهار ---------- */
 [data-theme="light"] .donate { background: var(--color-cream); }
 [data-theme="light"] .donate-card { background: transparent; border: 0; box-shadow: none; padding-inline: 0; }
 [data-theme="light"] .donate .section-head h2 { color: var(--color-dark); }
@@ -1174,11 +1082,9 @@
 [data-theme="light"] .donate .sp-grid .sp.is-on::before { color: #fff; background: var(--color-primary); }
 [data-theme="light"] .donate .sp-grid .sp:focus-visible { outline-color: var(--color-primary); }
 
-/* ---------- الأشجار المسجلة: أخضر ناعم في النهار ---------- */
 [data-theme="light"] .section-alt { background: var(--color-bg-green); }
 [data-theme="light"] .section-alt .rf { border-color: #d4e3d3; }
 
-/* كرت الشجرة: صورة النوع بحضور أوضح في النهار، تتلاشى جهة النص */
 [data-theme="light"] .section-alt .tree .tree-photo {
   opacity: .62; filter: saturate(1.08);
   -webkit-mask-image: linear-gradient(to right, #000 25%, rgba(0, 0, 0, .12) 88%);
@@ -1190,7 +1096,6 @@
 [data-theme="light"] .section-alt .tree.has-photo .tree-id { color: #26352d; }
 [data-theme="light"] .section-alt .tree.has-photo h3 { text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
 
-/* ---------- تقدم الحملة ---------- */
 .camp { margin-bottom: 1rem; padding: 1rem 1.2rem; border-radius: 1.3rem; background: var(--color-dark); color: #f8f6f0; }
 .camp-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .7rem; }
 .camp-top span { font-weight: 900; color: #b6f5c6; }
@@ -1200,7 +1105,6 @@
 .camp-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #6fd592, #c4f7d1); transition: width 1.4s var(--ease) .3s; }
 [data-theme="dark"] .camp { background: rgba(255, 255, 255, .07); border: 1px solid rgba(164, 195, 162, .22); }
 
-/* ---------- الختام ---------- */
 .th-cta {
   position: relative; isolation: isolate; overflow: hidden; text-align: center; color: #fff;
   padding: clamp(3.5rem, 9vw, 6rem) 0;
@@ -1218,9 +1122,6 @@
 .th-cta .btn:focus-visible, .th-cta-cert:focus-visible { outline: 3px solid #8ff0ab; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .camp-bar i { transition: none; } }
 
-/* ===== trees-v6.css ===== */
-/* Photo direction for the "ازرع أثر" page only.
-   The colleges championship page keeps its original imagery and backgrounds. */
 .th-hero .th-bg {
   background:
     linear-gradient(180deg, rgba(12, 35, 25, .28) 0%, rgba(12, 35, 25, .38) 48%, rgba(12, 35, 25, .88) 100%),
@@ -1228,14 +1129,12 @@
   animation: none;
 }
 
-/* The lone tree on the hill is used as a quiet backdrop for the impact section. */
 .college-participation {
   background:
     linear-gradient(115deg, rgba(13, 48, 32, .76), rgba(20, 65, 43, .72)),
     url("../assets/plant-impact-tree-hill.jpg") center 56% / cover no-repeat;
 }
 
-/* The sunlit tree image continues through the lower tree-list sections. */
 .section-alt {
   background:
     linear-gradient(rgba(247, 250, 245, .78), rgba(247, 250, 245, .84)),
@@ -1243,8 +1142,6 @@
   background-attachment: scroll;
 }
 
-/* Keep the photograph visible in light mode too; trees-v5 previously
-   replaced this background with a flat color on light-theme devices. */
 [data-theme="light"] .section-alt {
   background:
     linear-gradient(rgba(247, 250, 245, .78), rgba(247, 250, 245, .84)),
@@ -1264,7 +1161,6 @@
   }
 }
 
-/* أرقام أثر المبادرة: بطاقة واحدة تعبر نهاية الهيرو، مثل الصفحة الرئيسية */
 .tree-impact-strip {
   position: relative;
   z-index: 8;

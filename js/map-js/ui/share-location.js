@@ -1,8 +1,4 @@
 "use strict";
-/* 
- * share-location.js - مشاركة الموقع (نسخ الإحداثيات)
- * يستند إلى sudmap (https://sudamap.pages.dev)
- */
 
 import { CONFIG } from "../config.js";
 import { showToast } from "./toast.js";
@@ -71,7 +67,7 @@ async function copyShareLocation(mapInstance) {
   url.searchParams.set('lat', currentTempLatLng.lat.toFixed(6));
   url.searchParams.set('lng', currentTempLatLng.lng.toFixed(6));
   url.searchParams.set('z', zoom);
-  url.searchParams.delete('zone'); // a position link must not also carry a zone link
+  url.searchParams.delete('zone');
   try {
     if (!(await copyText(url.toString()))) throw new Error('copy failed');
     const btn = bottomSheet.querySelector('.share-location-btn');
@@ -133,7 +129,6 @@ export function initShareFeature(mapInstance) {
   };
   mapInstance.on('click', onMapClick);
 
-  // A ?zone= deep link wins over lat/lng: main.js opens the zone once data is loaded
   const urlCoords = hasZoneParam() ? null : getCoordinatesFromURL();
   if (urlCoords) {
     const { lat, lng, zoom } = urlCoords;
