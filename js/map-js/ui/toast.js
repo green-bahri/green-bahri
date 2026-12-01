@@ -1,8 +1,4 @@
 "use strict";
-/* 
- * toast.js - إشعارات منبثقة قصيرة
- * يستند إلى sudmap (https://sudamap.pages.dev)
- */
 
 export function showToast(message, duration = 3500) {
   document.querySelectorAll('.sudamap-toast').forEach(t => t.remove());

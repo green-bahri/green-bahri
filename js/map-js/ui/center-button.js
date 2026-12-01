@@ -1,7 +1,4 @@
 "use strict";
-/* 
- * center-button.js - زر العودة لمركز الخريطة الافتراضي
- */
 
 import { CONFIG } from "../config.js";
 

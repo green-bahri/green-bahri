@@ -1,7 +1,4 @@
 "use strict";
-/*
- * tree-zone-sheet.js - tree zone statistics sheet + map framing + deep link sync
- */
 
 import { BottomSheet } from "./bottom-sheet.js";
 import { showToast } from "./toast.js";
@@ -12,26 +9,24 @@ import { highlightZone, getZoneEntry } from "../map.js";
 import { setZoneInUrl, buildZoneUrl } from "../url-state.js";
 import { copyText } from "../utils.js";
 
-/* Framing constants */
-const MAX_FIT_ZOOM = 18;      // never zoom IN past this when framing a zone
-const SIDE_PADDING = 16;      // px left/right
-const TOP_GAP = 12;           // px below the search bar
-const SHEET_GAP = 16;         // px above the bottom sheet
-const MAX_SHEET_RATIO = 0.6;  // sheet never reserves more than 60% of the map height
+const MAX_FIT_ZOOM = 18;
+const SIDE_PADDING = 16;
+const TOP_GAP = 12;
+const SHEET_GAP = 16;
+const MAX_SHEET_RATIO = 0.6;
 const MAX_TOP_RATIO = 0.25;
-const MIN_VISIBLE_PX = 120;   // minimum map height left for the polygon
-const FIT_DURATION = 0.5;     // seconds
+const MIN_VISIBLE_PX = 120;
+const FIT_DURATION = 0.5;
 
 let currentZone = null;
 let mapInstance = null;
 let handlersBound = false;
 
-/* Count a zone view once per browser session, not on every tap */
 const VIEWED_KEY = "tz-viewed";
 const viewedZones = new Set();
 try {
   JSON.parse(sessionStorage.getItem(VIEWED_KEY) || "[]").forEach((id) => viewedZones.add(String(id)));
-} catch (_) { /* storage unavailable: in-memory only */ }
+} catch (_) { }
 
 function markViewedOnce(zoneId) {
   const id = String(zoneId);
@@ -103,17 +98,10 @@ function buildContent(zone) {
   `;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Map framing
-   ═══════════════════════════════════════════════════════════ */
 function prefersReducedMotion() {
   return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 }
 
-/**
- * Padding that keeps the polygon in the part of the map NOT covered by the search bar (top)
- * or the bottom sheet (bottom). Clamped so a tall sheet can never leave zero/negative room.
- */
 function getFitPadding(map) {
   const size = map.getSize();
   const mapTop = map.getContainer().getBoundingClientRect().top;
@@ -146,8 +134,6 @@ function fitZoneInView(map, polygon, zone, { animate = true } = {}) {
 
   const fitZoom = map.getBoundsZoom(bounds, false, paddingTopLeft.add(paddingBottomRight));
 
-  // Cap at 18 so tiny polygons don't over-zoom; if the user is already zoomed deeper,
-  // don't zoom them back OUT just to satisfy the cap.
   const maxZoom = Math.min(fitZoom, Math.max(MAX_FIT_ZOOM, map.getZoom()));
 
   map.fitBounds(bounds, {
@@ -159,9 +145,6 @@ function fitZoneInView(map, polygon, zone, { animate = true } = {}) {
   });
 }
 
-/* ═══════════════════════════════════════════════════════════
-   Sheet actions
-   ═══════════════════════════════════════════════════════════ */
 function bindSheetHandlers() {
   if (handlersBound) return;
   handlersBound = true;
@@ -173,16 +156,12 @@ function bindSheetHandlers() {
   });
 }
 
-// If the species filter hides the zone whose sheet is open, close the sheet
 document.addEventListener("treezone:selected-hidden", (e) => {
   if (sheet.isOpen && currentZone && String(currentZone.id) === String(e.detail && e.detail.id)) {
     sheet.close();
   }
 });
 
-/* ═══════════════════════════════════════════════════════════
-   Public API
-   ═══════════════════════════════════════════════════════════ */
 export function initTreeZoneSheet(map) {
   mapInstance = map;
 }
@@ -199,7 +178,6 @@ export function openTreeZoneSheet(zone, polygon, map, options = {}) {
   sheet.open();
   setZoneInUrl(zone.id);
 
-  // Must run after open(): the padding depends on the sheet's real height
   if (mapInstance) fitZoneInView(mapInstance, polygon, zone, { animate: options.animate !== false });
 
   const requestedId = zone.id;
@@ -215,7 +193,6 @@ export function openTreeZoneSheet(zone, polygon, map, options = {}) {
   if (markViewedOnce(requestedId)) trackTreeZoneView(requestedId);
 }
 
-/** Opens a zone by id (search results, ?zone= deep links). Returns false if the zone isn't on the map. */
 export function openZoneById(zoneId, options = {}) {
   const entry = getZoneEntry(zoneId);
   if (!entry || !mapInstance) return false;

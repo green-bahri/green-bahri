@@ -1,10 +1,4 @@
 "use strict";
-/*
- * gps-button.js - locate button + live tracking
- * - Tells the user if they are outside the campus bounds
- * - Tells the user which tree zone they are standing in
- * - Pauses the GPS watch while the tab is hidden (battery) and resumes it when visible
- */
 
 import { showToast } from "./toast.js";
 import { CONFIG } from "../config.js";
@@ -70,7 +64,6 @@ export function createGPSButton(mapInstance) {
     const latlng = L.latLng(latitude, longitude);
 
     if (!userCircle) {
-      // First fix: the map is limited to the campus, so a far-away user would see nothing
       if (!campusBounds.contains(latlng)) {
         stopTracking();
         showToast("📍 أنت خارج نطاق الجامعة");
@@ -147,7 +140,6 @@ export function createGPSButton(mapInstance) {
     { signal }
   );
 
-  // Don't keep the GPS radio running in a background tab
   document.addEventListener(
     "visibilitychange",
     () => {

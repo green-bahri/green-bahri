@@ -1,14 +1,10 @@
 "use strict";
-/*
- * layer-toggle.js - species filter menu
- */
 
 import { SPECIES } from "../config.js";
 import { applyTreeZoneFilters } from "../map.js";
 
 const GROUP_TITLE_STYLE = "font-weight:bold; margin-top:8px; font-size:12px; color:#666;";
 
-/** Builds the filter button + menu. Returns a destroy() function that removes every listener and node. */
 export function createLayerToggle(mapInstance) {
   const lifecycle = new AbortController();
   const { signal } = lifecycle;
@@ -16,7 +12,6 @@ export function createLayerToggle(mapInstance) {
   const filterState = { species: SPECIES.map((s) => s.key) };
   window.treeZoneFilterState = filterState;
 
-  /* Button */
   const btn = document.createElement("button");
   btn.type = "button";
   btn.innerHTML =
@@ -27,7 +22,6 @@ export function createLayerToggle(mapInstance) {
   btn.setAttribute("aria-expanded", "false");
   document.body.appendChild(btn);
 
-  /* Menu */
   const menu = document.createElement("div");
   menu.className = "menu-btn";
   document.body.appendChild(menu);
@@ -49,7 +43,6 @@ export function createLayerToggle(mapInstance) {
     menu.appendChild(row);
   });
 
-  /* State helpers */
   const isMenuOpen = () => menu.style.display === "block";
 
   function setMenuOpen(open) {
@@ -67,7 +60,6 @@ export function createLayerToggle(mapInstance) {
     return menu.querySelector('input[type="checkbox"]:not(:checked)') !== null;
   }
 
-  /* One delegated listener for all checkboxes (no per-checkbox listeners to clean up) */
   menu.addEventListener(
     "change",
     (e) => {
@@ -108,7 +100,6 @@ export function createLayerToggle(mapInstance) {
   const closeOnMapClick = () => setMenuOpen(false);
   mapInstance.on("click", closeOnMapClick);
 
-  /* Cleanup */
   return function destroy() {
     lifecycle.abort();
     mapInstance.off("click", closeOnMapClick);

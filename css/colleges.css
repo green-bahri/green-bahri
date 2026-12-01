@@ -1,4 +1,3 @@
-/* ===== colleges.css ===== */
 .champ{--green:#245c45;--dark:#173f30;--light:#e8f1e9;--natural:#a4c3a2;--brown:#8b6347;--cream:#f8f6f0;--ink:#26352d;--muted:#748178;--line:#e3e9df;--gold:#cba85c;--silver:#aab8bb;--bronze:#b77e59;--ease:cubic-bezier(.2,.8,.2,1)}
 .champ *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}.champ{margin:0;background:var(--cream);color:var(--ink);font-family:'Tajawal',Tahoma,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}.champ a{color:inherit;text-decoration:none}.champ button{font:inherit}.champ .topbar{height:76px;padding:0 max(5%,calc((100% - 1240px)/2));display:flex;align-items:center;justify-content:space-between;background:rgba(248,246,240,.92);border-bottom:1px solid #dfe7dc;position:relative;z-index:5;backdrop-filter:blur(14px)}.champ .brand{display:flex;align-items:center;gap:11px;color:var(--dark)}.champ .brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#3c7959,var(--dark));color:#e8f1e9;font:900 13px sans-serif;letter-spacing:1px;box-shadow:0 7px 18px #173f3026}.champ .brand b, .champ .brand small{display:block;line-height:1.25}.champ .brand b{font:900 12px sans-serif;letter-spacing:1.6px}.champ .brand small{font-size:11px;color:var(--muted);font-weight:700}.champ .top-link{font-size:13px;font-weight:800;color:var(--green);padding:9px 15px;border:1px solid #d8e3d7;border-radius:30px;transition:.25s}.champ .top-link:hover{background:var(--green);color:#fff;transform:translateY(-2px)}.champ .top-link span{margin-right:8px}
 .champ main{max-width:1240px;width:90%;margin:26px auto 55px}.champ .ch-hero{position:relative;min-height:450px;overflow:hidden;border-radius:30px;background:radial-gradient(ellipse at 75% 40%,#367452 0,transparent 37%),linear-gradient(115deg,#102f24 0%,#173f30 54%,#285b40 100%);color:#fff;display:flex;align-items:center;padding:65px 7%;box-shadow:0 24px 55px #173f3026;isolation:isolate}.champ .ch-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#ffffff08);pointer-events:none}.champ .hero-copy{position:relative;z-index:2;max-width:590px;animation:heroEnter .9s var(--ease) both}.champ .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#779c7d;font:800 10px/1.4 sans-serif;letter-spacing:2px}.champ .ch-hero .eyebrow{color:#c4d9b5}.champ .eyebrow i, .champ .live-label i{width:7px;height:7px;border-radius:50%;background:#b8d69c;box-shadow:0 0 12px #b8d69c;display:inline-block}.champ .ch-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.12;margin:20px 0 13px;font-weight:900;letter-spacing:-1.5px}.champ .ch-hero h1 em{font-style:normal;color:#c4dda5;text-shadow:0 0 32px #b5d39a45}.champ .hero-copy>p{font-size:clamp(16px,2vw,20px);color:#dce9dc;margin:0 0 30px}.champ .ch-hero-actions{display:flex;align-items:center;gap:19px}.champ .button{display:inline-flex;align-items:center;gap:23px;padding:13px 21px;border-radius:12px;font-size:13px;font-weight:900;transition:.3s var(--ease)}.champ .button-light{background:#f4f4e9;color:var(--dark);box-shadow:0 8px 24px #071b133d}.champ .button-light:hover{transform:translateY(-4px);box-shadow:0 14px 30px #071b1355;background:#fff}.champ .button-light span{font-size:19px}.champ .hero-caption{font-size:11px;color:#b6cbb8}.champ .hero-bottom{position:absolute;z-index:2;bottom:20px;right:7%;left:7%;display:flex;justify-content:space-between;color:#b7cbbb8c;font:700 8px sans-serif;letter-spacing:2px}.champ .tree-stage{position:absolute;left:4%;bottom:10px;width:min(43%,460px);height:94%;display:grid;place-items:end center;z-index:1}.champ .hero-tree{position:relative;width:100%;height:100%;max-height:420px;overflow:visible;filter:drop-shadow(0 20px 22px #071d143d);animation:treeRise 1.5s .2s var(--ease) both}.champ .trunk{transform-origin:220px 390px;animation:growTrunk 1.6s .2s var(--ease) both}.champ .canopy{transform-origin:210px 190px;animation:growCanopy 1.5s .8s var(--ease) both}.champ .tree-leaves ellipse{fill:#d2e6b3;animation:leafPulse 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.champ .tree-leaves ellipse:nth-child(2n){animation-delay:-1.7s}.champ .tree-halo{position:absolute;width:76%;aspect-ratio:1;border-radius:50%;background:#a8d58a16;filter:blur(24px);bottom:16%;animation:halo 5s ease-in-out infinite}.champ .tree-ground{position:absolute;bottom:8%;width:90%;height:20px;border-radius:50%;background:#071d144d;filter:blur(12px)}.champ .hero-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(1px)}.champ .orb-one{width:330px;height:330px;border:1px solid #b4d5a51a;left:28%;top:-210px;box-shadow:0 0 70px #b4d5a511}.champ .orb-two{width:170px;height:170px;background:#b7d79b0a;left:42%;bottom:-100px}.champ .leaf-field i{position:absolute;color:#c4dba0;opacity:0;animation:particle 8s linear infinite;font-style:normal}.champ .leaf-field i:nth-child(1){left:52%;top:20%;animation-delay:0s}.champ .leaf-field i:nth-child(2){left:70%;top:70%;animation-delay:2s}.champ .leaf-field i:nth-child(3){left:88%;top:25%;animation-delay:4s}.champ .leaf-field i:nth-child(4){left:40%;top:78%;animation-delay:1s}.champ .leaf-field i:nth-child(5){left:63%;top:40%;animation-delay:5s}.champ .leaf-field i:nth-child(6){left:95%;top:60%;animation-delay:3s}.champ .floating-leaf{position:absolute;color:#c6dda7;font-size:20px;animation:float 5s ease-in-out infinite}.champ .l1{top:30%;left:8%}.champ .l2{top:55%;right:8%;animation-delay:-2s}.champ .l3{top:12%;right:25%;animation-delay:-3s}
@@ -15,14 +14,12 @@
 @media(max-width:370px){.champ .ch-hero h1{font-size:37px}.champ .mission-grid{grid-template-columns:1fr}.champ .mission-art{height:140px}.champ .mission-body{min-height:155px}.champ .mission p{min-height:unset}.champ .pod-place b{font-size:9px}.champ .impact-metrics{gap:6px}.champ .impact-metrics small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.champ *, .champ *::before, .champ *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.champ .ch-reveal{opacity:1;transform:none}}
 
-/* Green Bahri championship visual refinement */
 .champ .ch-hero{background:radial-gradient(ellipse at 73% 42%,#3a7650 0,transparent 39%),linear-gradient(115deg,#102f24 0%,#173f30 54%,#285b40 100%)}
 .champ .hero-orb{opacity:.45}
 .champ .hero-tree{width:100%;height:auto;max-height:460px;object-fit:contain;filter:drop-shadow(0 22px 24px #071d1455);animation:treeRise 1.45s .15s var(--ease) both;transform-origin:bottom center}
 .champ .tree-stage{width:min(48%,520px);left:1%;bottom:-2px;height:100%;place-items:end center}
 .champ .tree-halo{background:radial-gradient(ellipse,#c3dfa044 0%,#9ecb8b1b 45%,transparent 72%);filter:blur(28px);width:90%;bottom:12%}
 .champ .tree-ground{bottom:5%;width:88%;height:22px;background:#061a125c;filter:blur(15px)}
-/* Calm hero: no stars, sparkles or floating decorative glyphs */
 .champ .ch-hero .leaf-field, .champ .ch-hero .floating-leaf{display:none!important}
 @keyframes canopyWind{0%,100%{transform:translateY(0) rotate(-.25deg)}50%{transform:translateY(-3px) rotate(.35deg)}}
 .champ .hero-tree{animation:treeRise 1.45s .15s var(--ease) both,canopyWind 8s 1.8s ease-in-out infinite}
@@ -35,7 +32,6 @@
 .champ .campus-copy h2{margin:10px 0 5px;color:var(--dark);font-size:clamp(24px,3vw,35px);font-weight:900;line-height:1.2}
 .champ .campus-copy p{margin:5px 0 0;color:#627267;font-size:13px;line-height:1.8}
 .champ .campus-copy .eyebrow{font-size:9px;letter-spacing:1.1px}
-/* Premium engraved medal artwork */
 .champ .badge-art{width:150px;height:170px;perspective:800px;flex:none}
 .champ .medal-ribbon{position:absolute;top:5px;left:50%;transform:translateX(-50%);display:flex;gap:3px;z-index:0}
 .champ .medal-ribbon span{display:block;width:24px;height:67px;clip-path:polygon(0 0,100% 0,88% 100%,50% 82%,12% 100%);background:linear-gradient(90deg,#214b37,#83a77b 48%,#173f30);filter:drop-shadow(0 5px 4px #15291d40)}
@@ -57,7 +53,6 @@
 @media(prefers-reduced-motion:reduce){.champ .hero-tree{animation:none!important}.champ .campus-photo-wrap img{transition:none!important}}
 
 
-/* Final hero + University of Bahri photo refinement */
 .champ .ch-hero{
   background:
     radial-gradient(ellipse at 29% 52%,rgba(164,195,162,.18),transparent 34%),
@@ -113,7 +108,6 @@
 }
 
 
-/* Mission cards: two-column layout and supplied photographic artwork only */
 .champ .mission-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .champ .mission{display:flex;flex-direction:column;min-width:0}
 .champ .mission-photo-art{height:auto;aspect-ratio:1.18/1;display:block;background:#edf3e9;padding:0}
@@ -147,7 +141,6 @@
 }
 
 
-/* User-supplied award artwork and campus-impact photo */
 .champ .award-card .badge-art{
   width:clamp(128px,17vw,190px);
   height:auto;
@@ -205,7 +198,6 @@
 }
 
 
-/* Participation guide, mission submission dialog and compact side-by-side awards */
 .champ .participation-guide{padding:54px 1% 18px;direction:rtl}
 .champ .guide-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
 .champ .guide-panel, .champ .points-guide, .champ .winning-rules, .champ .individual-award-rule{background:#fff;border:1px solid #e3eadf;border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(23,63,48,.06)}
@@ -293,7 +285,6 @@ body.modal-open{overflow:hidden}
   .champ .mission, .champ .mission-cta, .champ .award-card{transition:none!important}
 }
 
-/* Compact points disclosure beside the missions heading */
 .champ .missions-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .champ .heading-actions{display:flex;align-items:center;gap:12px;flex:none}
 .champ .points-trigger{border:1px solid #cbdac9;background:#f1f6ef;color:#245c45;border-radius:999px;padding:9px 15px;font:inherit;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
@@ -338,11 +329,6 @@ body.points-open{overflow:hidden}
 }
 
 
-/* =====================================================
-   تعديلات صديقتك الأخيرة (صفحة مساهمة الكليات فقط):
-   خطوط أكبر وأوضح، تسميات عربية فقط، زر النقاط، أوسمة، ونوافذ النقاط والإرسال
-   ===================================================== */
-/* Readability pass: larger, clearer typography on desktop and mobile */
 @media (max-width:620px){
   .champ .mission-no{font-size:10px;letter-spacing:.4px}
   .champ .mission h3{font-size:15px;line-height:1.5}
@@ -375,7 +361,6 @@ body.points-open{overflow:hidden}
   .champ .awards-section .award-card p, .champ .awards-section .award-card small{font-size:11px}
 }
 
-/* Final accessibility pass: comfortable reading sizes across the page */
 .champ{ --gb-readable-base: 16px; }
 .champ{ font-size: var(--gb-readable-base); line-height: 1.75; }
 .champ .topbar, .champ .top-link{ font-size: 14px; }
@@ -432,7 +417,6 @@ body.points-open{overflow:hidden}
 }
 
 
-/* Final visual cleanup requested: Arabic-first labels, clear awards and points CTA */
 .champ .eyebrow, .champ .mission-no, .champ .guide-kicker, .champ .hero-bottom{ display:none !important; }
 .champ .ch-hero-actions .button-light{ border:2px solid #d8e7d6; box-shadow:0 10px 26px rgba(8,35,23,.22); cursor:pointer; font-size:18px; font-weight:900; padding:17px 26px; }
 .champ .ch-hero-actions .button-light:hover{ background:#e4efdc; color:#173f30; transform:translateY(-2px); }
@@ -469,8 +453,6 @@ body.points-open{overflow:hidden}
 }
 
 
-/* ===== الهيكل المشترك: شريط التنقل والفوتر يأتيان من js/main.js ولا نلمسهما =====
-   كل قواعد هذا الملف مقيّدة داخل .champ، فلا تؤثر على style.css ولا على الشريط والفوتر. */
 .champ{font-family:var(--font,'Tajawal',Tahoma,sans-serif);min-height:60vh}
 .champ main{margin-top:0;padding-top:112px;z-index:auto}
 @media (max-width:899px){.champ main{padding-top:138px}}

@@ -1,28 +1,16 @@
-/* =========================================================
-   Green Bahri — home.css (الصفحة الرئيسية فقط)
-   1) قواعد الهيرو العامة (من main)
-   2) تحسينات الموبايل (الشاشات أقل من 900px) — تأتي بعدها لتتغلب عليها في الموبايل
-   ========================================================= */
-
-/* ---------- 1) الهيرو: أقصر، والكلمة الكبيرة أعلى ---------- */
 .hero { min-height: min(100svh, 42rem); }
-.hero-content { padding-bottom: calc(12vw + 1.5rem); } /* مساحة بقدر ارتفاع كلمة GREEN BAHRI */
+.hero-content { padding-bottom: calc(12vw + 1.5rem); }
 @media (min-width: 900px) {
-  /* مساحة تكفي الكلمة كاملة فوق بطاقة الأرقام (ارتفاعها يحسبه home.js في --giant-h) */
   .hero-content { padding-top: 5.6rem; padding-bottom: calc(var(--giant-h, 12vw) + 2.8rem + 1.4rem); }
   .hero-giant { bottom: 2.8rem; }
 }
 .hero-giant { bottom: 0.15em; }
-/* أبيض زجاجي يخفت لتحت (بدل الأخضر الذي يتشابه مع كلمة «ومستدام») */
 .hero-giant { background-image: linear-gradient(to bottom, rgba(255,255,255,.36), rgba(255,255,255,.08) 95%); }
 .hero-card .hero-actions { margin-bottom: 1.4rem; }
-
-/* ---------- 2) تحسين الموبايل ---------- */
 
 @media (max-width: 899px) {
   body { overflow-x: hidden; }
 
-  /* النافبار: المقاسات في style.css (موحّدة لكل الصفحات)، هنا ألوان الهيرو فقط */
   .nav {
     border-color: rgba(255,255,255,.26);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 28px rgba(0,0,0,.22);
@@ -50,7 +38,6 @@
     color: #d8ead8;
   }
 
-  /* الهيرو: صورة الحرم هي البطل، والنص واضح ومختصر */
   .hero {
     min-height:  min(780px, 88svh);
     min-height: min(780px, 88svh);
@@ -101,7 +88,6 @@
     line-height: .85;
   }
 
-  /* الأقسام: إيقاع أسرع ومساحات مناسبة للهاتف */
   .section { padding: 3.6rem 0; }
   .container { padding-inline: 1.05rem; }
   .section-head { margin: 0 auto 1.65rem; text-align: right; }
@@ -109,7 +95,6 @@
   .section-head h2 { font-size: 1.8rem; line-height: 1.3; margin: .45rem 0 .55rem; }
   .section-head p { font-size: .98rem; line-height: 1.7; }
 
-  /* الرؤية: خلفية داكنة وبطاقات فاتحة بحدود هادئة */
   .vision {
     padding-block: 3.7rem;
     background-position: center;
@@ -141,10 +126,8 @@
   .vision .card h3 { font-size: 1.02rem; margin: 0 0 .12rem; color: #fff; }
   .vision .card p { font-size: .83rem; line-height: 1.55; color: rgba(255,255,255,.78); }
 
-  /* ورقة الزينة كانت تلمس النص في بطاقات الموبايل */
   .vision .card::before, #explore .card::before { display: none; }
 
-  /* روابط الأقسام: صور واضحة وبطاقات مرتبة في عمودين */
   #explore { padding-top: 3.2rem; }
   #explore .card {
     position: relative;
@@ -173,7 +156,6 @@
     color: var(--text-soft);
   }
 
-  /* dialog مريح للموبايل */
   #join-dialog { width: calc(100% - 1.5rem); max-width: 28rem; padding: 1.2rem; border-radius: 1.2rem; }
   .join-form { gap: .9rem; }
   .join-form h3 { font-size: 1.25rem; }
@@ -184,17 +166,12 @@
   #explore .card p { font-size: .78rem; }
 }
 
-/* العناصر المصورة الجديدة مخصصة لتجربة الموبايل */
-
 @media (min-width: 900px) {
   .hero-card h1 br { display: none; }
   .hero-card h1 { text-wrap: balance; }
 }
 
 
-/* =========================================================
-   المرحلة 1: شريط أرقام الأثر (كل الشاشات)
-   ========================================================= */
 .stats { position: relative; z-index: 5; padding: 0 0 1.2rem; margin-top: -1.6rem; }
 .stats-grid {
   display: grid; grid-template-columns: repeat(3, 1fr);
@@ -206,7 +183,6 @@
 .stat b { display: block; font-size: 2rem; font-weight: 900; line-height: 1.15; color: var(--color-primary); }
 [data-theme="dark"] .stat b { color: var(--color-natural); }
 .stat span { display: block; margin-top: .2rem; font-size: .8rem; line-height: 1.4; color: var(--text-soft); font-weight: 700; }
-/* الشارة في منتصف المسافة بين بطاقة الأرقام وقسم «كيف تشارك» (نفس الفراغ فوقها وتحتها) */
 .stats { padding-bottom: 0; }
 .stats .today-pill {
   display: flex; width: fit-content; max-width: 100%; margin: 2.4rem auto 0;
@@ -222,14 +198,10 @@
   .stat span { font-size: .95rem; }
 }
 
-/* زر ثانوي زجاجي بدل البني (يقرأ أفضل فوق الصورة) */
 .hero-actions .btn-ghost { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .hero-actions .btn-ghost:hover { background: rgba(255,255,255,.24); }
 .hero-actions .btn-primary, .hero-actions .btn-white { border: 1px solid rgba(255,255,255,.22); }
 
-/* =========================================================
-   المرحلة 2: زر ثابت أسفل الشاشة (موبايل فقط)
-   ========================================================= */
 .sticky-cta { display: none; }
 @media (max-width: 899px) {
   .sticky-cta {
@@ -250,11 +222,6 @@
 @media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
 
 
-/* =========================================================
-   ثلاث أفكار من فيديو المعرض: كلمة مميّزة، أيقونات الأرقام، كاروسيل Coverflow
-   ========================================================= */
-
-/* كلمة مميّزة في عنوان الهيرو مع خط منحني تحتها */
 .hero-card h1 .hl { position: relative; display: inline-block; font-style: normal; color: #1b8f3f; white-space: nowrap; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
 .hero-card h1 .hl::after {
   content: ""; position: absolute; inset-inline: -.04em; bottom: -.2em; height: .32em; pointer-events: none;
@@ -262,7 +229,6 @@
   opacity: .9;
 }
 
-/* أيقونات دائرية فوق أرقام الأثر */
 .stat-ico {
   display: grid; place-items: center; width: 2.2rem; height: 2.2rem; margin: 0 auto .45rem; border-radius: 50%;
   background: var(--color-bg-green); color: var(--color-primary);
@@ -275,9 +241,6 @@
 
 
 
-/* =========================================================
-   بطاقات الأقسام (قبل الرؤية): بطاقات صور موحّدة
-   ========================================================= */
 .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; }
 .tile {
   position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 1.3rem; overflow: hidden; isolation: isolate;
@@ -326,7 +289,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .tile, .tile-img, .tile-arrow { transition: none; } }
 
-/* ليكويد جلاس: زرّا الهيرو + الدائرة الصغيرة في بطاقات الاستكشاف */
 .hero-actions .btn.liquid-glass { color: #fff; border: 1px solid rgba(255,255,255,.36); text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 .hero-actions .btn-white.liquid-glass { background: rgba(70,160,110,.2); }
 .hero-actions .btn-white.liquid-glass:hover { background: rgba(70,160,110,.46); }
@@ -334,11 +296,8 @@
 .hero-actions .btn-ghost.liquid-glass:hover { background: rgba(255,255,255,.2); }
 .tile-arrow.liquid-glass { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.6); }
 
-/* ---------- اللابتوب: كلمة GREEN BAHRI بنفس شكل التلفون (نفس اللون والشفافية)، بس بحجم أصغر ----------
-   حجم الخط يحسبه home.js (سقف ارتفاعها 14% من ارتفاع الشاشة). */
 @media (min-width: 900px) {
   .hero-giant { opacity: .55; line-height: .85; }
-  /* بطاقة الأرقام أصغر في اللابتوب */
   .stats-grid { max-width: 36rem; padding: 1rem .8rem; }
   .stat b { font-size: 2.1rem; }
   .stat span { font-size: .82rem; }
@@ -346,9 +305,6 @@
   .stat-ico svg { width: 1.15rem; height: 1.15rem; }
 }
 
-/* ---------- «آخر زراعة» داخل بطاقة الأرقام ---------- */
-/* بطاقة الأرقام عايمة في منتصف الدرزة بين الهيرو و«رؤيتنا»: نصفها فوق ونصفها تحت، بدون أي فراغ أبيض.
-   --ov = نصف ارتفاع البطاقة تقريباً (الهيرو و«رؤيتنا» ملتصقان خلفها). */
 .stats {
   --ov: 4.6rem;
   margin-top: calc(var(--ov) * -1); margin-bottom: calc(var(--ov) * -1); padding: 0;
@@ -365,18 +321,13 @@
 }
 [data-theme="dark"] .stats .stats-grid .today-pill { background: none; color: var(--text-soft); }
 
-/* ---------- خلفية الهيرو في اللابتوب: صورة عريضة بدل الفيديو العمودي ---------- */
 @media (min-width: 900px) {
   .hero { background: url("../assets/hero-desktop.webp") center 62% / cover no-repeat, linear-gradient(160deg, var(--green-950), #14532d 55%, var(--green-800)); }
   .hero-video { display: none; }
 }
 
-/* قسم الرؤية: بطاقتان (الرسالة والهدف) في عمودين متوازنين */
 @media (min-width: 900px) { .vision .cards-2 { grid-template-columns: repeat(2, 1fr); max-width: 52rem; margin-inline: auto; } }
 
-/* =========================================================
-   بطاقتا الرسالة والهدف: رمز أخضر + عنوان أخضر مميز (بدون زينة على الحافة)
-   ========================================================= */
 .vision .cards-2 .card {
   --accent: #a4c3a2;
   background-color: rgba(255,255,255,.08);
@@ -403,7 +354,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .vision .cards-2 .card { transition: none; } .vision .cards-2 .card:hover { transform: none; } }
 
-/* رؤيتنا: شارة الرسالة والهدف بنفس ليكويد جلاس "اكتشف المبادرة" وبنفس شعار الورقة */
 .vision .cards-2 .card-icon.liquid-glass {
   position: relative; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%;
   background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.6); color: #fff;
@@ -416,30 +366,23 @@
 @media (prefers-reduced-motion: reduce) { .vision .cards-2 .card-icon.liquid-glass img { transition: none; } }
 
 
-/* رسالتنا وهدفنا: إيموجي (شتلة مغروسة / هدف) داخل نفس ليكويد جلاس */
 .vision .cards-2 .card-icon.liquid-glass .vi-emoji { font-size: 1.7rem; line-height: 1; display: block; transition: transform .45s var(--ease); }
 .vision .cards-2 .card:hover .card-icon.liquid-glass .vi-emoji { transform: rotate(-12deg) scale(1.1); }
 @media (max-width: 899px) { .vision .cards-2 .card-icon.liquid-glass .vi-emoji { font-size: 1.45rem; } }
 
 
-/* =========================================================
-   المرحلة 1 (هوية جديدة): ألوان الشمس والظل + هيرو تحريري + بطاقة الأرقام
-   كل ألوان المرحلة في :root هنا، عدّلها وتتغير الصفحة الرئيسية كلها.
-   ========================================================= */
 :root {
-  --sun: #e8b04a;        /* ذهبي الشمس: التمييز والكلمات المهمة */
-  --sun-soft: #ffe3a1;   /* ذهبي فاتح للتدرج */
-  --sand: #f4e3b8;       /* رمل: أرقام وعناوين فوق الأخضر الغامق */
+  --sun: #e8b04a;
+  --sun-soft: #ffe3a1;
+  --sand: #f4e3b8;
   --night-green: #0f2a20;
 }
 
-/* ---- الهيرو: نص محاذٍ للبداية (يمين) بدل التوسيط، وإضاءة تحتاج الصورة لها ---- */
 .hero::after {
   background:
     linear-gradient(to left, rgba(6,28,18,.78) 0%, rgba(6,28,18,.42) 45%, rgba(6,28,18,.06) 78%),
     linear-gradient(to bottom, rgba(6,28,18,.34), rgba(6,28,18,0) 30%, rgba(6,28,18,.66) 100%);
 }
-/* ضوء الشمس بين الأوراق: لمعة دافئة تتحرك ببطء جداً */
 .hero::before {
   content: ""; position: absolute; inset: -25%; z-index: 1; pointer-events: none; mix-blend-mode: screen;
   background:
@@ -458,7 +401,6 @@
   .hero-actions { justify-content: flex-start; }
 }
 
-/* الكلمة المميزة: ذهب بدل الأخضر الغامق (كان يضيع فوق الأشجار) */
 .hero-card h1 .hl {
   background: linear-gradient(180deg, var(--sun-soft) 10%, var(--sun) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
@@ -470,7 +412,6 @@
 .hero-card .key { color: var(--sun-soft); }
 .hero-giant { background-image: linear-gradient(to bottom, rgba(255,227,161,.3), rgba(255,227,161,.04) 92%); }
 
-/* ---- بطاقة الأرقام: أخضر غامق بأرقام رملية بدل الصندوق الأبيض ---- */
 .stats-grid {
   background: linear-gradient(155deg, #1d4d3a 0%, var(--night-green) 100%);
   border-color: rgba(255,255,255,.1);
@@ -490,12 +431,6 @@
 @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
 
 
-/* =========================================================
-   «اكتشف المبادرة» بطاقات موحّدة + رؤيتنا بأرقام كبيرة
-   ========================================================= */
-/* بطاقات متشابهة: عمودان في التلفون، و4 في اللابتوب (الأحجام في القاعدة العامة أعلاه) */
-
-/* رؤيتنا: رقم كبير باهت خلف كل بطاقة بدل الزخرفة العادية */
 .vision .cards-2 { counter-reset: v; }
 .vision .cards-2 .card { position: relative; overflow: hidden; counter-increment: v; }
 .vision .cards-2 .card::after {
@@ -507,20 +442,16 @@
 @media (max-width: 899px) { .vision .cards-2 .card::after { font-size: 4.5rem; bottom: -1rem; } }
 
 
-/* =========================================================
-   المرحلة 4: الفوتر + حركة الدخول المتتابعة + لمسات أخيرة
-   ========================================================= */
-/* الفوتر (يُبنى من main.js، نلوّنه هنا للصفحة الرئيسية فقط) */
 .footer {
   position: relative; overflow: hidden; isolation: isolate;
   background: linear-gradient(180deg, #153a2c 0%, var(--night-green) 100%);
   border-top: 0; padding-top: 4rem;
 }
-.footer::before { /* خط ذهبي يتلاشى على الأطراف */
+.footer::before {
   content: ""; position: absolute; inset-inline: 0; top: 0; height: 3px;
   background: linear-gradient(to left, transparent, var(--sun) 30%, var(--sun-soft) 50%, var(--sun) 70%, transparent);
 }
-.footer::after { /* كلمة ضخمة شفافة كختم خلف المحتوى */
+.footer::after {
   content: "GREEN BAHRI"; position: absolute; inset-inline: 0; bottom: -.18em; z-index: -1; text-align: center; direction: ltr;
   font-size: clamp(3.4rem, 14vw, 11rem); font-weight: 900; line-height: 1; white-space: nowrap; pointer-events: none;
   color: rgba(244,227,184,.05);
@@ -529,28 +460,23 @@
 .footer-college img { box-shadow: 0 0 0 3px rgba(232,176,74,.4); }
 .footer-bottom { border-top-color: rgba(232,176,74,.2); }
 
-/* ظهور متتابع للعناصر المتجاورة بدل ظهورها دفعة واحدة */
 .tiles .tile:nth-child(2) { transition-delay: .08s; }
 .tiles .tile:nth-child(3) { transition-delay: .16s; }
 .tiles .tile:nth-child(4) { transition-delay: .24s; }
 .vision .cards-2 .card:nth-child(2) { transition-delay: .12s; }
 .stat:nth-child(2) b { transition-delay: .1s; }
-/* بعد الظهور نرجّع سرعة الـ hover الطبيعية للبطاقات */
 .tile.in { transition-delay: 0s; }
 
-/* تمييز لوحة المفاتيح والتحديد بنفس هوية الصفحة */
 ::selection { background: rgba(232,176,74,.45); color: #1b1608; }
 .tile:focus-visible { outline-color: var(--sun); }
 @media (prefers-reduced-motion: reduce) { .tiles .tile, .vision .cards-2 .card { transition-delay: 0s !important; } }
 
 
-/* عنوان الهيرو: Tajawal Bold + عنوان فرعي */
 .hero-card h1 { font-family: var(--font); font-weight: 700; }
 .hero-card .hero-sub { font-family: var(--font); font-weight: 700; letter-spacing: .01em; }
 @media (min-width: 900px) { .hero-card p.hero-sub { font-size: 1.6rem; line-height: 1.5; max-width: none; } }
 @media (max-width: 899px) { .hero-card p.hero-sub { font-size: 1.15rem; } }
 
-/* ---- فواصل ذهبية ومسافات متوازنة بين أقسام الصفحة الرئيسية ---- */
 #vision.vision,
 #explore.vision {
   position: relative;

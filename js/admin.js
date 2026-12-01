@@ -1,7 +1,3 @@
-/* ===== admin.js ===== */
-/* لوحة الإدارة — النواة: الدخول، الجلسة، التبويبات حسب الدور، وتبويبي التوثيقات والصور.
-   باقي التبويبات (نظرة عامة، المشاركات، النقاط، الكليات والمسابقات، المشرفون) في admin-more.js.
-   الحماية الفعلية في قاعدة البيانات (RLS + has_role + is_admin)، وهذا الملف واجهة فقط. */
 (function () {
   const GB = window.GB || {};
   const cfg = GB.supabase || {};
@@ -9,7 +5,6 @@
   const SKEY = "gb-admin-session";
   let session = null, role = null;
 
-  /* ---------- أدوات DOM (بدون innerHTML من بيانات القاعدة) ---------- */
   function h(tag, props, ...kids) {
     const e = document.createElement(tag);
     Object.entries(props || {}).forEach(([k, v]) => {
@@ -31,7 +26,6 @@
     clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 3800);
   }
 
-  /* ---------- الجلسة ---------- */
   const save = (s) => { session = s; try { s ? sessionStorage.setItem(SKEY, JSON.stringify(s)) : sessionStorage.removeItem(SKEY); } catch (e) {} };
   const load = () => { try { return JSON.parse(sessionStorage.getItem(SKEY) || "null"); } catch (e) { return null; } };
   const mk = (j) => ({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000 - 30000, uid: j.user && j.user.id, email: j.user && j.user.email });
@@ -48,7 +42,6 @@
     return session.access_token;
   }
 
-  /* ---------- طلبات القاعدة ---------- */
   async function raw(path, opt) {
     const t = await token(), o = opt || {};
     const r = await fetch(cfg.url + "/rest/v1/" + path, { ...o, headers: { apikey: cfg.key, Authorization: "Bearer " + t, ...(o.headers || {}) } });
@@ -66,7 +59,6 @@
   const rpc = (name, args) => raw("rpc/" + name, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(args || {}) }).then((r) => r.text()).then((t) => (t ? JSON.parse(t) : null));
   const count = (path) => raw(path, { method: "HEAD", headers: { Prefer: "count=exact" } }).then((r) => parseInt((r.headers.get("content-range") || "").split("/")[1], 10) || 0);
 
-  /* ---------- مساعدات عرض ---------- */
   const imgUrl = (p) => cfg.url + "/storage/v1/object/public/gallery-photos/" + p;
   const fmt = (d) => d ? new Date(d).toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" }) : "";
   const num = (v) => Number(v || 0).toLocaleString("ar-EG");
@@ -77,7 +69,6 @@
     const z = h("div", { class: "ad-zoom", onclick: () => z.remove() }, h("img", { src, alt: "" }));
     document.body.appendChild(z);
   }
-  /* ينفّذ إجراء مع تعطيل الأزرار، ويعرض رسالة الخطأ الحقيقية من القاعدة */
   async function act(scope, fn, okMsg) {
     const btns = scope.querySelectorAll ? scope.querySelectorAll("button") : [];
     btns.forEach((b) => (b.disabled = true));
@@ -91,7 +82,6 @@
   const empty = (box, text) => box.appendChild(h("div", { class: "ad-empty", text: text || "لا يوجد شيء هنا." }));
   const field = (label, input) => h("label", { class: "ad-f" }, label, input);
 
-  /* بطاقة مراجعة: صورة اختيارية + معلومات + أزرار. الرفض بسبب لو danger وما فيه noReason */
   function card(o) {
     const el = h("article", { class: "ad-item" });
     if (o.path) { const src = imgUrl(o.path); el.appendChild(h("img", { src, alt: o.alt || "", loading: "lazy", onclick: () => zoom(src) })); }
@@ -126,7 +116,6 @@
       h("button", { type: "button", class: "ad-btn ad-ghost", text: "إلغاء", onclick: () => { w.remove(); bar.hidden = false; } })));
     el.appendChild(w);
   }
-  /* قائمة بطاقات مع فلتر حالة وزر تحديث */
   function reviewPane(id, noteText, loader) {
     const list = h("div", { class: "ad-grid" });
     const filter = h("select", { "aria-label": "الحالة", onchange: reload }, h("option", { value: "pending", text: "قيد المراجعة" }), h("option", { value: "approved", text: "المعتمدة" }), h("option", { value: "rejected", text: "المرفوضة" }));
@@ -142,7 +131,6 @@
     return reload;
   }
 
-  /* ---------- سجل التبويبات ---------- */
   const REG = [];
   function register(t) { REG.push(t); }
 
@@ -161,7 +149,6 @@
     const t = REG.find((x) => x.id === id); if (t && t.load) t.load();
   }
 
-  /* ---------- الدخول ---------- */
   const lerr = $("ad-login-err");
   $("ad-login-form").addEventListener("submit", async (e) => {
     e.preventDefault(); lerr.hidden = true;
@@ -197,16 +184,13 @@
     refreshCounts();
   }
 
-  /* ---------- أدوات مشتركة للتحقق الميداني ---------- */
   const waLink = (p) => { let d = String(p || "").replace(/\D/g, ""); if (!d) return null; if (d.startsWith("0")) d = "249" + d.slice(1); return "https://wa.me/" + d; };
-  /* سطر تواصل (تلفون + واتساب + رقم جامعي) يظهر للإدارة فقط */
   function contact(r) {
     const out = [];
     if (r.phone) out.push(h("div", { class: "ad-contact" }, h("a", { href: "tel:" + r.phone, text: "📞 " + r.phone }), waLink(r.phone) ? h("a", { href: waLink(r.phone), target: "_blank", rel: "noopener noreferrer", text: "واتساب" }) : null));
     if (r.student_no) out.push(h("div", { class: "ad-mute", text: "الرقم الجامعي: " + r.student_no }));
     return out;
   }
-  /* صور التحقق في مخزن خاص: نجلبها بتوكن المشرف ونعرضها كـblob */
   async function privateImg(path) {
     const t = await token();
     const r = await fetch(cfg.url + "/storage/v1/object/authenticated/verification-photos/" + path, { headers: { apikey: cfg.key, Authorization: "Bearer " + t } });
@@ -214,7 +198,6 @@
     return URL.createObjectURL(await r.blob());
   }
 
-  /* ---------- تبويب التوثيقات ---------- */
   register({ id: "plantings", label: "التوثيقات", roles: ["admin", "planting"], order: 2,
     count: () => count("admin_plantings_full?select=id&status=eq.pending"),
     init(pane) {
@@ -241,7 +224,6 @@
       });
     } });
 
-  /* ---------- تبويب الصور ---------- */
   register({ id: "photos", label: "الصور", roles: ["admin", "photo"], order: 3,
     count: () => count("review_photos?select=id&status=eq.pending&is_planting=eq.false"),
     init(pane) {
@@ -259,10 +241,8 @@
       });
     } });
 
-  /* ---------- واجهة للملفات الإضافية ---------- */
   window.GBAdmin = { GB, cfg, h, $, toast, api, patch, post, del, rpc, count, imgUrl, fmt, num, speciesName, areaName, act, empty, field, card, reviewPane, register, select, refreshCounts, contact, waLink, privateImg, zoom, me: () => session && session.uid };
 
-  /* ---------- استئناف الجلسة (بعد تحميل كل ملفات JS) ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     if (!cfg.url || !cfg.key) { lerr.textContent = "إعدادات Supabase ناقصة في data.js"; lerr.hidden = false; return; }
     const old = load();
@@ -270,8 +250,6 @@
   });
 })();
 
-/* ===== admin-more.js ===== */
-/* لوحة الإدارة — التبويبات الإضافية (للمدير): نظرة عامة، المشاركات، النقاط والأوسمة، الكليات والمسابقات، المشرفون. */
 (function () {
   const A = window.GBAdmin;
   if (!A) return;
@@ -283,7 +261,6 @@
   const STATUS = { draft: "مسودة", open: "مفتوحة", judging: "قيد التحكيم", closed: "مغلقة" };
   const RULE_NAMES = { competition_second: "المركز الثاني في مسابقة", competition_third: "المركز الثالث في مسابقة", water_service: "خدمة بيئية (إحياء مجرى)", weekly_best_planter: "أفضل مزارع للأسبوع", tree_planted: "زراعة شجرة", competition_win: "الفوز في مسابقة", tree_treated: "علاج / رعاية شجرة", bonus: "نقاط إضافية" };
 
-  /* ================= نظرة عامة ================= */
   register({ id: "overview", label: "نظرة عامة", roles: ["admin"], order: 1,
     init(pane) {
       const stats = h("div", { class: "ad-stats" }), board = h("div", { class: "ad-board" });
@@ -306,7 +283,6 @@
       };
     } });
 
-  /* ================= النقاط والأوسمة ================= */
   register({ id: "points", label: "النقاط والأوسمة", roles: ["admin"], order: 5,
     init(pane) {
       const ledger = h("div", { class: "ad-list" }), rules = h("div", { class: "ad-list" }), awarded = h("div", { class: "ad-list" });
@@ -381,7 +357,6 @@
       };
     } });
 
-  /* ================= الكليات والمسابقات ================= */
   register({ id: "content", label: "الكليات والمسابقات", roles: ["admin"], order: 6,
     init(pane) {
       const colBox = h("div", { class: "ad-list" }), compBox = h("div", { class: "ad-list" });
@@ -454,7 +429,6 @@
       this.load = () => { loadCols(); loadComps(); };
     } });
 
-  /* ================= المشرفون ================= */
   register({ id: "staff", label: "المشرفون", roles: ["admin"], order: 7,
     init(pane) {
       const list = h("div", { class: "ad-list" });
@@ -469,7 +443,6 @@
       this.load = async () => {
         list.textContent = "";
         try {
-          // قبل تشغيل supabase_admin_owner.sql هذه الدوال غير موجودة: نتجاهل الخطأ ونكمل بدون حماية المالك في الواجهة
           try { owners = (await rpc("admin_owner_ids")) || []; iAmOwner = !!(await rpc("is_owner")); } catch (e) { owners = []; iAmOwner = false; }
           if (iAmOwner && !rl.querySelector('[value="admin"]')) rl.appendChild(opt("admin", "مدير"));
           (await rpc("admin_list_staff")).forEach((s) => {
@@ -491,10 +464,6 @@
     } });
 })();
 
-/* ===== admin-league.js ===== */
-/* لوحة الإدارة — الدوري (المرحلة 2): المشاركات بمراكز 1/2/3 وإضافة يدوية (فيديو واتساب)،
-   الخدمات البيئية، وتبويب «أسبوع الدوري» (الجولات، أفضل مزارع، بطل الموسم).
-   يعتمد على supabase_league_v2.sql. الحماية الفعلية في القاعدة (RLS + is_admin)، وهذا الملف واجهة فقط. */
 (function () {
   const A = window.GBAdmin;
   if (!A) return;
@@ -504,11 +473,10 @@
   const MEDAL = { 1: "🥇", 2: "🥈", 3: "🥉" };
   const PLACE_NAME = { 1: "الأول", 2: "الثاني", 3: "الثالث" };
 
-  /* ---------- أسبوع الدوري: السبت → الجمعة بتوقيت الخرطوم (UTC+2 ثابت) ---------- */
   const KH = 2 * 3600e3, DAY = 86400e3;
   function weekBounds(offsetWeeks) {
-    const k = new Date(Date.now() + KH);                      // «ساعة الحائط» في الخرطوم
-    const sinceSat = (k.getUTCDay() + 1) % 7;                  // السبت=0 … الجمعة=6
+    const k = new Date(Date.now() + KH);
+    const sinceSat = (k.getUTCDay() + 1) % 7;
     const startMs = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() - sinceSat) - KH + (offsetWeeks || 0) * 7 * DAY;
     const s = new Date(startMs), e = new Date(startMs + 7 * DAY - 1000);
     const ymd = new Date(startMs + KH).toISOString().slice(0, 10);
@@ -522,7 +490,6 @@
   }
   const day = (d) => new Date(d).toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "short" });
 
-  /* ================= المشاركات (مسابقات الصور والفيديو) ================= */
   register({ id: "entries", label: "المشاركات", roles: ["admin"], order: 4,
     count: () => count("competition_entries?select=id&status=eq.pending"),
     init(pane) {
@@ -535,7 +502,6 @@
             [1, 2, 3].filter((n) => n !== r.place).forEach((n) => b.push({
               label: MEDAL[n] + " " + PLACE_NAME[n], confirm: "اعتماد هذه المشاركة في المركز " + PLACE_NAME[n] + " وإضافة نقاطه؟" + (r.status === "pending" ? "" : ""),
               run: async () => {
-                /* مركز واحد لكل جولة: لو في مشاركة تانية بنفس المركز نشيله منها أولاً (وتنسحب نقاطها) */
                 const others = await api("competition_entries?select=id&competition_id=eq." + r.competition_id + "&place=eq." + n + "&id=neq." + r.id);
                 for (const o of others) await patch("competition_entries?id=eq." + o.id, { place: null });
                 await patch("competition_entries?id=eq." + r.id, { status: "approved", place: n });
@@ -556,7 +522,6 @@
       });
       this.load = () => { load(); loadRounds(); };
 
-      /* إضافة مشاركة يدوية: فيديوهات واتساب (أو أي مشاركة وصلت خارج الموقع) */
       const round = h("select", { required: true }), name = h("input", { type: "text", maxlength: "80", placeholder: "اسم الطالب" }),
         college = h("select", { required: true }), phone = h("input", { type: "tel", placeholder: "رقم التلفون (واتساب)", dir: "ltr" }),
         title = h("input", { type: "text", maxlength: "100", placeholder: "عنوان/وصف المشاركة" }), link = h("input", { type: "url", placeholder: "رابط الفيديو (اختياري)", dir: "ltr" });
@@ -586,7 +551,6 @@
       }
     } });
 
-  /* ================= الخدمات البيئية ================= */
   register({ id: "services", label: "الخدمات البيئية", roles: ["admin", "planting"], order: 2.5,
     count: () => count("admin_services_full?select=id&status=eq.pending"),
     init() {
@@ -611,7 +575,6 @@
       });
     } });
 
-  /* ================= أسبوع الدوري ================= */
   register({ id: "week", label: "أسبوع الدوري", roles: ["admin"], order: 4.5,
     init(pane) {
       const head = h("div", { class: "ad-weekhead" }), rounds = h("div", { class: "ad-list" }), cur = h("div", { class: "ad-list" }), prev = h("div", { class: "ad-list" }),

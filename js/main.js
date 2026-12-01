@@ -1,11 +1,3 @@
-/* =========================================================
-   جرين بحري — main.js (المرحلة 1)
-   - يبني شريط التنقل والفوتر في كل الصفحات من مكان واحد
-   - الوضع الداكن (الروابط تظهر جنب بعض في الموبايل زي الكمبيوتر، بدون قائمة منسدلة)
-   لتعديل روابط القائمة: غيّر مصفوفة PAGES تحت فقط.
-   ========================================================= */
-
-/* الصفحات المتبقية في الموقع (ملفات المراحل الجاية) */
 const PAGES = [
   { href: "index.html", label: "الرئيسية" },
   { href: "colleges.html", label: "مساهمة الكليات" },
@@ -22,7 +14,6 @@ const ICONS = {
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 };
 
-/* ---------- الوضع الداكن (يُطبّق فوراً لتفادي الوميض) ---------- */
 (function initTheme() {
   let saved = null;
   try { saved = localStorage.getItem("gb-theme"); } catch (e) {}
@@ -30,7 +21,6 @@ const ICONS = {
   document.documentElement.dataset.theme = saved || (prefersDark ? "dark" : "light");
 })();
 
-/* زر الوضع الليلي: لمبة بحبل. السحب يحرّك الحبل ويقلب الوضع (الضوء شغّال = ليلي) */
 let themeBusy = false;
 function toggleTheme() {
   if (themeBusy) return;
@@ -41,7 +31,7 @@ function toggleTheme() {
 
   const apply = () => {
     if (!reduce) {
-      root.classList.add("theme-anim"); // انتقال ناعم للألوان
+      root.classList.add("theme-anim");
       setTimeout(() => root.classList.remove("theme-anim"), 700);
     }
     root.dataset.theme = next;
@@ -52,13 +42,12 @@ function toggleTheme() {
   if (reduce || !btn) { apply(); return; }
   themeBusy = true;
   btn.classList.remove("is-pulling");
-  void btn.offsetWidth; // يعيد تشغيل الأنيميشن
+  void btn.offsetWidth;
   btn.classList.add("is-pulling");
-  setTimeout(apply, 170); // الوضع يتبدّل لحظة نزول الحبل
+  setTimeout(apply, 170);
   setTimeout(() => { btn.classList.remove("is-pulling"); themeBusy = false; }, 900);
 }
 
-/* ---------- بناء الشريط والفوتر ---------- */
 function currentPage() {
   return location.pathname.split("/").pop() || "index.html";
 }
@@ -118,27 +107,21 @@ function buildHeader() {
   const wrap = document.getElementById("nav-wrap");
   document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
 
-  /* يزيد وضوح الشريط عند النزول */
   const onScroll = () => wrap.classList.toggle("is-scrolled", window.scrollY > 24);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
   initLampSwing();
 }
 
-/* ---------- تأرجح الأباجورة مع السكرول ----------
-   - اللمبة معلّقة بحبل: لما الصفحة تتحرك تتأرجح بقدر سرعة السكرول، وبعدين تهدا تدريجياً
-   - هزة خفيفة واحدة بعد ثانيتين من فتح الصفحة عشان اللي ما بيعمل سكرول يلاحظها
-   - لو المستخدم مفعّل "تقليل الحركة" ما بنحرّك شيء
-   الزاوية تُكتب في المتغيّر --lamp-angle على الزر (والـCSS يطبّق الدوران). */
 function initLampSwing() {
   const btn = document.getElementById("theme-toggle");
   if (!btn) return;
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (mq.matches) return;
 
-  const MAX = 14;          // أقصى زاوية بالدرجات
-  const STIFF = 38;        // قوة الرجوع للمنتصف
-  const DAMP = 3.2;        // التخميد (كل ما زاد هدت أسرع)
+  const MAX = 14;
+  const STIFF = 38;
+  const DAMP = 3.2;
   let angle = 0, vel = 0, running = false, last = 0, lastY = window.scrollY;
 
   function frame(t) {
@@ -164,10 +147,9 @@ function initLampSwing() {
     const y = window.scrollY, dy = y - lastY;
     lastY = y;
     if (Math.abs(dy) < 1) return;
-    kick(Math.max(-40, Math.min(40, dy)) * 0.5); // النزول يحرّكها لجهة، والطلوع للجهة الثانية
+    kick(Math.max(-40, Math.min(40, dy)) * 0.5);
   }, { passive: true });
 
-  /* هزة واحدة خفيفة بعد ثانيتين من الفتح (إلا لو الزول بدأ يعمل سكرول) */
   setTimeout(() => { if (!running) kick(26); }, 2000);
 
   mq.addEventListener && mq.addEventListener("change", (e) => {
@@ -175,11 +157,6 @@ function initLampSwing() {
   });
 }
 
-/* ---------- ليكويد جلاس: فقاعة زجاجية تنزلق بين روابط القائمة ----------
-   - تتبع الماوس/التركيز وترجع للصفحة الحالية
-   - تتمطّط أثناء الحركة (squash & stretch)
-   - عند الانتقال بين الصفحات تنزلق من رابط الصفحة السابقة للحالية
-   لو فشل هذا الجزء يرجع التمييز العادي للرابط النشط (الكلاس has-glass لا يُضاف). */
 function initGlassNav() {
   const ul = document.querySelector(".nav-links");
   if (!ul) return;
@@ -204,7 +181,7 @@ function initGlassNav() {
     pill.style.height = r.height + "px";
     pill.style.transform = "translate(" + x + "px," + y + "px)";
     pill.style.opacity = "1";
-    if (lgSupported()) lgApply(pill, r.width, r.height); // انكسار حقيقي للفقاعة بحجم الرابط الهدف
+    if (lgSupported()) lgApply(pill, r.width, r.height);
     if (o.instant) { void pill.offsetWidth; pill.style.transition = ""; }
     else if (!reduce && cur && cur !== a) {
       pill.classList.remove("is-moving"); void pill.offsetWidth; pill.classList.add("is-moving");
@@ -212,7 +189,6 @@ function initGlassNav() {
     cur = a;
   }
 
-  /* الانتقال بين الصفحات: نبدأ من رابط الصفحة السابقة ثم ننزلق للحالية */
   let prev = null;
   try { prev = sessionStorage.getItem("gb-nav-prev"); } catch (e) {}
   const prevLink = prev && prev !== currentPage() ? links.find((a) => a.getAttribute("href") === prev) : null;
@@ -260,10 +236,7 @@ function buildFooter() {
     </footer>`;
 }
 
-/* ---------- ليكويد جلاس حقيقي (انكسار الخلفية عند الحواف + حافة لامعة + تلوّن بسيط) ----------
-   أي عنصر عليه data-liquid يأخذ التأثير. الانكسار الفعلي يشتغل في كروم/إيدج/أندرويد،
-   وفي سفاري وفايرفوكس يرجع تلقائياً لزجاج مموّه بنفس الشكل (الكلاس liquid-glass في style.css). */
-const LG = { ok: null, defs: null, n: 0, strength: 1.6 }; /* strength: ارفعه لانكسار أقوى أو نزّله لأخف */
+const LG = { ok: null, defs: null, n: 0, strength: 1.6 };
 
 function lgSupported() {
   if (LG.ok === null) {
@@ -274,7 +247,6 @@ function lgSupported() {
   return LG.ok;
 }
 
-/* خريطة الإزاحة: لون كل بكسل (R,G) يحدد اتجاه وقوة انكسار الخلفية. الحواف قوية والوسط ثابت */
 function lgMap(w, h, r, bezel) {
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
@@ -289,7 +261,7 @@ function lgMap(w, h, r, bezel) {
       if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy); nx = (qx / l) * Math.sign(px); ny = (qy / l) * Math.sign(py); sd = l - r; }
       else if (qx > qy) { nx = Math.sign(px); ny = 0; sd = qx - r; }
       else { nx = 0; ny = Math.sign(py); sd = qy - r; }
-      const dist = -sd; // المسافة من الحافة إلى الداخل
+      const dist = -sd;
       const m = dist < bezel ? Math.pow(1 - Math.max(dist, 0) / bezel, 2.2) : 0;
       const i = (y * w + x) * 4;
       d[i] = Math.round(128 - nx * m * 127);
@@ -315,8 +287,8 @@ function lgApply(el, fw, fh) {
     svg.appendChild(LG.defs); document.body.appendChild(svg);
   }
   const rad = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || h / 2, h / 2, w / 2);
-  const bezel = Math.min(h * 0.34, 16);                 // سمك الحافة المنكسرة (كل الحافة تقريباً زي الفيديو)
-  const S = 2 * Math.min(16, h * 0.34) * LG.strength; // أقصى إزاحة × 2
+  const bezel = Math.min(h * 0.34, 16);
+  const S = 2 * Math.min(16, h * 0.34) * LG.strength;
   const url = lgMap(w, h, rad, bezel);
   const id = "lg-" + ++LG.n;
   const tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -352,13 +324,12 @@ function initLiquidGlass() {
   });
 }
 
-/* ---------- ريبل الأزرار: دائرة تنتشر من مكان الضغط (تشتغل على كل زر .btn في كل الصفحات) ---------- */
 function addRipple(e) {
   const btn = e.target.closest && e.target.closest(".btn");
   if (!btn || btn.disabled) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const r = btn.getBoundingClientRect();
-  const keyboard = e.type === "click" && e.detail === 0; // ضغط بلوحة المفاتيح: من المنتصف
+  const keyboard = e.type === "click" && e.detail === 0;
   const x = keyboard ? r.width / 2 : e.clientX - r.left;
   const y = keyboard ? r.height / 2 : e.clientY - r.top;
   const d = 2 * Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
@@ -371,9 +342,6 @@ function addRipple(e) {
 document.addEventListener("pointerdown", addRipple);
 document.addEventListener("click", (e) => { if (e.detail === 0) addRipple(e); });
 
-/* ---------- تحميل مسبق للصفحة الجاية ----------
-   أول ما الزول يقرّب الماوس أو يلمس رابط لصفحة من الموقع، نبدأ نحمّلها في الخلفية،
-   فلما يضغط تفتح تقريباً فوراً. ما بنعمل شيء لو "توفير البيانات" مفعّل أو النت بطيء جداً. */
 function initPrefetch() {
   const conn = navigator.connection;
   if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
@@ -402,8 +370,6 @@ document.addEventListener("DOMContentLoaded", () => {
   buildFooter();
   initLiquidGlass();
 
-  /* لو ملف الفيديو غير موجود نخفيه فتظهر الخلفية الخضراء البديلة */
-  /* عدّاد الأرقام + ظهور الأقسام عند النزول */
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add("in");
