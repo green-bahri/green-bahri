@@ -6,50 +6,56 @@
   <title>بطولة Green Bahri | جرين بحري</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/colleges.js" defer></script>
+  <link rel="stylesheet" href="css/colleges.css?v=1">
+  <link rel="stylesheet" href="css/theme-colors.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/data.js?v=3" defer></script>
+  <script src="js/colleges.js?v=1" defer></script>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#top" aria-label="Green Bahri"><span class="brand-mark">GB</span><span><b>GREEN BAHRI</b><small>جامعة أكثر خضرة</small></span></a><a class="top-link" href="#missions">اكتشف مهام البطولة <span>↙</span></a></header>
+<div id="site-header"></div>
+<div class="champ">
 <main id="top">
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="ch-hero" aria-labelledby="hero-title">
     <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-    <div class="hero-copy"><h1 id="hero-title">بطولة <em>Green Bahri</em></h1><p>منافسة كليات جامعة بحري لصناعة أثر أخضر.</p><div class="hero-actions"><button class="button button-light" type="button" id="hero-open-points">استكشف مهام البطولة <span>←</span></button><span class="hero-caption">كل مساهمة تصنع فرقاً</span></div></div>
+    <div class="hero-copy"><h1 id="hero-title">بطولة <em>Green Bahri</em></h1><p>منافسة كليات جامعة بحري لصناعة أثر أخضر.</p><div class="ch-hero-actions"><button class="button button-light" type="button" id="hero-open-points">استكشف مهام البطولة <span>←</span></button><span class="hero-caption">كل مساهمة تصنع فرقاً</span></div></div>
     <div class="tree-stage" aria-hidden="true"><div class="tree-halo"></div><img class="hero-tree" src="assets/championship-tree.webp" alt="" fetchpriority="high"><span class="tree-ground"></span></div>
     <div class="hero-bottom"></div>
   </section>
 
-  <section class="campus-feature reveal" aria-label="بوابة جامعة بحري">
+  <section class="campus-feature ch-reveal" aria-label="بوابة جامعة بحري">
     <div class="campus-photo-wrap"><img src="assets/bahri-gate.webp" alt="البوابة الرئيسية لجامعة بحري" loading="lazy" decoding="async"><span class="campus-photo-shade" aria-hidden="true"></span></div>
     <div class="campus-copy"><h2>من هنا يبدأ أثرنا</h2><p>في رحاب جامعة بحري، نزرع معاً خطوات نحو جامعة أكثر خضرة.</p></div>
   </section>
 
-  <section class="stats-section reveal" aria-label="إحصائيات البطولة"><div class="section-kicker">أرقام البطولة</div><div class="stats-grid">
-    <article class="stat stat-main"><span class="stat-symbol">⌂</span><div><small>الكليات المتنافسة</small><strong class="counter" data-count="16">0</strong><span>كلية ضمن المنافسة</span></div><b class="stat-watermark">16</b></article>
+  <section class="stats-section ch-reveal" aria-label="إحصائيات البطولة"><div class="section-kicker">أرقام البطولة</div><div class="stats-grid">
+    <article class="stat stat-main"><span class="stat-symbol">⌂</span><div><small>الكليات المتنافسة</small><strong class="counter" data-ch-count="16">0</strong><span>كلية ضمن المنافسة</span></div><b class="stat-watermark">16</b></article>
     <article class="stat"><span class="stat-symbol">✧</span><div><small>أعلى نقاط للمهمة</small><strong id="max-points">—</strong><span id="points-caption">تُعرض عند توفر إعدادات المهام</span></div></article>
-    <article class="stat"><span class="stat-symbol">♙</span><div><small>الطلاب المشاركون</small><strong class="counter" data-count="0">0</strong><span>مساهمات معتمدة فقط</span></div></article>
+    <article class="stat"><span class="stat-symbol">♙</span><div><small>الطلاب المشاركون</small><strong class="counter" data-ch-count="0">0</strong><span>مساهمات معتمدة فقط</span></div></article>
   </div><p class="data-note" id="data-status">الأرقام الفعلية تُحمّل من بيانات المشروع عند توفرها.</p></section>
 
-  <section class="leader-section reveal" id="leaderboard"><div class="section-heading"><div><h2>من يصنع الأثر الأكبر؟</h2><p>كلية وراء كلية، نقترب من جامعة أكثر خضرة.</p></div><span class="section-index">02</span></div>
-    <div class="podium-wrap"><div class="podium-title"><span>منصة التتويج</span><small>بانتظار أول مساهمة معتمدة</small></div><div class="podium" id="podium"><article class="pod-place second"><div class="medal silver"><span>Ⅱ</span></div><small>المركز الثاني</small><b>بانتظار المنافسة</b><div class="pod-step">02</div></article><article class="pod-place first"><div class="medal gold"><span>★</span></div><small>المركز الأول</small><b>الكأس لم يُحسم بعد</b><div class="pod-step">01</div></article><article class="pod-place third"><div class="medal bronze"><span>Ⅲ</span></div><small>المركز الثالث</small><b>بانتظار المنافسة</b><div class="pod-step">03</div></article></div></div>
+  <section class="leader-section ch-reveal" id="leaderboard"><div class="section-heading"><div><h2>من يصنع الأثر الأكبر؟</h2><p>كلية وراء كلية، نقترب من جامعة أكثر خضرة.</p></div><span class="section-index">02</span></div>
+    <div class="podium-wrap"><div class="podium-title"><span>منصة التتويج</span><small>بانتظار أول مساهمة معتمدة</small></div><div class="ch-podium" id="podium"><article class="pod-place second"><div class="medal silver"><span>Ⅱ</span></div><small>المركز الثاني</small><b>بانتظار المنافسة</b><div class="ch-pod-step">02</div></article><article class="pod-place first"><div class="medal gold"><span>★</span></div><small>المركز الأول</small><b>الكأس لم يُحسم بعد</b><div class="ch-pod-step">01</div></article><article class="pod-place third"><div class="medal bronze"><span>Ⅲ</span></div><small>المركز الثالث</small><b>بانتظار المنافسة</b><div class="ch-pod-step">03</div></article></div></div>
     <div class="ranking-shell"><div class="ranking-head"><div><b>الترتيب الكامل للكليات</b><small>المساهمات المعتمدة فقط تدخل في احتساب النقاط</small></div><span class="live-label"><i></i> ترتيب البطولة</span></div><div id="ranking" class="ranking-list"><div class="empty-state"><span class="empty-icon">♧</span><b>المنافسة تنتظر أول مساهمة</b><p>ستظهر الكليات ونتائجها هنا بمجرد اعتماد أول مشاركة من الإدارة.</p></div></div></div>
   </section>
 
-  <section class="missions-section reveal" id="missions"><div class="section-heading dark-heading missions-heading"><div><h2>كل مهمة تترك أثراً</h2><p>اختاروا المهمة، نفّذوا الفكرة، ووثّقوا الأثر.</p></div><div class="heading-actions"><button class="points-trigger" type="button" id="open-points">ⓘ كشف النقاط</button><span class="section-index">03</span></div></div><div class="mission-grid">
+  <section class="missions-section ch-reveal" id="missions"><div class="section-heading dark-heading missions-heading"><div><h2>كل مهمة تترك أثراً</h2><p>اختاروا المهمة، نفّذوا الفكرة، ووثّقوا الأثر.</p></div><div class="heading-actions"><button class="points-trigger" type="button" id="open-points">ⓘ كشف النقاط</button><span class="section-index">03</span></div></div><div class="mission-grid">
     <article class="mission mission-plant" tabindex="0" role="button" aria-label="المشاركة في مهمة ازرع ووثّق" data-mission="plant"><div class="mission-art mission-photo-art"><img class="mission-photo" src="assets/mission-plant.webp" alt="زراعة شتلة وتوثيقها" loading="lazy" decoding="async"></div><div class="mission-body"><h3>ازرع ووثّق</h3><p>ساهم في زراعة الأشجار وتوثيق عمليات التشجير.</p><span class="mission-points">الطالب +10 · الكلية +5 لكل شجرة</span></div><span class="mission-arrow">↗</span><span class="mission-cta">شارك في المهمة <b>←</b></span></article>
     <article class="mission mission-water" tabindex="0" role="button" aria-label="المشاركة في مهمة إحياء مجرى المياه القديم" data-mission="water"><div class="mission-art mission-photo-art"><img class="mission-photo" src="assets/mission-water.webp" alt="مجرى مياه طبيعي بعد إعادة تأهيله" loading="lazy" decoding="async"></div><div class="mission-body"><h3>إحياء مجرى المياه القديم</h3><p>المشاركة في تنظيف وإصلاح مجرى المياه القديم وإعادة تأهيله.</p><span class="mission-points">150 للطلاب المشاركين · الكلية +100</span></div><span class="mission-arrow">↗</span><span class="mission-cta">قدّم إنجازك <b>←</b></span></article>
     <article class="mission mission-camera" tabindex="0" role="button" aria-label="المشاركة في مهمة عدسة Green Bahri" data-mission="camera"><div class="mission-art mission-photo-art"><img class="mission-photo" src="assets/mission-camera.webp" alt="كاميرا توثق الأشجار والمساحات الخضراء" loading="lazy" decoding="async"></div><div class="mission-body"><h3>عدسة Green Bahri</h3><p>توثيق جهود التشجير والمبادرات البيئية من خلال الصور.</p><span class="mission-points">الطالب +20 · الكلية +10</span></div><span class="mission-arrow">↗</span><span class="mission-cta">أرسل صورتك <b>←</b></span></article>
     <article class="mission mission-video" tabindex="0" role="button" aria-label="المشاركة في مهمة فيديو يصنع الوعي" data-mission="video"><div class="mission-art mission-photo-art"><img class="mission-photo" src="assets/mission-video.webp" alt="تصوير فيديو توعوي عن البيئة" loading="lazy" decoding="async"></div><div class="mission-body"><h3>فيديو يصنع الوعي</h3><p>إنتاج فيديو إبداعي يساهم في نشر الوعي البيئي والتعريف بالمبادرة.</p><span class="mission-points">الطالب +100 · الكلية +50</span></div><span class="mission-arrow">↗</span><span class="mission-cta">أرسل الفيديو <b>←</b></span></article>
   </div></section>
 
-  <section class="awards-section reveal"><div class="section-heading dark-heading"><div><h2>أوسمة صُنّاع الأثر</h2><p>تكريم للإنجاز الفردي والتميز الجماعي بين الكليات.</p></div><span class="section-index">04</span></div><div class="badge-grid">
+  <section class="awards-section ch-reveal"><div class="section-heading dark-heading"><div><h2>أوسمة صُنّاع الأثر</h2><p>تكريم للإنجاز الفردي والتميز الجماعي بين الكليات.</p></div><span class="section-index">04</span></div><div class="badge-grid">
     <article class="award-card"><div class="badge-art maker-badge" aria-hidden="true"><img class="award-medal-image" src="assets/badge-maker.png" alt=""></div><div class="award-copy"><span class="award-status">وسام فردي</span><h3>وسام صانع أثر</h3><p>يُمنح لصاحب أعلى مجموع نقاط بين الطلاب عند نهاية الموسم، بشرط أن يكون قد جمع 300 نقطة على الأقل.</p><small>إذا لم يصل أي طالب إلى 300 نقطة، لا يُمنح الوسام.</small></div></article>
     <article class="award-card"><div class="badge-art champion-badge" aria-hidden="true"><img class="award-medal-image" src="assets/badge-college.png" alt=""></div><div class="award-copy"><span class="award-status">وسام جماعي</span><h3>وسام الكلية المتميزة</h3><p>يُمنح للكلية صاحبة أعلى مجموع نقاط معتمد عند نهاية الموسم.</p><small>الفوز للأعلى نقاطاً، دون حد أقصى ثابت للنقاط.</small></div></article>
   </div></section>
 
-  <section class="creators-section reveal"><div class="section-heading dark-heading"><div><h2>أبرز صُنّاع الأثر</h2><p>مساحة تُضيء أسماء الطلاب أصحاب المبادرات المعتمدة.</p></div><span class="section-index">05</span></div><div id="creators" class="creator-empty"><div class="creator-orbit"><span>✧</span><b>GB</b></div><div><strong>من سيكون أول صانع أثر؟</strong><p>بانتظار أول مساهمة طلابية معتمدة لنحتفي بأصحابها هنا.</p></div></div></section>
+  <section class="creators-section ch-reveal"><div class="section-heading dark-heading"><div><h2>أبرز صُنّاع الأثر</h2><p>مساحة تُضيء أسماء الطلاب أصحاب المبادرات المعتمدة.</p></div><span class="section-index">05</span></div><div id="creators" class="creator-empty"><div class="creator-orbit"><span>✧</span><b>GB</b></div><div><strong>من سيكون أول صانع أثر؟</strong><p>بانتظار أول مساهمة طلابية معتمدة لنحتفي بأصحابها هنا.</p></div></div></section>
 
-  <section class="impact-section reveal"><div class="impact-content"><h2>كل شجرة بنزرعها بتقربنا من جامعة أكثر خضرة</h2><p>أثرنا يكبر بمساهماتنا المعتمدة، خطوة بعد خطوة.</p><div class="impact-metrics"><div><strong class="counter" data-count="0">0</strong><small>إجمالي الأشجار المزروعة</small></div><div><strong class="counter" data-count="0">0</strong><small>إجمالي الطلاب المشاركين</small></div><div><strong class="counter" data-count="0">0</strong><small>إجمالي الكليات المشاركة</small></div></div></div></section>
+  <section class="impact-section ch-reveal"><div class="impact-content"><h2>كل شجرة بنزرعها بتقربنا من جامعة أكثر خضرة</h2><p>أثرنا يكبر بمساهماتنا المعتمدة، خطوة بعد خطوة.</p><div class="impact-metrics"><div><strong class="counter" data-ch-count="0">0</strong><small>إجمالي الأشجار المزروعة</small></div><div><strong class="counter" data-ch-count="0">0</strong><small>إجمالي الطلاب المشاركين</small></div><div><strong class="counter" data-ch-count="0">0</strong><small>إجمالي الكليات المشاركة</small></div></div></div></section>
   <p class="footnote">تعرض هذه الصفحة البيانات المعتمدة فقط. لا تُحتسب المساهمات المعلقة أو المرفوضة.</p>
 
 <div class="points-modal" id="points-modal" hidden>
@@ -95,5 +101,7 @@
   </section>
 </div>
 
-</main><footer><b>GREEN BAHRI</b><span>نزرع اليوم لأجل غدٍ أخضر</span></footer>
+</main>
+</div>
+<div id="site-footer"></div>
 </body></html>
