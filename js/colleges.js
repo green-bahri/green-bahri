@@ -1,52 +1,45 @@
-(() => {
+(async () => {
   'use strict';
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const fmt = value => Number(value || 0).toLocaleString('en-US');
   const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const source = window.GB || {};
+  const cfg = source.supabase || {};
   const approved = item => String(item?.status || '').toLowerCase() === 'approved' || String(item?.status || '').toLowerCase() === 'documented';
-  const collegeId = item => item.collegeId ?? item.college_id ?? item.college;
-  const contributionRows = Array.isArray(source.contributions) ? source.contributions.filter(approved) : [];
-  const treesSource = Array.isArray(source.trees) ? source.trees.filter(approved) : [];
-  const collegesSource = Array.isArray(source.colleges) ? source.colleges : [];
-  const missionSource = Array.isArray(source.missions) ? source.missions : (Array.isArray(source.tasks) ? source.tasks : []);
-  const studentsSource = Array.isArray(source.students) ? source.students : [];
+  const missionSource = [];
+  const studentsSource = [];
 
-  const isContributionMode = contributionRows.length > 0 || Array.isArray(source.contributions);
-  const getId = c => String(c.id ?? c.college_id ?? c.name);
+  // ===== قراءة الكليات والترتيب من قاعدة البيانات =====
+  let collegesSource = [], leaderboard = [], loadFailed = false;
+  try {
+    const [cols, lb] = await Promise.all([
+      source.rest('colleges?select=id,name,sort_order,student_count&is_active=eq.true&order=sort_order.asc'),
+      source.rest('college_leaderboard?select=college_id,name,points,trees_planted,wins,students')
+    ]);
+    collegesSource = cols || [];
+    leaderboard = lb || [];
+  } catch (error) {
+    console.warn('[colleges]', error);
+    loadFailed = true;
+  }
   const nameById = new Map(collegesSource.map(c => [String(c.id), c.name]));
-  const metrics = new Map();
-  collegesSource.forEach(c => metrics.set(getId(c), {college:c, points:0, trees:0, students:new Set(), contributions:0}));
+  const lbById = new Map(leaderboard.map(r => [String(r.college_id), r]));
 
-  const records = isContributionMode ? contributionRows : treesSource;
-  const seen = new Set();
-  records.forEach(record => {
-    const key = record.id != null ? String(record.id) : null;
-    if (key && seen.has(key)) return;
-    if (key) seen.add(key);
-    const id = String(collegeId(record) ?? '');
-    if (!metrics.has(id)) return;
-    const row = metrics.get(id);
-    const treeCount = Number(record.treesPlanted ?? record.trees_planted ?? (isContributionMode ? 0 : 1)) || 0;
-    row.trees += treeCount;
-    row.contributions += 1;
-    const people = Number(record.studentsParticipated ?? record.students_participated ?? 0) || 0;
-    row.studentsCount = (row.studentsCount || 0) + people;
-    if (record.studentId || record.student_id) row.students.add(String(record.studentId ?? record.student_id));
-    row.points += Number(record.points ?? record.score ?? 0) || 0;
+  const rows = collegesSource.map(c => {
+    const r = lbById.get(String(c.id)) || {};
+    const points = Number(r.points) || 0, trees = Number(r.trees_planted) || 0, studentsCount = Number(r.students) || 0;
+    return {college: c, points, trees, studentsCount, contributions: (points || trees || studentsCount) ? 1 : 0};
   });
-
-  const rows = [...metrics.values()].map(row => ({...row, studentsCount: Math.max(row.studentsCount || 0, row.students.size)}));
   rows.sort((a,b) => b.points-a.points || b.trees-a.trees || b.studentsCount-a.studentsCount || String(a.college.name).localeCompare(String(b.college.name),'ar'));
   const participating = rows.filter(r => r.contributions > 0);
   const totalTrees = rows.reduce((sum,r)=>sum+r.trees,0);
   const totalStudents = rows.reduce((sum,r)=>sum+r.studentsCount,0);
-  const maxMissionPoints = missionSource.reduce((max,m)=>Math.max(max,Number(m.points ?? m.maxPoints ?? m.max_points ?? 0)||0),0);
-  const maxPointTaskExists = missionSource.some(m => Number(m.points ?? m.maxPoints ?? m.max_points) === 50);
+  const maxMissionPoints = 0;
+  const maxPointTaskExists = false;
 
   const collegeStat = $('.stat-main .counter');
-  if (collegeStat) collegeStat.dataset.chCount = '16';
+  if (collegeStat) collegeStat.dataset.chCount = String(collegesSource.length);
   const studentStat = $$('.stats .counter')[1];
   if (studentStat) studentStat.dataset.chCount = fmt(totalStudents);
   const maxEl = $('#max-points');
@@ -54,7 +47,7 @@
   const caption = $('#points-caption');
   if (caption) caption.textContent = maxPointTaskExists ? 'أعلى قيمة معتمدة في إعدادات المهام' : 'لا توجد قيمة مؤكدة في إعدادات المهام';
   const status = $('#data-status');
-  if (status) status.textContent = collegesSource.length ? `تم تحميل ${fmt(collegesSource.length)} كلية من بيانات المشروع؛ الإحصائيات تعتمد على السجلات المعتمدة.` : 'لم يتم العثور على بيانات الكليات في هذه النسخة؛ لن نعرض أسماء أو نتائج افتراضية.';
+  if (status) status.textContent = loadFailed ? 'تعذّر تحميل بيانات الكليات حالياً. تحقق من الاتصال وأعد تحميل الصفحة.' : `تم تحميل ${fmt(collegesSource.length)} كلية من قاعدة البيانات؛ النقاط تعتمد على المساهمات المعتمدة فقط.`;
 
   const missionAliases = {plant:['plant','planting','ازرع ووثق'],water:['water','channel','stream','مجرى'],camera:['camera','photo','photography','عدسة'],video:['video','awareness','فيديو']};
   const missionKey = m => String(m.id ?? m.slug ?? m.key ?? m.title ?? m.name ?? '').toLowerCase();
@@ -158,11 +151,159 @@
   if (heroPointsTrigger) heroPointsTrigger.addEventListener('click', openPoints);
   $$('[data-close-points]').forEach(el => el.addEventListener('click', closePoints));
 
+  // ===== إرسال المشاركات إلى قاعدة البيانات (كلها بحالة pending بانتظار الإدارة) =====
+  const uuid = () => crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c === 'x' ? r : (r&3|8)).toString(16); });
+  const authHeaders = {apikey: cfg.key || '', Authorization: 'Bearer ' + (cfg.key || '')};
+  const JSON_HEADERS = {'Content-Type': 'application/json', Prefer: 'return=minimal'};
+  async function call(path, options) {
+    if (!cfg.url || !cfg.key) throw new Error('إعدادات قاعدة البيانات غير مكتملة.');
+    const res = await fetch(cfg.url + '/rest/v1/' + path, {...options, headers: {...authHeaders, ...((options && options.headers) || {})}});
+    if (!res.ok) {
+      let detail = '';
+      try { detail = (await res.json()).message || ''; } catch (_) {}
+      throw new Error(detail || 'تعذّر الاتصال بقاعدة البيانات (' + res.status + ').');
+    }
+    const text = res.status === 204 ? '' : await res.text();
+    return text ? JSON.parse(text) : null;
+  }
+  const insertRow = (table, row) => call(table, {method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(row)});
+
+  const compressImage = file => new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1800 / Math.max(img.width, img.height));
+      const w = Math.round(img.width * k), h = Math.round(img.height * k);
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      cv.toBlob(blob => { URL.revokeObjectURL(url); blob ? resolve({blob, width: w, height: h}) : reject(new Error('تعذّرت معالجة الصورة.')); }, 'image/jpeg', 0.86);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('أحد الملفات ليس صورة صالحة.')); };
+    img.src = url;
+  });
+  async function uploadPhoto(file) {
+    const image = await compressImage(file);
+    const path = 'pending/' + uuid() + '.jpg';
+    const res = await fetch(cfg.url + '/storage/v1/object/gallery-photos/' + path.split('/').map(encodeURIComponent).join('/'), {
+      method: 'POST', headers: {...authHeaders, 'Content-Type': 'image/jpeg', 'x-upsert': 'false'}, body: image.blob
+    });
+    if (!res.ok) {
+      let detail = '';
+      try { detail = (await res.json()).message || ''; } catch (_) {}
+      throw new Error(detail || 'تعذّر رفع الصورة.');
+    }
+    return {path, width: image.width, height: image.height};
+  }
+  async function savePhotoRow(file, ctx, category) {
+    const up = await uploadPhoto(file), id = uuid();
+    await insertRow('gallery_photos', {
+      id, storage_path: up.path, title: ctx.title, alt_text: ctx.title, category,
+      photographer_name: null, college_id: ctx.collegeId, participant_id: ctx.participantId,
+      source: 'submission', status: 'pending', consent_confirmed: true,
+      width: up.width, height: up.height, taken_on: ctx.date || null, description: ctx.description || null
+    });
+    return {id, path: up.path};
+  }
+  async function ensureParticipant(name, collegeId, phone) {
+    try {
+      const r = await call('rpc/upsert_participant', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({p_name: name, p_college: collegeId, p_phone: phone, p_student_no: null, p_public_ok: false})});
+      const first = Array.isArray(r) ? r[0] : r;
+      const id = typeof first === 'string' ? first : (first && (first.id || first.participant_id));
+      if (typeof id === 'string' && /^[0-9a-f-]{36}$/i.test(id)) return id;
+    } catch (_) { /* نرجع للإدراج المباشر */ }
+    const id = uuid();
+    await insertRow('participants', {id, full_name: name, college_id: collegeId, phone, public_name_ok: false});
+    return id;
+  }
+  async function openCompetition(series) {
+    const list = await call('competitions?select=id,title,status,starts_at,ends_at&series=eq.' + series + '&is_published=eq.true&order=sort_order.asc,created_at.desc&limit=20');
+    const now = Date.now();
+    return (list || []).find(c => !['draft','hidden','closed','ended','finished'].includes(String(c.status).toLowerCase())
+      && (!c.starts_at || new Date(c.starts_at).getTime() <= now) && (!c.ends_at || new Date(c.ends_at).getTime() >= now)) || null;
+  }
+  const submitContribution = async payload => {
+    const type = payload.get('mission_type');
+    const name = String(payload.get('student_name') || '').trim();
+    const phone = String(payload.get('phone') || '').trim();
+    const collegeName = String(payload.get('college') || '').trim();
+    const college = collegesSource.find(c => String(c.name).trim() === collegeName);
+    if (!college) throw new Error('اختر اسم الكلية من القائمة المقترحة.');
+    if (name.length < 2) throw new Error('اكتب اسمك بصورة صحيحة.');
+    const date = payload.get('activity_date') || null;
+    const location = String(payload.get('location') || '').trim();
+    const team = String(payload.get('team_members') || '').trim();
+    const baseDesc = String(payload.get('description') || '').trim();
+    const files = payload.getAll('evidence').filter(f => f && f.size && /^image\//.test(f.type)).slice(0, 5);
+    const needImages = type === 'video' ? 0 : (type === 'water' ? 2 : 1);
+    if (files.length < needImages) throw new Error(type === 'water' ? 'أرفق صورتين: «قبل» ثم «بعد» (صور فقط).' : 'أرفق صورة واحدة على الأقل (صور فقط).');
+
+    if (type === 'video') {
+      const videoUrl = String(payload.get('video_url') || '').trim();
+      if (!/^https?:\/\//i.test(videoUrl)) throw new Error('الصق رابط الفيديو (يبدأ بـ https://).');
+      const contest = await openCompetition('video');
+      if (!contest) throw new Error('لا توجد جولة فيديو مفتوحة حالياً.');
+      const participantId = await ensureParticipant(name, college.id, phone);
+      await insertRow('competition_entries', {
+        competition_id: contest.id, participant_id: participantId, college_id: college.id,
+        title: String(payload.get('video_title') || '').trim() || null,
+        description: [baseDesc, team && ('الفريق: ' + team)].filter(Boolean).join(' — ') || null,
+        photo_id: null, status: 'pending', media_url: videoUrl
+      });
+      return;
+    }
+
+    const participantId = await ensureParticipant(name, college.id, phone);
+    const ctx = {collegeId: college.id, participantId, date, description: baseDesc};
+
+    if (type === 'plant') {
+      ctx.title = 'ازرع ووثّق';
+      const photos = [];
+      for (const f of files) photos.push(await savePhotoRow(f, ctx, 'مساهمات الطلاب'));
+      const count = Number(payload.get('trees_count')) || 1;
+      await insertRow('planting_submissions', {
+        id: uuid(), participant_id: participantId, college_id: college.id, planted_on: date,
+        photo_id: photos[0].id, status: 'pending',
+        admin_note: ['عدد الأشجار: ' + count, location && ('الموقع: ' + location), team && ('الفريق: ' + team), baseDesc].filter(Boolean).join(' | ')
+      });
+      return;
+    }
+
+    if (type === 'camera') {
+      ctx.title = location ? 'عدسة — ' + location : 'عدسة Green Bahri';
+      const contest = await openCompetition('lens');
+      const photos = [];
+      for (const f of files) photos.push(await savePhotoRow(f, ctx, contest ? 'مسابقة التصوير' : 'مساهمات الطلاب'));
+      if (contest) {
+        await insertRow('competition_entries', {
+          competition_id: contest.id, participant_id: participantId, college_id: college.id,
+          title: ctx.title, description: baseDesc || null, photo_id: photos[0].id, status: 'pending',
+          media_url: cfg.url + '/storage/v1/object/public/gallery-photos/' + photos[0].path.split('/').map(encodeURIComponent).join('/')
+        });
+      }
+      return;
+    }
+
+    if (type === 'water') {
+      ctx.title = 'إحياء مجرى المياه';
+      const before = await savePhotoRow(files[0], ctx, 'إحياء المجرى');
+      const after = await savePhotoRow(files[files.length - 1], ctx, 'إحياء المجرى');
+      await insertRow('service_submissions', {
+        id: uuid(), participant_id: participantId, college_id: college.id, service_type: 'water',
+        place_text: location || null, done_on: date,
+        before_photo_id: before.id, after_photo_id: after.id,
+        notes: [String(payload.get('work_details') || '').trim(), team && ('الفريق: ' + team), baseDesc].filter(Boolean).join(' | ') || null,
+        status: 'pending'
+      });
+      return;
+    }
+    throw new Error('نوع المهمة غير معروف.');
+  };
+
   const missionDetails = {
     plant: {title:'ازرع ووثّق', intro:'سجّل عدد الأشجار التي زرعتها وأرفق صور التوثيق.', fields:'<label>عدد الأشجار المزروعة<input name="trees_count" type="number" min="1" step="1" required placeholder="مثلاً: 3"></label><label>موقع الزراعة<input name="location" required placeholder="الموقع داخل الجامعة"></label><label>تاريخ الزراعة<input name="activity_date" type="date" required></label>'},
-    water: {title:'إحياء مجرى المياه القديم', intro:'قدّم تفاصيل مشروع الإحياء وحدد أعضاء الفريق المشاركين.', fields:'<label>موقع العمل<input name="location" required placeholder="حدد موقع مجرى المياه"></label><label>تاريخ التنفيذ<input name="activity_date" type="date" required></label><label>طبيعة الأعمال المنفذة<textarea name="work_details" rows="3" required placeholder="تنظيف، إزالة مخلفات، إصلاح..."></textarea></label>'},
+    water: {title:'إحياء مجرى المياه القديم', intro:'أرفق صورة «قبل» أولاً ثم صورة «بعد» (بهذا الترتيب)، وحدد أعضاء الفريق المشاركين.', fields:'<label>موقع العمل<input name="location" required placeholder="حدد موقع مجرى المياه"></label><label>تاريخ التنفيذ<input name="activity_date" type="date" required></label><label>طبيعة الأعمال المنفذة<textarea name="work_details" rows="3" required placeholder="تنظيف، إزالة مخلفات، إصلاح..."></textarea></label>'},
     camera: {title:'عدسة Green Bahri', intro:'أرسل صورك البيئية الأصلية مع وصف مكان وتاريخ التصوير.', fields:'<label>عدد الصور المرفقة<input name="photo_count" type="number" min="1" required placeholder="عدد الصور"></label><label>مكان التصوير<input name="location" required placeholder="أين التقطت الصور؟"></label><label>تاريخ التصوير<input name="activity_date" type="date" required></label>'},
-    video: {title:'فيديو يصنع الوعي', intro:'قدّم الفيديو التوعوي وبياناته، وأرفق ملف الفيديو أو رابط المشاهدة.', fields:'<label>عنوان الفيديو<input name="video_title" required placeholder="عنوان العمل"></label><label>رابط الفيديو (إن وجد)<input name="video_url" type="url" placeholder="https://..."></label><label>تاريخ الإنتاج<input name="activity_date" type="date" required></label>'}
+    video: {title:'فيديو يصنع الوعي', intro:'ارفع الفيديو على يوتيوب أو درايف (بصلاحية المشاهدة) وضع الرابط هنا.', fields:'<label>عنوان الفيديو<input name="video_title" required placeholder="عنوان العمل"></label><label>رابط الفيديو<input name="video_url" type="url" required placeholder="https://..."></label><label>تاريخ الإنتاج<input name="activity_date" type="date" required></label>'}
   };
   const modal = $('#submission-modal');
   const form = $('#mission-submission-form');
@@ -185,10 +326,12 @@
     $('#submission-intro').textContent=detail.intro;
     $('#form-mission-type').value=key;
     extraFields.innerHTML=detail.fields;
-    notice.textContent = typeof source.submitContribution === 'function'
+    const evidenceInput=form.querySelector('input[name="evidence"]');
+    if(evidenceInput){ evidenceInput.required = key !== 'video'; evidenceInput.closest('label').hidden = key === 'video'; }
+    notice.textContent = typeof submitContribution === 'function'
       ? 'بعد الإرسال ستصل المشاركة إلى الإدارة للمراجعة والاعتماد.'
       : 'النموذج جاهز لاستقبال البيانات، لكن إرسالها للإدارة يحتاج ربط قاعدة بيانات المشروع أولاً.';
-    notice.classList.toggle('is-connected',typeof source.submitContribution === 'function');
+    notice.classList.toggle('is-connected',typeof submitContribution === 'function');
     modal.hidden=false;
     document.body.classList.add('modal-open');
     const first=form.querySelector('input[name="student_name"]');
@@ -211,7 +354,7 @@
     form.addEventListener('submit',async event=>{
       event.preventDefault();
       if(!form.reportValidity()) return;
-      if(typeof source.submitContribution !== 'function'){
+      if(typeof submitContribution !== 'function'){
         notice.textContent='لم تُرسل المشاركة بعد: هذه النسخة لا تحتوي على إعداد اتصال بقاعدة البيانات أو نقطة استقبال الإدارة. أضيفي إعداد الإرسال في المشروع لتمكين الاستلام الفعلي.';
         notice.classList.add('is-warning');
         return;
@@ -223,7 +366,7 @@
         const payload=new FormData(form);
         payload.set('mission_type',activeMission);
         payload.set('status','pending');
-        await source.submitContribution(payload);
+        await submitContribution(payload);
         notice.textContent='تم إرسال المشاركة بنجاح إلى الإدارة، وهي الآن بانتظار المراجعة والاعتماد.';
         notice.classList.add('is-connected');
         form.reset();
