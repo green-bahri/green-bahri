@@ -378,8 +378,9 @@
         notice.classList.add('is-connected');
         form.reset();
         extraFields.innerHTML='';
-      }catch(error){
-        notice.textContent='تعذّر إرسال المشاركة حالياً. راجع الاتصال وحاول مرة أخرى.';
+            }catch(error){
+        console.error('[Green Bahri Submission Error]', error);
+        notice.textContent = 'فشل الإرسال: ' + (error.message || 'خطأ غير معروف');
         notice.classList.add('is-warning');
       }finally{
         submitButton.disabled=false;
