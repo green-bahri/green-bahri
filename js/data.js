@@ -11,7 +11,7 @@ window.GB = {
   whatsapp: "249115937058",
   whatsappLabel: "0115937058",
 
-  /* النباتات المعتمدة (19 نبات). img = صورة من assets/species/ */
+  /* النباتات المعتمدة (18 نبات). img = صورة من assets/species/ */
   species: [
     { id: "poinciana", kind: "shade", name: "البونسيانا", img: "poinciana" },
     { id: "neem", kind: "shade", name: "النيم السعودي", img: "neem" },
@@ -46,26 +46,6 @@ window.GB = {
      { title: "حديقة الزقوم", before: "assets/before1.jpg", after: "assets/after1.jpg" } */
   compare: [],
 
-  /* colleges و trees أدناه بيانات تجريبية للاحتياط فقط (صفحة مساهمة الكليات لو انقطعت القاعدة). الموقع كله يقرأ من الداتابيز. */
-  colleges: [
-    { id: "eng", name: "كلية الهندسة" },
-    { id: "agri", name: "كلية الزراعة" },
-    { id: "edu", name: "كلية التربية" },
-    { id: "sci", name: "كلية العلوم" },
-    { id: "eco", name: "كلية الاقتصاد" },
-    { id: "arts", name: "كلية الآداب" },
-  ],
-  /* status: "planted" مزروعة | "documented" موثقة */
-  trees: [
-    { id: "T-001", name: "النيم السعودي", area: "library", college: "agri", date: "2026-10-12", status: "documented" },
-    { id: "T-002", name: "البونسيانا", area: "zaqqum", college: "agri", date: "2026-10-12", status: "documented" },
-    { id: "T-003", name: "خف الجمل", area: "eng-labs", college: "eng", date: "2026-10-19", status: "documented" },
-    { id: "T-004", name: "الجهنمية", area: "g10", college: "sci", date: "2026-10-26", status: "planted" },
-    { id: "T-005", name: "الياسمين", area: "hurriya", college: "edu", date: "2026-11-02", status: "planted" },
-    { id: "T-006", name: "فاينسيس بينجامين", area: "central-lib", college: "arts", date: "2026-11-02", status: "planted" },
-    { id: "T-007", name: "الهيبسكوس", area: "library", college: "eco", date: "2026-11-09", status: "documented" },
-    { id: "T-008", name: "الورد البلدي", area: "zaqqum", college: "eng", date: "2026-11-16", status: "planted" },
-  ],
 };
 
 /* قراءة REST عامة (anon) من مشروع الدوري. ترجع مصفوفة أو ترمي خطأ. */
