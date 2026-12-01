@@ -9,12 +9,28 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/map.css?v=1">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <!-- أنماط تطبيق الخريطة -->
+  <link rel="stylesheet" href="css/map-css/Base.css">
+  <link rel="stylesheet" href="css/map-css/skeleton_loader.css">
+  <link rel="stylesheet" href="css/map-css/components/buttons.css">
+  <link rel="stylesheet" href="css/map-css/components/gps-arrow.css">
+  <link rel="stylesheet" href="css/map-css/components/search.css">
+  <link rel="stylesheet" href="css/map-css/components/share-button.css">
+  <link rel="stylesheet" href="css/map-css/components/temp-marker.css">
+  <link rel="stylesheet" href="css/map-css/components/bottom-sheet.css">
+  <link rel="stylesheet" href="css/map-css/components/zoom-buttons.css">
+
+  <!-- أنماط الدمج -->
+  <link rel="stylesheet" href="css/map-css/integration.css">
+<link rel="stylesheet" href="css/map-css/theme/theme-controls.css">
+<link rel="stylesheet" href="css/map-css/theme/theme-badges.css">
+<link rel="stylesheet" href="css/map-css/theme/theme-sheet.css">
 
   <script src="js/main.js" defer></script>
 </head>
@@ -25,6 +41,7 @@
     <section id="map-page" class="page">
       <div id="map" role="application" aria-label="خريطة مناطق أشجار جامعة بحري"></div>
 
+      <!-- شاشة التحميل الهيكلية -->
       <div id="skeleton-loader" class="skeleton-loader" role="status" aria-live="polite" aria-label="جارٍ التحميل">
         <div class="loader-content">
           <p class="loader-text">خريطة <em style="font-style:normal;color:#17a243">تشجير</em> الجامعة</p>

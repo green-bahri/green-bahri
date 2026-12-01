@@ -7,7 +7,7 @@
   const source = window.GB || {};
   const cfg = source.supabase || {};
   const approved = item => String(item?.status || '').toLowerCase() === 'approved' || String(item?.status || '').toLowerCase() === 'documented';
-  const missionSource = [];
+  let missionSource = [];
   const studentsSource = [];
 
   // ===== قراءة الكليات والترتيب من قاعدة البيانات =====
@@ -23,6 +23,16 @@
     console.warn('[colleges]', error);
     loadFailed = true;
   }
+  try {
+    const rules = await source.rest('point_rules?select=action_type,points,is_active&is_active=eq.true');
+    const pts = a => Number((rules.find(r => r.action_type === a) || {}).points);
+    missionSource = [
+      {key: 'plant', points: pts('tree_planted')},
+      {key: 'water', points: pts('water_service')},
+      {key: 'camera', points: pts('competition_win')},
+      {key: 'video', points: pts('competition_win')}
+    ].filter(m => m.points > 0);
+  } catch (error) { console.warn('[point_rules]', error); }
   const nameById = new Map(collegesSource.map(c => [String(c.id), c.name]));
   const lbById = new Map(leaderboard.map(r => [String(r.college_id), r]));
 
@@ -35,7 +45,7 @@
   const participating = rows.filter(r => r.contributions > 0);
   const totalTrees = rows.reduce((sum,r)=>sum+r.trees,0);
   const totalStudents = rows.reduce((sum,r)=>sum+r.studentsCount,0);
-  const maxMissionPoints = 0;
+  const maxMissionPoints = missionSource.reduce((max,m)=>Math.max(max,Number(m.points)||0),0);
   const maxPointTaskExists = false;
 
   const collegeStat = $('.stat-main .counter');
@@ -43,9 +53,9 @@
   const studentStat = $$('.stats .counter')[1];
   if (studentStat) studentStat.dataset.chCount = fmt(totalStudents);
   const maxEl = $('#max-points');
-  if (maxEl) maxEl.textContent = maxPointTaskExists ? fmt(50) : (maxMissionPoints ? fmt(maxMissionPoints) : '—');
+  if (maxEl) maxEl.textContent = maxMissionPoints ? fmt(maxMissionPoints) : '—';
   const caption = $('#points-caption');
-  if (caption) caption.textContent = maxPointTaskExists ? 'أعلى قيمة معتمدة في إعدادات المهام' : 'لا توجد قيمة مؤكدة في إعدادات المهام';
+  if (caption) caption.textContent = maxMissionPoints ? 'أعلى قيمة معتمدة في قواعد النقاط' : 'لا توجد قيمة مؤكدة في إعدادات المهام';
   const status = $('#data-status');
   if (status) status.textContent = loadFailed ? 'تعذّر تحميل بيانات الكليات حالياً. تحقق من الاتصال وأعد تحميل الصفحة.' : `تم تحميل ${fmt(collegesSource.length)} كلية من قاعدة البيانات؛ النقاط تعتمد على المساهمات المعتمدة فقط.`;
 
@@ -204,22 +214,17 @@
     return {id, path: up.path};
   }
   async function ensureParticipant(name, collegeId, phone) {
-    try {
-      const r = await call('rpc/upsert_participant', {method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({p_name: name, p_college: collegeId, p_phone: phone, p_student_no: null, p_public_ok: false})});
-      const first = Array.isArray(r) ? r[0] : r;
-      const id = typeof first === 'string' ? first : (first && (first.id || first.participant_id));
-      if (typeof id === 'string' && /^[0-9a-f-]{36}$/i.test(id)) return id;
-    } catch (_) { /* نرجع للإدراج المباشر */ }
-    const id = uuid();
-    await insertRow('participants', {id, full_name: name, college_id: collegeId, phone, public_name_ok: false});
+    const id = await call('rpc/upsert_participant', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({p_name: name, p_college: collegeId, p_phone: phone, p_student_no: null, p_public_ok: false})});
+    if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id)) throw new Error('تعذّر تسجيل بياناتك. حاول مرة أخرى.');
     return id;
   }
   async function openCompetition(series) {
     const list = await call('competitions?select=id,title,status,starts_at,ends_at&series=eq.' + series + '&is_published=eq.true&order=sort_order.asc,created_at.desc&limit=20');
     const now = Date.now();
-    return (list || []).find(c => !['draft','hidden','closed','ended','finished'].includes(String(c.status).toLowerCase())
-      && (!c.starts_at || new Date(c.starts_at).getTime() <= now) && (!c.ends_at || new Date(c.ends_at).getTime() >= now)) || null;
+    const open = (list || []).filter(c => !['draft','hidden','closed','ended','finished'].includes(String(c.status).toLowerCase())
+      && (!c.starts_at || new Date(c.starts_at).getTime() <= now) && (!c.ends_at || new Date(c.ends_at).getTime() >= now));
+    return open.find(c => c.starts_at || c.ends_at) || open[0] || null;
   }
   const submitContribution = async payload => {
     const type = payload.get('mission_type');
@@ -259,12 +264,14 @@
       ctx.title = 'ازرع ووثّق';
       const photos = [];
       for (const f of files) photos.push(await savePhotoRow(f, ctx, 'مساهمات الطلاب'));
-      const count = Number(payload.get('trees_count')) || 1;
-      await insertRow('planting_submissions', {
+      const count = Math.floor(Number(payload.get('trees_count')) || 1);
+      if (count < 1 || count > 30) throw new Error('عدد الأشجار يجب أن يكون بين 1 و30 في كل مشاركة.');
+      const note = [location && ('الموقع: ' + location), team && ('الفريق: ' + team), baseDesc].filter(Boolean).join(' | ') || null;
+      await insertRow('planting_submissions', Array.from({length: count}, (_, i) => ({
         id: uuid(), participant_id: participantId, college_id: college.id, planted_on: date,
         photo_id: photos[0].id, status: 'pending',
-        admin_note: ['عدد الأشجار: ' + count, location && ('الموقع: ' + location), team && ('الفريق: ' + team), baseDesc].filter(Boolean).join(' | ')
-      });
+        admin_note: 'شجرة ' + (i + 1) + ' من ' + count + (note ? ' | ' + note : '')
+      })));
       return;
     }
 

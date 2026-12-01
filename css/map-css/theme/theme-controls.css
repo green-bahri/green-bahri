@@ -1,0 +1,356 @@
+/* =========================================================
+   theme-controls.css — هوية "أشجار بحري" + عناصر التحكم العائمة (Glassmorphism)
+   ترتيب التحميل: بعد integration.css (يعتمد على الترتيب لا على !important)
+   ========================================================= */
+
+/* ─── 1) الرموز (Design Tokens) ───────────────────────────── */
+:root {
+  --color-primary: #245c45;
+  --color-dark:    #173f30;
+  --color-natural: #a4c3a2;
+  --color-bg-green:#e8f1e9;
+  --color-cream:   #f8f6f0;
+  --color-text:    #26352d;
+
+  /* زجاج */
+  --glass-bg:        rgba(255, 255, 255, 0.78);
+  --glass-bg-strong: rgba(255, 255, 255, 0.92);
+  --glass-border:    rgba(255, 255, 255, 0.7);
+  --glass-blur:      blur(14px) saturate(1.35);
+
+  /* ظلال بدرجة خضراء داكنة بدل الأسود (أنعم وأكثر طبيعية) */
+  --shadow-soft:  0 4px 12px rgba(23, 63, 48, 0.10), 0 1px 3px rgba(23, 63, 48, 0.08);
+  --shadow-lift:  0 10px 28px rgba(23, 63, 48, 0.18), 0 2px 6px rgba(23, 63, 48, 0.08);
+  --shadow-press: 0 1px 3px rgba(23, 63, 48, 0.18);
+  --highlight:    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  /* حركة */
+  --ease-out:    cubic-bezier(0.22, 0.8, 0.3, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* ربط متغيرات الخريطة القديمة بالهوية الجديدة (تنعكس على كل الملفات القديمة) */
+  --c-accent:       var(--color-primary);
+  --c-accent-dark:  var(--color-dark);
+  --c-accent-light: var(--color-natural);
+  --c-text:         var(--color-text);
+  --c-text-muted:   #6b7d72;
+  --c-border:       rgba(36, 92, 69, 0.10);
+  --btn-size:       46px;
+}
+
+@media (max-width: 640px) {
+  :root { --btn-size: 44px; }
+  /* integration.css يصغّر هذين الزرّين فقط إلى 40px؛ نوحّد الأحجام */
+  :is(#map-page, body) :is(.layer-btn, .base-layer-btn) {
+    width: var(--btn-size);
+    height: var(--btn-size);
+  }
+}
+
+/* ─── 2) الأزرار الدائرية العائمة ─────────────────────────── */
+:is(#map-page, body) :is(.gps-btn, .layer-btn, .center-btn, .base-layer-btn, .more-btn) {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft), var(--highlight);
+  color: var(--color-primary);
+  /* integration.css يستبدل transition بـ opacity فقط، فنعيد تعريفها كاملة */
+  transition: transform 0.18s var(--ease-out), box-shadow 0.18s ease,
+              background-color 0.18s ease, opacity 0.2s ease;
+}
+
+:is(#map-page, body) :is(.gps-btn, .layer-btn, .center-btn, .base-layer-btn, .more-btn) svg {
+  fill: var(--color-primary);
+  transition: fill 0.15s ease;
+}
+
+@media (hover: hover) {
+  :is(#map-page, body) :is(.gps-btn, .layer-btn, .center-btn, .base-layer-btn, .more-btn):hover {
+    transform: translateY(-1px) scale(1.06);
+    box-shadow: var(--shadow-lift), var(--highlight);
+  }
+}
+
+/* الضغط: يتحوّل الزر إلى الأخضر الداكن مع أيقونة بيضاء */
+:is(#map-page, body) :is(.gps-btn, .layer-btn, .center-btn, .base-layer-btn, .more-btn):active {
+  transform: scale(0.92);
+  background: linear-gradient(145deg, #2f7a5b, var(--color-primary));
+  box-shadow: var(--shadow-press);
+  transition-duration: 0.08s;
+}
+:is(#map-page, body) :is(.gps-btn, .layer-btn, .center-btn, .base-layer-btn, .more-btn):active svg {
+  fill: #fff;
+}
+
+:is(#map-page, body) :is(.gps-btn, .layer-btn, .center-btn, .base-layer-btn, .more-btn):focus-visible {
+  outline: 3px solid rgba(36, 92, 69, 0.35);
+  outline-offset: 2px;
+}
+
+/* الحالات النشطة (فلتر مفعّل، قمر صناعي، تتبع GPS) */
+:is(#map-page, body) :is(.layer-btn.active, .base-layer-btn.satellite-active,
+                          .base-layer-btn.sentinel-active, .gps-btn.is-tracking) {
+  background: linear-gradient(145deg, #2f7a5b, var(--color-primary));
+  box-shadow: 0 0 0 3px rgba(164, 195, 162, 0.6), var(--shadow-soft);
+}
+:is(#map-page, body) :is(.layer-btn.active, .base-layer-btn.satellite-active,
+                          .base-layer-btn.sentinel-active, .gps-btn.is-tracking) svg {
+  fill: #fff;
+}
+/* Sentinel-2 يأخذ حلقة مختلفة قليلاً ليتميّز عن Esri */
+:is(#map-page, body) .base-layer-btn.sentinel-active {
+  box-shadow: 0 0 0 3px rgba(23, 63, 48, 0.35), var(--shadow-soft);
+}
+:is(#map-page, body) .gps-btn.is-tracking {
+  animation: gpsPulse 2s ease-out infinite;
+}
+@keyframes gpsPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(36, 92, 69, 0.45), var(--shadow-soft); }
+  70%  { box-shadow: 0 0 0 14px rgba(36, 92, 69, 0), var(--shadow-soft); }
+  100% { box-shadow: 0 0 0 0 rgba(36, 92, 69, 0), var(--shadow-soft); }
+}
+
+/* ترتيب الأزرار السفلية: integration.css لا يعرف زر "المزيد" (.more-btn) فكان يتراكب مع GPS.
+   نبني عمودًا واحدًا بخطوة ثابتة 3.5rem: المزيد ← GPS ← المركز ← التكبير */
+:is(#map-page, body) .more-btn {
+  bottom: calc(var(--gap, 0.75rem) + var(--safe-bottom, 0px));
+  inset-inline-start: 1rem;
+  inset-inline-end: auto;
+  top: auto;
+}
+:is(#map-page, body) .gps-btn    { bottom: calc(var(--gap, 0.75rem) + var(--safe-bottom, 0px) + 3.5rem); }
+:is(#map-page, body) .center-btn { bottom: calc(var(--gap, 0.75rem) + var(--safe-bottom, 0px) + 7rem); }
+:is(#map-page, body) .zoom-container { bottom: calc(var(--gap, 0.75rem) + var(--safe-bottom, 0px) + 10.5rem); }
+
+/* طبقات العناصر: integration.css يعطي الجميع z-index:1000 فيرسم زر الطبقات والتكبير فوق
+   قائمة البحث والفلاتر. نرتّبها: أزرار < قائمة الفلاتر < البحث < نتائج البحث */
+:is(#map-page, body) .menu-btn { z-index: var(--z-menu, 1006); }
+:is(#map-page, body) .search-container { z-index: var(--z-search, 1010); }
+
+/* ─── 3) أزرار التكبير (شكل كبسولة عمودية) ────────────────── */
+:is(#map-page, body) .zoom-container {
+  width: var(--btn-size);
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft), var(--highlight);
+}
+.zoom-btn {
+  height: calc(var(--btn-size) - 2px);
+  transition: background-color 0.18s ease;
+}
+.zoom-btn svg {
+  fill: var(--color-primary);
+  transition: fill 0.15s ease, transform 0.15s ease;
+}
+@media (hover: hover) {
+  .zoom-btn:hover { background: rgba(164, 195, 162, 0.25); }
+}
+.zoom-btn:active {
+  background: rgba(36, 92, 69, 0.14);
+}
+.zoom-btn:active svg {
+  fill: var(--color-dark);
+  transform: scale(0.88);
+}
+.zoom-btn:focus-visible {
+  outline: 2px solid rgba(36, 92, 69, 0.4);
+  outline-offset: -3px;
+}
+.zoom-divider {
+  background: rgba(36, 92, 69, 0.14);
+  margin: 0 11px;
+}
+
+/* ─── 4) شريط البحث (كبسولة) ──────────────────────────────── */
+:is(#map-page, body) .search-container {
+  height: 48px;
+  width: 210px;
+  gap: 10px;
+  padding: 0 16px;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft), var(--highlight);
+  font-family: var(--font, "Thmanyah", "Tajawal", system-ui, sans-serif);
+  transition: width 0.3s var(--ease-spring), box-shadow 0.2s ease,
+              border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+/* عند التركيز: يتمدّد (على الجوال يملأ العرض تقريباً) */
+:is(#map-page, body) .search-container:focus-within {
+  width: min(calc(100vw - 1.5rem), 360px);
+  background: #fff;
+  border-color: rgba(36, 92, 69, 0.35);
+  box-shadow: 0 0 0 4px rgba(36, 92, 69, 0.12), var(--shadow-lift);
+}
+@media (min-width: 768px) {
+  :is(#map-page, body) .search-container { width: 340px; }
+  :is(#map-page, body) .search-container:focus-within { width: 400px; }
+}
+
+.search-icon svg {
+  fill: rgba(38, 53, 45, 0.5);
+}
+.search-container:focus-within .search-icon svg {
+  fill: var(--color-primary);
+}
+.search-input {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+.search-input::placeholder {
+  color: rgba(38, 53, 45, 0.45);
+  font-weight: 400;
+}
+.search-clear {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 24px;
+  font-size: 14px;
+  color: rgba(38, 53, 45, 0.5);
+  background: rgba(36, 92, 69, 0.08);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.search-clear:hover,
+.search-clear:active {
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.search-dropdown {
+  top: calc(100% + 10px);
+  padding: 6px;
+  max-height: min(50vh, 360px);
+  background: #fff; /* معتم تماماً كي لا تظهر القوائم الخلفية من خلاله */
+  border: 1px solid rgba(36, 92, 69, 0.08);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lift);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-natural) transparent;
+  transform-origin: top center;
+  animation: dropIn 0.2s var(--ease-out);
+}
+.search-item {
+  min-height: 46px;
+  padding: 0 14px;
+  border-bottom: none;
+  border-radius: 14px;
+  color: var(--color-text);
+  transition: background-color 0.15s ease;
+}
+@media (hover: hover) {
+  .search-item:hover { background: rgba(164, 195, 162, 0.22); }
+}
+.search-item:active { background: rgba(164, 195, 162, 0.38); }
+.search-item mark {
+  background: rgba(164, 195, 162, 0.5);
+  color: var(--color-dark);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ─── 5) قائمة الفلاتر (menu-btn) ─────────────────────────── */
+/* ملاحظة: لا نضبط display هنا — الـ JS يبدّلها بين block و none */
+:is(#map-page, body) .menu-btn {
+  min-width: 190px;
+  padding: 14px 16px 10px;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lift);
+  color: var(--color-text);
+  font-family: var(--font, "Thmanyah", "Tajawal", system-ui, sans-serif);
+  transform-origin: top right;
+  animation: menuPop 0.22s var(--ease-out);
+}
+.menu-btn label {
+  margin: 2px -8px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.menu-btn label:hover {
+  background: rgba(164, 195, 162, 0.22);
+  color: var(--color-dark);
+}
+.menu-btn input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+/* عناوين المجموعات تُكتب inline من الـ JS (لون #666) فنحتاج !important هنا فقط */
+.menu-btn > div:not(label) {
+  margin-top: 10px !important;
+  padding-bottom: 4px;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+  color: var(--color-primary) !important;
+  border-bottom: 1px solid rgba(36, 92, 69, 0.1);
+}
+.menu-btn > div:first-child { margin-top: 0 !important; }
+@keyframes menuPop {
+  from { opacity: 0; transform: scale(0.94) translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-dropdown, .menu-btn, .gps-btn.is-tracking { animation: none !important; }
+  :is(#map-page, body) :is(.gps-btn, .layer-btn, .center-btn, .base-layer-btn, .more-btn),
+  .search-container { transition-duration: 0.01ms !important; }
+}
+
+
+/* ─── 6) مؤشر «غير متصل»: أسفل اليسار بنفس هوية الأزرار العائمة ───────────
+   يتغلب على Base.css (top/left) و integration.css (top + z-index) لأن هذا الملف يُحمَّل أخيراً.
+   z-index = 1004: فوق الخريطة وأزرارها، وتحت البحث (1010) وتعتيم الشيت (1050) والشيت (1200). */
+#offline-indicator {
+  top: auto;
+  right: auto;
+  left: max(1rem, var(--safe-l, 0px));
+  bottom: calc(var(--gap, 0.75rem) + var(--safe-bottom, 0px));
+  z-index: 1004;
+
+  height: var(--btn-size);
+  padding: 0 16px;
+  gap: 8px;
+
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft), var(--highlight);
+
+  color: var(--color-text);
+  font-family: var(--font, "Thmanyah", "Tajawal", system-ui, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+/* النقطة الحمراء النابضة تبقى لونَ الحالة الوحيد */
+#offline-indicator::before {
+  width: 8px;
+  height: 8px;
+  background: #d64545;
+}
