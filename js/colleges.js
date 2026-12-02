@@ -80,8 +80,9 @@
   }
 
   const ranking = $('#ranking');
-  if (ranking && collegesSource.length) {
-    ranking.innerHTML = rows.map((r,index) => {
+  // الترتيب يعرض فقط الكليات اللي الإدارة اعتمدت ليها نقاط/مساهمات؛ الباقي يظهر تلقائياً بعد ما الإدارة تضيف ليه شيء
+  if (ranking && participating.length) {
+    ranking.innerHTML = participating.map((r,index) => {
       const rank = index+1;
       const statusText = r.contributions ? 'لديها مساهمة معتمدة' : 'لم تشارك بعد';
       const competition = r.college.is_competing === false || r.college.isCompeting === false ? 'خارج المنافسة' : 'ضمن المنافسة';
