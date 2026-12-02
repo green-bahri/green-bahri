@@ -308,9 +308,9 @@
 
   const missionDetails = {
     plant: {title:'ازرع ووثّق', intro:'سجّل عدد الأشجار التي زرعتها وأرفق صور التوثيق.', fields:'<label>عدد الأشجار المزروعة<input name="trees_count" type="number" min="1" step="1" required placeholder="مثلاً: 3"></label><label>موقع الزراعة<input name="location" required placeholder="الموقع داخل الجامعة"></label><label>تاريخ الزراعة<input name="activity_date" type="date" required></label>'},
-    water: {title:'إحياء مجرى المياه القديم', intro:'أرفق صورة «قبل» أولاً ثم صورة «بعد» (بهذا الترتيب)، وحدد أعضاء الفريق المشاركين.', fields:'<label>موقع العمل<input name="location" required placeholder="حدد موقع مجرى المياه"></label><label>تاريخ التنفيذ<input name="activity_date" type="date" required></label><label>طبيعة الأعمال المنفذة<textarea name="work_details" rows="3" required placeholder="تنظيف، إزالة مخلفات، إصلاح..."></textarea></label>'},
+    water: {title:'إحياء مجرى المياه القديم', intro:'قدّم تفاصيل مشروع الإحياء وحدد أعضاء الفريق المشاركين، وأرفق صورة «قبل» أولاً ثم صورة «بعد» (بهذا الترتيب).', fields:'<label>موقع العمل<input name="location" required placeholder="حدد موقع مجرى المياه"></label><label>تاريخ التنفيذ<input name="activity_date" type="date" required></label><label>طبيعة الأعمال المنفذة<textarea name="work_details" rows="3" required placeholder="تنظيف، إزالة مخلفات، إصلاح..."></textarea></label>'},
     camera: {title:'عدسة Green Bahri', intro:'أرسل صورك البيئية الأصلية مع وصف مكان وتاريخ التصوير.', fields:'<label>عدد الصور المرفقة<input name="photo_count" type="number" min="1" required placeholder="عدد الصور"></label><label>مكان التصوير<input name="location" required placeholder="أين التقطت الصور؟"></label><label>تاريخ التصوير<input name="activity_date" type="date" required></label>'},
-    video: {title:'فيديو يصنع الوعي', intro:'ارفع الفيديو على يوتيوب أو درايف (بصلاحية المشاهدة) وضع الرابط هنا.', fields:'<label>عنوان الفيديو<input name="video_title" required placeholder="عنوان العمل"></label><label>رابط الفيديو<input name="video_url" type="url" required placeholder="https://..."></label><label>تاريخ الإنتاج<input name="activity_date" type="date" required></label>'}
+    video: {title:'فيديو يصنع الوعي', intro:'قدّم الفيديو التوعوي وبياناته: ارفعه على يوتيوب أو درايف (بصلاحية المشاهدة) وضع رابط المشاهدة هنا.', fields:'<label>عنوان الفيديو<input name="video_title" required placeholder="عنوان العمل"></label><label>رابط الفيديو<input name="video_url" type="url" required placeholder="https://..."></label><label>تاريخ الإنتاج<input name="activity_date" type="date" required></label>'}
   };
   const modal = $('#submission-modal');
   const form = $('#mission-submission-form');
@@ -324,6 +324,76 @@
       collegeOptions.appendChild(option);
     });
   }
+  // ===== التحقق من النموذج: رسالة عربية واضحة بجانب الحقل الناقص (بدل فقاعة المتصفح اللي ما بتظهر في بعض الأجهزة) =====
+  const FIELD_MESSAGES = {
+    student_name: 'اكتب اسمك الكامل.',
+    college: 'اختر كليتك من القائمة.',
+    phone: 'اكتب رقم هاتفك للتواصل.',
+    trees_count: 'اكتب عدد الأشجار التي زرعتها.',
+    location: 'اكتب الموقع.',
+    activity_date: 'اختر التاريخ.',
+    work_details: 'اكتب طبيعة الأعمال المنفذة.',
+    photo_count: 'اكتب عدد الصور المرفقة.',
+    video_title: 'اكتب عنوان الفيديو.',
+    video_url: 'الصق رابط الفيديو (يبدأ بـ https://).',
+    description: 'اكتب وصف الإنجاز.',
+    evidence: 'أرفق صور الإثبات (صور فقط).',
+    accuracy_confirmed: 'لازم تؤكد صحة المعلومات قبل الإرسال.'
+  };
+  const clearFieldErrors = () => {
+    $$('.field-msg', form).forEach(el => el.remove());
+    $$('.field-error', form).forEach(el => el.classList.remove('field-error'));
+  };
+  const showFieldError = (el, text) => {
+    clearFieldErrors();
+    el.classList.add('field-error');
+    const holder = el.closest('label') || el.parentElement;
+    const msg = document.createElement('em');
+    msg.className = 'field-msg';
+    msg.setAttribute('role', 'alert');
+    msg.textContent = text;
+    holder.appendChild(msg);
+    notice.textContent = text;
+    notice.classList.remove('is-connected');
+    notice.classList.add('is-warning');
+    try { el.scrollIntoView({block: 'center', behavior: reduced ? 'auto' : 'smooth'}); } catch (_) {}
+    try { el.focus({preventScroll: true}); } catch (_) {}
+  };
+  // يرجع true لو كل شيء تمام، وإلا يظهر أول خطأ ويرجع false
+  const validateForm = () => {
+    const fields = $$('input[name], textarea[name], select[name]', form).filter(el => {
+      if (el.type === 'hidden' || el.disabled) return false;
+      const label = el.closest('label');
+      return !(label && label.hidden);
+    });
+    for (const el of fields) {
+      const value = (el.type === 'file' || el.type === 'checkbox') ? '' : String(el.value || '').trim();
+      const base = FIELD_MESSAGES[el.name] || 'عبّي هذا الحقل.';
+      if (el.required) {
+        if (el.type === 'checkbox' && !el.checked) return showFieldError(el, base), false;
+        if (el.type === 'file' && !(el.files && el.files.length)) return showFieldError(el, base), false;
+        if (el.type !== 'checkbox' && el.type !== 'file' && !value) return showFieldError(el, base), false;
+      }
+      if (el.name === 'phone' && value && value.replace(/\D/g, '').length < 7) return showFieldError(el, 'رقم الهاتف غير صحيح، اكتبه كاملاً (7 أرقام على الأقل).'), false;
+      if (el.type === 'number' && value) {
+        const n = Number(value);
+        if (!Number.isFinite(n) || (el.min !== '' && n < Number(el.min))) return showFieldError(el, 'اكتب رقماً صحيحاً (' + el.min + ' أو أكثر).'), false;
+      }
+      if (el.type === 'url' && value && !/^https?:\/\/\S+$/i.test(value)) return showFieldError(el, 'الرابط غير صحيح، لازم يبدأ بـ https://'), false;
+    }
+    return true;
+  };
+  // يحوّل أخطاء الشبكة/الخادم لرسالة عربية مفهومة (والتفاصيل التقنية تبقى في الـconsole)
+  const friendlyError = error => {
+    const m = String((error && error.message) || '');
+    if (error instanceof TypeError || /failed to fetch|networkerror|load failed|network request/i.test(m)) return 'تعذّر الاتصال بالإنترنت أو بالخادم. تأكد من الشبكة وحاول مرة أخرى.';
+    if (/\((401|403)\)|row-level security|permission denied|not authorized|jwt/i.test(m)) return 'ما عندك صلاحية لإرسال هذه المشاركة حالياً. تواصل مع إدارة المبادرة.';
+    if (/\(413\)|too large|payload|entity/i.test(m)) return 'حجم الصور كبير. قلّل عدد الصور أو حجمها وحاول مرة أخرى.';
+    if (/\(5\d\d\)/.test(m)) return 'في مشكلة مؤقتة في الخادم. حاول مرة أخرى بعد قليل.';
+    if (/[؀-ۿ]/.test(m)) return m;
+    return 'حصل خطأ غير متوقع أثناء الإرسال. حاول مرة أخرى، ولو تكرر أبلغ إدارة المبادرة.';
+  };
+
   let activeMission = '';
   const openMission = key => {
     if (!modal || !form || !missionDetails[key]) return;
@@ -338,7 +408,9 @@
     notice.textContent = typeof submitContribution === 'function'
       ? 'بعد الإرسال ستصل المشاركة إلى الإدارة للمراجعة والاعتماد.'
       : 'النموذج جاهز لاستقبال البيانات، لكن إرسالها للإدارة يحتاج ربط قاعدة بيانات المشروع أولاً.';
+    notice.classList.remove('is-warning');
     notice.classList.toggle('is-connected',typeof submitContribution === 'function');
+    clearFieldErrors();
     modal.hidden=false;
     document.body.classList.add('modal-open');
     const first=form.querySelector('input[name="student_name"]');
@@ -360,9 +432,10 @@
   if(form){
     form.addEventListener('submit',async event=>{
       event.preventDefault();
-      if(!form.reportValidity()) return;
+      if(!validateForm()) return;
       if(typeof submitContribution !== 'function'){
         notice.textContent='لم تُرسل المشاركة بعد: هذه النسخة لا تحتوي على إعداد اتصال بقاعدة البيانات أو نقطة استقبال الإدارة. أضيفي إعداد الإرسال في المشروع لتمكين الاستلام الفعلي.';
+        notice.classList.remove('is-connected');
         notice.classList.add('is-warning');
         return;
       }
@@ -374,14 +447,19 @@
         payload.set('mission_type',activeMission);
         payload.set('status','pending');
         await submitContribution(payload);
-        notice.textContent='تم إرسال المشاركة بنجاح إلى الإدارة، وهي الآن بانتظار المراجعة والاعتماد.';
+        clearFieldErrors();
+        notice.textContent='تم إرسال المشاركة بنجاح إلى الإدارة، وهي الآن بانتظار المراجعة والاعتماد. شكراً لك!';
+        notice.classList.remove('is-warning');
         notice.classList.add('is-connected');
         form.reset();
         extraFields.innerHTML='';
-            }catch(error){
+        setTimeout(closeMission, 2800);
+      }catch(error){
         console.error('[Green Bahri Submission Error]', error);
-        notice.textContent = 'فشل الإرسال: ' + (error.message || 'خطأ غير معروف');
+        notice.textContent = 'ما تم الإرسال: ' + friendlyError(error);
+        notice.classList.remove('is-connected');
         notice.classList.add('is-warning');
+        try { notice.scrollIntoView({block: 'center', behavior: reduced ? 'auto' : 'smooth'}); } catch (_) {}
       }finally{
         submitButton.disabled=false;
         submitButton.textContent='إرسال المشاركة للإدارة';

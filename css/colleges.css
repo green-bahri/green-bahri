@@ -458,3 +458,9 @@ body.points-open{overflow:hidden}
 @media (max-width:899px){.champ main{padding-top:138px}}
 @media (max-width:420px){.champ main{padding-top:134px}}
 .champ .points-modal,.champ .submission-modal{z-index:200}
+
+
+/* ===== أخطاء نموذج الإرسال: حقل ناقص يتلوّن ورسالة عربية تحته ===== */
+.champ #mission-submission-form .field-error{border-color:#c0562b !important;background:#fff6f1 !important;outline:2px solid #c0562b33}
+.champ #mission-submission-form .field-msg{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:14px;line-height:1.6;color:#b2461f}
+.champ .form-notice.is-warning{font-weight:700}
