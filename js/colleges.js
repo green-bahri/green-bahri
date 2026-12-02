@@ -63,6 +63,7 @@
   const missionKey = m => String(m.id ?? m.slug ?? m.key ?? m.title ?? m.name ?? '').toLowerCase();
   $$('[data-task-points]').forEach(el => {
     const key = el.dataset.taskPoints;
+    if (!/حسب إعدادات/.test(el.textContent)) return; // النص المعتمد (طالب/كلية) يبقى كما هو، والرقم من الداتابيز فقط لو النص الافتراضي
     const match = missionSource.find(m => missionAliases[key].some(alias => missionKey(m).includes(alias)));
     if (match) el.textContent = `${fmt(match.points ?? match.maxPoints ?? match.max_points ?? 0)} نقطة`;
   });
