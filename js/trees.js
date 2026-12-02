@@ -192,6 +192,8 @@
     GB0.rest("public_plantings?select=id,species,area_id,college_id,planted_on&order=planted_on.asc,id.asc&limit=1000"),
   ]).then(([, cols, rows]) => {
     colleges = cols;
+    GB0.plantings = rows;
+    document.dispatchEvent(new CustomEvent("gb:plantings", { detail: rows }));
     const spName = (id) => ((GB0.species || []).find((x) => x.id === id) || {}).name || "شجرة";
     trees = rows.map((r, i) => ({ id: "T-" + String(i + 1).padStart(3, "0"), name: spName(r.species), species: r.species, area: r.area_id, college: r.college_id, date: r.planted_on, status: "documented" })).reverse();
     fill($("f-area"), areas);

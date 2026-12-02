@@ -2,18 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
+  <meta name="description" content="سجّل زراعتك وساهم في تخضير جامعة بحري، وتعرّف على النباتات المعتمدة ومناطق الزراعة في مبادرة جرين بحري.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ازرع أثر | جرين بحري</title>
-  <meta name="description" content="سجّل زراعتك وساهم في تخضير جامعة بحري، وتعرّف على النباتات المعتمدة ومناطق الزراعة في مبادرة جرين بحري.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/trees.css?v=8">
+  <link rel="stylesheet" href="css/nursery.css?v=1">
   <script src="js/main.js" defer></script>
   <script src="js/data.js?v=3" defer></script>
-  <script src="js/trees.js?v=2" defer></script>
+  <script src="js/nursery-config.js?v=1" defer></script>
+  <script src="js/trees.js?v=3" defer></script>
+  <script src="js/nursery.js?v=1" defer></script>
   <link rel="stylesheet" href="css/theme-colors.css">
 </head>
 <body class="has-hero">
@@ -82,6 +85,7 @@
         </div>
       </div>
     </section>
+    <!-- لوحة أثر المبادرة بالأرقام -->
     <section class="section college-participation impact-dashboard" id="college-participation">
       <div class="container">
         <div class="section-head">
@@ -107,6 +111,168 @@
           </ul>
           <p class="cc-note">أرقام تقريبية لأشجار الظل الكبيرة الناضجة، والشتلات تحتاج سنوات لتصل لهذا الأثر. الكربون: ٢٢ كجم للشجرة سنوياً كمتوسط تقريبي. الظل والتبريد يختلفان حسب حجم الشجرة وكثافة التاج والمناخ.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- المشتل: لوحة الأثر البيئي (جزء من هذه الصفحة، مرتبطة بأرقام المبادرة الفعلية) -->
+    <section class="nsy" id="nursery" aria-labelledby="nsy-title" data-state="loading">
+      <div class="container nsy-wrap">
+        <header class="nsy-head">
+          <span class="nsy-badge" dir="ltr" lang="en">THE NURSERY</span>
+          <h2 id="nsy-title">المشتل: لوحة <em>الأثر البيئي</em></h2>
+          <p>نحوّل عدد الأشجار المزروعة فعلاً إلى تقديرات لما تمتصه وتطلقه، ونتخيّل معاً أثر ما سنزرعه بعدها.</p>
+          <span class="nsy-live" id="nsy-live" role="status"><i aria-hidden="true"></i><b id="nsy-live-text">جاري ربط أرقام المبادرة…</b></span>
+        </header>
+
+        <div class="nsy-kpis">
+          <article class="nsy-kpi">
+            <span class="nsy-kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22v-7M12 15c-4 0-7-3-7-7 0-3 2-5 4-5 1 0 2 .5 3 1.5C13 3.5 14 3 15 3c2 0 4 2 4 5 0 4-3 7-7 7Z"/></svg></span>
+            <div class="nsy-kpi-body">
+              <span class="nsy-kpi-label">الأشجار المزروعة</span>
+              <b class="nsy-kpi-val"><bdi id="nsy-k-trees">—</bdi></b>
+              <small class="nsy-kpi-sub" id="nsy-k-trees-sub">مزروعة وموثقة في سجل المبادرة</small>
+            </div>
+          </article>
+          <article class="nsy-kpi">
+            <span class="nsy-kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9H7Z"/></svg></span>
+            <div class="nsy-kpi-body">
+              <span class="nsy-kpi-label">امتصاص ثاني أكسيد الكربون <small>(تقديري)</small></span>
+              <b class="nsy-kpi-val"><bdi id="nsy-k-co2">—</bdi><span class="nsy-unit" id="nsy-k-co2-u"></span></b>
+              <small class="nsy-kpi-sub" id="nsy-k-co2-sub">تقدير سنوي حسب أعمار الأشجار</small>
+            </div>
+          </article>
+          <article class="nsy-kpi">
+            <span class="nsy-kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h10a3 3 0 1 0-3-3M4 14h14a3 3 0 1 1-3 3M4 19h6"/></svg></span>
+            <div class="nsy-kpi-body">
+              <span class="nsy-kpi-label">إنتاج الأكسجين <small>(تقديري)</small></span>
+              <b class="nsy-kpi-val"><bdi id="nsy-k-o2">—</bdi><span class="nsy-unit" id="nsy-k-o2-u"></span></b>
+              <small class="nsy-kpi-sub" id="nsy-k-o2-sub">تقدير سنوي حسب أعمار الأشجار</small>
+            </div>
+          </article>
+          <article class="nsy-kpi nsy-kpi-ring">
+            <div class="nsy-ring" aria-hidden="true">
+              <svg viewBox="0 0 44 44"><circle class="nsy-ring-bg" cx="22" cy="22" r="18"/><circle class="nsy-ring-fg" id="nsy-ring" cx="22" cy="22" r="18" pathLength="100"/></svg>
+              <b id="nsy-k-pct">—</b>
+            </div>
+            <div class="nsy-kpi-body">
+              <span class="nsy-kpi-label">مؤشر التقدّم نحو الهدف <small>(تقديري)</small></span>
+              <b class="nsy-kpi-val nsy-kpi-level" id="nsy-k-level">—</b>
+              <small class="nsy-kpi-sub" id="nsy-k-goal">—</small>
+            </div>
+          </article>
+        </div>
+
+        <div class="nsy-stage">
+          <figure class="nsy-scene" id="nsy-scene-card">
+            <svg class="nsy-svg" id="nsy-svg" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="مشهد نباتي يزداد كثافة مع زيادة عدد الأشجار"></svg>
+            <figcaption class="nsy-hud">
+              <span class="nsy-hud-kicker" id="nsy-hud-kicker">أثر المبادرة الحالي</span>
+              <b class="nsy-hud-num"><bdi id="nsy-hud-num">—</bdi> <small>شجرة</small></b>
+              <span class="nsy-hud-level" id="nsy-hud-level"></span>
+              <span class="nsy-legend"><i class="lg-real"></i>مزروعة فعلاً<i class="lg-sim"></i>تخيّلية (محاكاة)</span>
+            </figcaption>
+          </figure>
+
+          <div class="nsy-sim" id="nsy-sim">
+            <span class="nsy-eyebrow">محاكاة المستقبل</span>
+            <h3>ماذا لو زرعنا المزيد؟</h3>
+            <p class="nsy-sim-lead">حرّك المؤشر أو اكتب رقماً، وشاهد الأثر التقديري والمشهد يتغيّران.</p>
+
+            <div class="nsy-counts" aria-live="polite">
+              <div><small>مزروعة فعلاً</small><b><bdi id="nsy-cur">—</bdi></b></div>
+              <i aria-hidden="true">←</i>
+              <div class="is-sim"><small>في المحاكاة</small><b><output id="nsy-simout" for="nsy-range nsy-num">—</output></b></div>
+            </div>
+
+            <p class="nsy-pctline" id="nsy-tree-pct" aria-live="polite"></p>
+
+            <div class="nsy-ctrl">
+              <input id="nsy-range" type="range" min="0" max="1000" step="1" value="0" aria-label="عدد الأشجار في المحاكاة" disabled>
+              <div class="nsy-scale"><span id="nsy-min">—</span><span id="nsy-max">—</span></div>
+              <div class="nsy-numrow">
+                <label for="nsy-num">أو اكتب العدد</label>
+                <input id="nsy-num" type="number" inputmode="numeric" min="0" step="1" placeholder="—" disabled>
+              </div>
+              <div class="nsy-quick" id="nsy-quick" role="group" aria-label="اختصارات"></div>
+            </div>
+
+            <div class="nsy-opts">
+              <div class="nsy-opt" role="radiogroup" aria-label="بعد كم سنة؟">
+                <span class="nsy-opt-t">الأثر بعد</span>
+                <div class="nsy-chips" id="nsy-horizons"></div>
+              </div>
+              <div class="nsy-opt" role="radiogroup" aria-label="نوع الأشجار الجديدة">
+                <span class="nsy-opt-t">نوع الأشجار الجديدة</span>
+                <div class="nsy-chips" id="nsy-kinds">
+                  <button type="button" class="nsy-chip is-on" role="radio" aria-checked="true" data-kind="mix">مثل المزروع حالياً</button>
+                  <button type="button" class="nsy-chip" role="radio" aria-checked="false" data-kind="shade">أشجار ظل</button>
+                  <button type="button" class="nsy-chip" role="radio" aria-checked="false" data-kind="ornamental">أشجار زينة</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="nsy-cmp" aria-live="polite">
+              <div class="nsy-cmp-row">
+                <h4>ثاني أكسيد الكربون <small id="nsy-h-a">سنوياً</small></h4>
+                <div class="nsy-cmp-vals">
+                  <div><small>الحالي</small><b><bdi id="nsy-co2-cur">—</bdi></b></div>
+                  <div class="is-sim"><small>المحاكاة</small><b><bdi id="nsy-co2-proj">—</bdi></b></div>
+                </div>
+                <p class="nsy-delta"><bdi id="nsy-co2-diff">—</bdi> <span id="nsy-co2-pct"></span></p>
+              </div>
+              <div class="nsy-cmp-row">
+                <h4>الأكسجين <small id="nsy-h-b">سنوياً</small></h4>
+                <div class="nsy-cmp-vals">
+                  <div><small>الحالي</small><b><bdi id="nsy-o2-cur">—</bdi></b></div>
+                  <div class="is-sim"><small>المحاكاة</small><b><bdi id="nsy-o2-proj">—</bdi></b></div>
+                </div>
+                <p class="nsy-delta"><bdi id="nsy-o2-diff">—</bdi> <span id="nsy-o2-pct"></span></p>
+              </div>
+            </div>
+
+            <div class="nsy-goal">
+              <div class="nsy-goal-top"><span>التقدّم نحو هدف الحملة</span><b id="nsy-goal-txt">—</b></div>
+              <div class="nsy-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="nsy-goal-bar" aria-label="التقدم نحو الهدف"><i id="nsy-goal-fill"></i></div>
+              <p class="nsy-goal-note" id="nsy-goal-note"></p>
+            </div>
+
+            <div class="nsy-bars" id="nsy-bars" aria-label="مقارنة الأثر: الحالي والمحاكاة والهدف"></div>
+            <p class="nsy-sim-note" id="nsy-sim-note">هذا الأثر لا يتحقق فوراً: الأشجار الجديدة تحتاج سنوات لتنمو، ويتغيّر الرقم الفعلي مع النوع والمناخ والري.</p>
+          </div>
+        </div>
+
+        <div class="nsy-charts">
+          <div class="nsy-chartbar">
+            <h3>نمو المبادرة عبر الزمن</h3>
+            <div class="nsy-chips" id="nsy-ranges" role="radiogroup" aria-label="الفترة الزمنية">
+              <button type="button" class="nsy-chip" role="radio" aria-checked="false" data-days="7">٧ أيام</button>
+              <button type="button" class="nsy-chip is-on" role="radio" aria-checked="true" data-days="30">٣٠ يوماً</button>
+              <button type="button" class="nsy-chip" role="radio" aria-checked="false" data-days="183">٦ أشهر</button>
+              <button type="button" class="nsy-chip" role="radio" aria-checked="false" data-days="365">سنة</button>
+            </div>
+          </div>
+          <div class="nsy-chart-grid">
+            <figure class="nsy-chart">
+              <figcaption><b>عدد الأشجار المزروعة</b><small id="nsy-g-sum">—</small></figcaption>
+              <div class="nsy-plot" id="nsy-plot-g"></div>
+            </figure>
+            <figure class="nsy-chart">
+              <figcaption><b>الامتصاص السنوي التقديري لـ CO₂</b><small id="nsy-e-sum">—</small></figcaption>
+              <div class="nsy-plot" id="nsy-plot-e"></div>
+            </figure>
+          </div>
+          <p class="nsy-chart-note">الرسمان مبنيان على تواريخ الزراعة الفعلية في سجل المبادرة، ولا توجد فيهما بيانات تجريبية. الرسم الثاني تقدير يتزايد مع نمو الأشجار.</p>
+        </div>
+
+        <aside class="nsy-disclaimer" role="note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          <p>المؤشرات البيئية تقديرات مبنية على افتراضات بيئية عامة ومعاملات حساب، وقد تختلف النتائج الفعلية حسب نوع الشجرة وعمرها والمناخ وظروف النمو ومعدل النمو. ليست قياسات ميدانية.</p>
+        </aside>
+
+        <details class="nsy-method" id="nsy-method">
+          <summary>كيف نحسب؟ المنهجية والافتراضات والمصادر</summary>
+          <div class="nsy-method-body" id="nsy-method-body"></div>
+        </details>
       </div>
     </section>
 
