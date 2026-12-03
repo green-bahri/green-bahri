@@ -119,10 +119,11 @@ mapInstance.on("moveend", () => {
   });
 
   satelliteLayer = L.tileLayer(
-  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  "https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
   {
+    subdomains: "0123",
     maxZoom: 19,
-    attribution: '&copy; <a href="https://www.esri.com">Esri</a>'
+    attribution: '&copy; Google'
   }
 );
 
