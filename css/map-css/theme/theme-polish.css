@@ -1,0 +1,155 @@
+/* =========================================================
+   theme-polish.css — لمسات تصميم إضافية للخريطة (CSS فقط)
+   يُحمَّل آخر ملف بعد theme-sheet.css، ولا يغيّر أي ملف JS ولا منطق الخريطة.
+   لحذف كل هذه اللمسات: احذف سطر الربط في map.html.
+   ========================================================= */
+
+/* ─── 1) حركة الانتقال عند الضغط على منطقة: أنعم وأبطأ شوية ─── */
+.leaflet-zoom-anim .leaflet-zoom-animated {
+  transition-duration: 0.5s !important;
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+}
+.leaflet-fade-anim .leaflet-tile,
+.leaflet-fade-anim .leaflet-popup { transition-duration: 0.3s; }
+
+/* ─── 2) الكرت السفلي: كروت صغيرة ومزينة ─────────────────── */
+.bs {
+  box-shadow: 0 -14px 44px rgba(23, 63, 48, 0.24), 0 -1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+.bs__handle { padding: 12px 0 8px; }            /* مساحة سحب أكبر للإصبع */
+.bs__bar { width: 48px; height: 5px; }
+.bs__close { width: 40px; height: 40px; top: 8px; font-size: 15px; }  /* هدف لمس مريح */
+
+/* الكلية المسؤولة */
+.tz-college {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  background: var(--color-bg-green);
+  border: 1px solid rgba(36, 92, 69, 0.12);
+  border-radius: 16px;
+}
+.tz-college-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--c-text-muted, rgba(38, 53, 45, 0.6));
+}
+.tz-college-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  text-align: end;
+}
+
+/* عدّاد المشاهدات كحبّة صغيرة */
+.tree-zone-view-counter {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: -6px auto 16px !important;
+  padding: 4px 12px;
+  background: rgba(36, 92, 69, 0.07);
+  border-radius: 999px;
+  font-size: 12px !important;
+  font-weight: 700;
+  color: var(--color-primary) !important;
+}
+.bs__body > .tree-zone-view-counter { display: flex !important; width: max-content; }
+
+/* أنواع الأشجار: شبكة كروت (عمودين على الشاشات المتوسطة) */
+.tree-zone-breakdown {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 400px) {
+  .tree-zone-breakdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tree-zone-species-row { padding: 11px 12px; gap: 8px; }
+  .tz-species-name { font-size: 0.9rem; gap: 8px; }
+  .tz-species-count { min-width: 34px; padding: 2px 9px; font-size: 0.92rem; }
+}
+.tz-species-name > span, .tz-species-name { overflow-wrap: anywhere; }
+
+/* المنطقة الفاضية: دعوة لطيفة بدل جملة جافة */
+.tree-zone-empty {
+  position: relative;
+  padding-top: 52px;
+  background: linear-gradient(180deg, rgba(232, 241, 233, 0.9), rgba(255, 255, 255, 0.7));
+}
+.tree-zone-empty::before {
+  content: "🌱";
+  position: absolute;
+  top: 12px;
+  inset-inline: 0;
+  font-size: 26px;
+  line-height: 1;
+}
+.tree-zone-empty::after {
+  content: "كن أول من يزرع هنا!";
+  display: block;
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+/* زر نسخ رابط المنطقة */
+.tz-share-btn {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px 16px;
+  min-height: 46px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  background: #fff;
+  border: 1.5px solid rgba(36, 92, 69, 0.28);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+}
+@media (hover: hover) {
+  .tz-share-btn:hover { background: var(--color-bg-green); border-color: var(--color-primary); }
+}
+.tz-share-btn:active { transform: scale(0.97); background: var(--color-bg-green); }
+.tz-share-btn:focus-visible { outline: 3px solid rgba(36, 92, 69, 0.35); outline-offset: 2px; }
+
+/* ─── 3) الموبايل ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* الكرت ما يغطي أكتر من نص الشاشة تقريباً، وتبقى الخريطة ظاهرة */
+  .bs { max-height: min(62dvh, 520px); }
+  .bs--tall { height: min(62dvh, 520px); }
+  .bs__body { padding-inline: 16px; }
+  .bs__title { font-size: 1.15rem; }
+  .tree-zone-total-box { padding: 16px 14px 14px; margin-bottom: 14px; border-radius: 20px; }
+  .tree-zone-total-num { font-size: 2.6rem; }
+
+  /* أزرار الخريطة بمقاس يلمسه الإصبع (44px على الأقل) */
+  #map-page .layer-btn,
+  #map-page .base-layer-btn,
+  #map-page .menu-btn,
+  #map-page .gps-btn,
+  #map-page .center-btn { min-width: 44px; min-height: 44px; }
+  #map-page .layer-btn, #map-page .base-layer-btn { width: 44px; height: 44px; }
+
+  /* 16px يمنع تكبير الصفحة تلقائياً في iPhone عند الكتابة في البحث */
+  .search-input { font-size: 16px; }
+  .search-item { min-height: 48px; }
+}
+
+@media (max-width: 360px) {
+  .tree-zone-breakdown { grid-template-columns: 1fr; }
+  .tz-count-badge { padding: 2px 6px; }
+}
+
+/* ─── 4) احترام تقليل الحركة ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-zoom-anim .leaflet-zoom-animated { transition-duration: 0.01ms !important; }
+  .tz-share-btn { transition: none; }
+}
