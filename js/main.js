@@ -110,7 +110,43 @@ function buildHeader() {
   const onScroll = () => wrap.classList.toggle("is-scrolled", window.scrollY > 24);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  initNavAutoHide(wrap);
   initLampSwing();
+}
+
+// الموبايل: النافبار يختفي لما تنزل، ويظهر لما ترجع لفوق، وخط أخضر رفيع فوق يوريك وصلت وين في الصفحة
+function initNavAutoHide(wrap) {
+  const mq = window.matchMedia("(max-width: 899px)");
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true");
+  bar.innerHTML = "<span></span>";
+  document.body.appendChild(bar);
+  const fill = bar.firstElementChild;
+
+  let lastY = window.scrollY, hidden = false, ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = Math.max(0, window.scrollY);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    fill.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+
+    if (!mq.matches) { hidden = false; }
+    else {
+      const dy = y - lastY;
+      if (y < 80) hidden = false;
+      else if (dy > 8) hidden = true;
+      else if (dy < -8) hidden = false;
+      if (wrap.contains(document.activeElement)) hidden = false;
+    }
+    if (Math.abs(y - lastY) > 8 || y < 80) lastY = y;
+    wrap.classList.toggle("nav-hide", hidden);
+    bar.classList.toggle("is-on", hidden && y >= 80);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  update();
 }
 
 function initLampSwing() {

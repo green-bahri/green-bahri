@@ -903,3 +903,21 @@ body:not(.has-hero) .glass-pill {
 }
 [data-theme="dark"] .eyebrow { color: var(--color-natural); background: rgba(164,195,162,.12); border-color: rgba(164,195,162,.3); }
 .vision .eyebrow, [data-theme="dark"] .vision .eyebrow { color: #b9f5c6; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); }
+
+
+/* ===== النافبار يختفي عند النزول ويظهر عند الرجوع + خط أخضر يوضح موقعك في الصفحة (الموبايل) ===== */
+.nav-wrap { transition: transform .35s var(--ease, cubic-bezier(.22,.61,.36,1)); will-change: transform; }
+.nav-wrap.nav-hide { transform: translateY(-130%); }
+.scroll-progress {
+  position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 60;
+  opacity: 0; transition: opacity .25s ease; pointer-events: none;
+}
+.scroll-progress.is-on { opacity: 1; }
+.scroll-progress > span {
+  display: block; height: 100%; width: 100%;
+  background: linear-gradient(to left, var(--color-primary, #245C45), var(--color-natural, #A4C3A2));
+  transform-origin: right center; transform: scaleX(0);
+  border-radius: 0 0 3px 3px;
+}
+@media (min-width: 900px) { .scroll-progress { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-wrap, .scroll-progress { transition: none; } }

@@ -1,0 +1,51 @@
+/* =========================================================
+   home-fixes.css — إصلاحات شكل الصفحة الرئيسية (يُحمَّل بعد home.css)
+   1) إلغاء الشريط الأبيض بين الهيرو والقسم الثاني
+   2) رفع كلمة GREEN BAHRI فوق كرت الأرقام
+   3) أقسام «رؤيتنا» و«اكتشف المبادرة» بطول الشاشة
+   لإلغاء كل هذه الإصلاحات: احذف سطر الربط في index.html.
+   ========================================================= */
+
+/* ─── 1) كرت الأرقام: ما بياخد مساحة في التدفق (فلا يظهر فراغ أبيض مهما كبر الكرت) ─── */
+.stats {
+  --ov: 4.6rem;                  /* كم يدخل الكرت داخل الهيرو */
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  z-index: 5;
+}
+.stats > .container {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--ov) * -1);
+  margin-inline: auto;
+}
+@media (max-width: 899px) { .stats { --ov: 5.2rem; } }
+
+/* القسم الثاني يبدأ ملتصقاً بالهيرو، وفوقه مساحة تكفي أكبر كرت (مع شريط «اليوم») */
+#vision.vision { padding-top: calc(12.5rem - var(--ov, 4.6rem) + 2.4rem); }
+@media (max-width: 899px) { #vision.vision { padding-top: calc(13rem - 5.2rem + 2.2rem); } }
+
+/* ─── 2) «GREEN BAHRI» فوق الكرت ─── */
+.hero-giant { bottom: calc(4.6rem + 1rem); }
+.hero-content { padding-bottom: calc(var(--giant-h, 14vw) + 4.6rem + 3rem); }
+@media (max-width: 899px) {
+  .hero-giant { bottom: calc(5.2rem + .9rem); }
+  .hero-content { padding-bottom: calc(var(--giant-h, 14vw) + 5.2rem + 2.2rem); }
+}
+.hero { min-height: min(100svh, 46rem); }
+
+/* ─── 3) الأقسام الأطول: بطول الشاشة والمحتوى في الوسط ─── */
+#vision.vision,
+#explore.vision {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#explore.vision { min-height: max(100svh, 40rem); }
+#vision.vision  { min-height: max(86svh, 36rem); }
+@media (min-width: 900px) {
+  .vision .cards-2 .card { padding: 1.6rem 1.5rem; }
+  .tile { min-height: 22rem; }
+}
