@@ -464,3 +464,161 @@ body.points-open{overflow:hidden}
 .champ #mission-submission-form .field-error{border-color:#c0562b !important;background:#fff6f1 !important;outline:2px solid #c0562b33}
 .champ #mission-submission-form .field-msg{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:14px;line-height:1.6;color:#b2461f}
 .champ .form-notice.is-warning{font-weight:700}
+
+/* ===== College page refinements: natural leaf background and compact mobile hero ===== */
+html, body { background:#edf4ec !important; }
+.champ {
+  background-color:#edf4ec !important;
+  background-image:
+    linear-gradient(rgba(237,244,236,.90),rgba(237,244,236,.90)),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'><g fill='none' stroke='%237da17c' stroke-width='1.4' opacity='.32'><path d='M18 42C35 13 67 11 78 17 73 47 47 66 18 42Z'/><path d='M18 42Q48 39 78 17'/><path d='M128 118c9-29 37-40 52-34-2 28-23 49-52 34Z'/><path d='M128 118q25-18 52-34'/><path d='M86 165c-4-22 9-42 25-46 13 20 5 41-25 46Z'/><path d='M86 165q12-23 25-46'/></g></svg>");
+  background-repeat:repeat;
+  background-size:auto,180px 180px;
+}
+.champ .ch-hero { min-height:360px; }
+.champ .stat-main strong { font-variant-numeric:tabular-nums; }
+.champ .points-dialog .points-table td { vertical-align:middle; }
+.champ .award-card { border-color:#dbe7d9; }
+.champ .award-medal-image { object-fit:contain; }
+.champ .mission { background:#fbfcf8; }
+.champ .mission-art { overflow:hidden; }
+.champ .mission-photo { display:block; width:100%; height:100%; object-fit:cover; }
+.champ .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.champ #mission-extra-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.champ #mission-extra-fields label { min-width:0; }
+.champ #mission-extra-fields label:has(textarea) { grid-column:1/-1; }
+@media(max-width:700px){
+  .champ main { width:94%; padding-top:116px !important; }
+  .champ .ch-hero {
+    min-height:230px !important;
+    height:auto;
+    padding:24px 6% 26px !important;
+    border-radius:22px;
+    align-items:center;
+  }
+  .champ .ch-hero h1 { font-size:clamp(28px,7vw,38px) !important; line-height:1.18; margin:0 0 9px !important; letter-spacing:-.5px; }
+  .champ .hero-copy { max-width:64%; }
+  .champ .hero-copy>p { font-size:13px !important; line-height:1.65; margin:0 0 12px !important; }
+  .champ .tree-stage { width:42%; height:90%; left:0; bottom:0; }
+  .champ .hero-tree { max-height:210px; object-fit:contain; object-position:bottom; }
+  .champ .ch-hero-actions { gap:8px; flex-wrap:wrap; }
+  .champ .ch-hero-actions .button-light { font-size:12px !important; padding:10px 12px !important; gap:8px; border-radius:10px; }
+  .champ .hero-caption { font-size:10px; }
+  .champ .stats-grid { grid-template-columns:1fr 1fr; gap:9px; }
+  .champ .stat-main { grid-column:1/-1; }
+  .champ .stat { min-height:86px; padding:13px 12px; }
+  .champ .stat strong { font-size:26px; }
+  .champ #mission-extra-fields { grid-template-columns:1fr; }
+  .champ .form-grid { grid-template-columns:1fr; }
+}
+@media(max-width:390px){
+  .champ .ch-hero { min-height:212px !important; padding:20px 5% !important; }
+  .champ .hero-copy { max-width:67%; }
+  .champ .ch-hero h1 { font-size:27px !important; }
+  .champ .hero-copy>p { font-size:12px !important; }
+  .champ .tree-stage { width:39%; }
+}
+
+/* ===== Mobile readability + richer natural foliage texture ===== */
+html, body {
+  background-color:#edf4ec !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(104,145,96,.10), transparent 32%),
+    radial-gradient(ellipse at 88% 28%, rgba(132,157,104,.09), transparent 34%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23799b70' fill-opacity='.105' stroke='%236b9064' stroke-opacity='.15' stroke-width='1'%3E%3Cpath d='M12 48C26 13 66 4 91 18 82 54 49 75 12 48Z'/%3E%3Cpath d='M12 48Q53 37 91 18' fill='none'/%3E%3Cpath d='M147 30C169 4 208 7 225 29 205 59 169 62 147 30Z'/%3E%3Cpath d='M147 30Q186 28 225 29' fill='none'/%3E%3Cpath d='M171 150C184 111 222 99 247 117 236 155 205 174 171 150Z'/%3E%3Cpath d='M171 150Q210 130 247 117' fill='none'/%3E%3Cpath d='M17 203C12 168 38 140 67 143 81 178 57 207 17 203Z'/%3E%3Cpath d='M17 203Q42 170 67 143' fill='none'/%3E%3Cpath d='M93 245C78 214 94 183 124 174 147 203 132 235 93 245Z'/%3E%3Cpath d='M93 245Q108 207 124 174' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:auto, auto, 260px 260px;
+}
+.champ {
+  background-color:rgba(237,244,236,.80) !important;
+  background-image:
+    linear-gradient(rgba(237,244,236,.76),rgba(237,244,236,.76)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='%23799b70' fill-opacity='.12' stroke='%236b9064' stroke-opacity='.17' stroke-width='1.2'%3E%3Cpath d='M9 55C25 18 65 10 88 26 77 61 43 80 9 55Z'/%3E%3Cpath d='M9 55Q49 43 88 26' fill='none'/%3E%3Cpath d='M139 34C161 7 198 9 221 32 199 62 162 65 139 34Z'/%3E%3Cpath d='M139 34Q180 31 221 32' fill='none'/%3E%3Cpath d='M151 151C165 115 201 102 229 120 217 157 184 176 151 151Z'/%3E%3Cpath d='M151 151Q190 131 229 120' fill='none'/%3E%3Cpath d='M15 195C10 163 35 137 64 142 78 174 55 202 15 195Z'/%3E%3Cpath d='M15 195Q40 165 64 142' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:auto,240px 240px;
+}
+
+/* Mobile-first typography: preserve all wording and artwork */
+@media (max-width:700px) {
+  .champ .ch-hero { min-height:220px !important; }
+  .champ .ch-hero h1 { font-size:clamp(30px,8vw,40px) !important; }
+  .champ .hero-copy>p { font-size:16px !important; line-height:1.75 !important; }
+  .champ .ch-hero-actions .button-light { font-size:15px !important; }
+  .champ .hero-caption { font-size:13px !important; }
+  .champ .section-heading h2,
+  .champ .dark-heading h2,
+  .champ .missions-heading h2 { font-size:clamp(23px,6vw,29px) !important; line-height:1.45 !important; }
+  .champ .section-heading p,
+  .champ .dark-heading p,
+  .champ .missions-heading p { font-size:16px !important; line-height:1.85 !important; }
+  .champ .section-kicker { font-size:15px !important; }
+  .champ .stat small,
+  .champ .stat span { font-size:15px !important; line-height:1.7 !important; }
+  .champ .stat strong { font-size:30px !important; }
+  .champ .ranking-head b { font-size:20px !important; line-height:1.5 !important; }
+  .champ .ranking-head small { font-size:15px !important; line-height:1.75 !important; }
+  .champ .live-label { font-size:14px !important; }
+  .champ .empty-state b { font-size:19px !important; line-height:1.6 !important; }
+  .champ .empty-state p { font-size:16px !important; line-height:1.85 !important; }
+  .champ .ranking-list,
+  .champ .ranking-list * { font-size:15px; }
+  .champ .ranking-list strong,
+  .champ .ranking-list b { font-size:18px !important; }
+  .champ .mission h3 { font-size:20px !important; line-height:1.5 !important; }
+  .champ .mission p { font-size:16px !important; line-height:1.85 !important; }
+  .champ .mission-points,
+  .champ .mission-cta { font-size:15px !important; line-height:1.7 !important; }
+  .champ .awards-section .award-copy h3 { font-size:21px !important; line-height:1.55 !important; }
+  .champ .awards-section .award-copy p { font-size:16px !important; line-height:1.9 !important; }
+  .champ .awards-section .award-copy small,
+  .champ .awards-section .award-status { font-size:14px !important; line-height:1.8 !important; }
+  .champ .creators-section .creator-empty strong { font-size:20px !important; line-height:1.6 !important; }
+  .champ .creators-section .creator-empty p { font-size:16px !important; line-height:1.9 !important; }
+  .champ .creators-section .creator-empty { font-size:16px !important; }
+  .champ .points-trigger { font-size:16px !important; padding:13px 17px !important; }
+  .champ .points-dialog h2 { font-size:25px !important; }
+  .champ .points-intro,
+  .champ .points-dialog .points-note { font-size:15px !important; line-height:1.85 !important; }
+  .champ .points-dialog .points-table th,
+  .champ .points-dialog .points-table td { font-size:14px !important; line-height:1.7 !important; }
+}
+@media (max-width:390px) {
+  .champ .hero-copy>p { font-size:15px !important; }
+  .champ .section-heading p,
+  .champ .dark-heading p { font-size:15px !important; }
+  .champ .ranking-head b { font-size:19px !important; }
+  .champ .empty-state p { font-size:15px !important; }
+  .champ .awards-section .award-copy h3 { font-size:19px !important; }
+  .champ .awards-section .award-copy p { font-size:15px !important; }
+}
+
+/* Green Bahri botanical page background */
+html, body {
+  min-height: 100%;
+  background-color: #edf4e9 !important;
+  background-image:
+    linear-gradient(rgba(239, 246, 234, .72), rgba(239, 246, 234, .72)),
+    url('../assets/green-bahri-leaf-background.png') !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center top, center top !important;
+  background-size: cover, cover !important;
+  background-attachment: fixed, fixed !important;
+}
+.champ {
+  background: transparent !important;
+}
+/* Keep content cards crisp and readable above the foliage */
+.champ .stat,
+.champ .mission,
+.champ .award-card,
+.champ .creator-empty,
+.champ .campus-feature {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 700px) {
+  html, body {
+    background-attachment: scroll, scroll !important;
+    background-position: center top, center top !important;
+  }
+}
