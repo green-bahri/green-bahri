@@ -1065,7 +1065,7 @@
   "use strict";
     const SHOTS = [
       { src: "assets/g4.jpg", alt: "طلاب يزرعون شتلة في الجامعة" },
-      { src: "assets/team.jpg", alt: "فريق جرين بحري أثناء العمل على الموقع", pos: "center 50%" },
+      { src: "assets/team.webp", alt: "فريق جرين بحري أثناء العمل على الموقع", pos: "center 50%" },
       { src: "assets/g3.webp", alt: "مساحة خضراء داخل الجامعة" },
       { src: "assets/g1.jpg", alt: "شتلة صغيرة بعد زراعتها" },
       { src: "assets/g2.webp", alt: "من فعاليات المبادرة" },

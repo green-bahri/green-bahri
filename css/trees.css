@@ -362,7 +362,7 @@
   isolation: isolate;
   background-image:
     linear-gradient(180deg, rgba(23, 63, 48, .40), rgba(23, 63, 48, .48) 48%, rgba(23, 63, 48, .78)),
-    url("../assets/trees-bg-b7.jpg");
+    url("../assets/trees-bg-b7.webp");
   background-position: center 48%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -383,7 +383,7 @@
   position: relative;
   isolation: isolate;
   background: linear-gradient(rgba(23, 63, 48, .80), rgba(23, 63, 48, .86)),
-    url("../assets/trees-bg-11.jpg") center 46% / cover fixed no-repeat;
+    url("../assets/trees-bg-11.webp") center 46% / cover fixed no-repeat;
 }
 .donate-card {
   color: #f8f6f0;
@@ -498,11 +498,11 @@
 
 .college-participation {
   background: linear-gradient(rgba(23, 63, 48, .84), rgba(23, 63, 48, .88)),
-    url("../assets/trees-bg-2.jpg") center 42% / cover fixed no-repeat;
+    url("../assets/trees-bg-2.webp") center 42% / cover fixed no-repeat;
 }
 .section-alt {
   background: linear-gradient(rgba(23, 63, 48, .86), rgba(23, 63, 48, .90)),
-    url("../assets/trees-bg-11.jpg") center / cover fixed no-repeat;
+    url("../assets/trees-bg-11.webp") center / cover fixed no-repeat;
   color: #f8f6f0;
 }
 .section-alt .section-head h2,
@@ -649,7 +649,7 @@
   background:
     radial-gradient(60% 50% at 50% 38%, rgba(120, 220, 150, .22), transparent 70%),
     linear-gradient(180deg, rgba(15, 42, 32, .72), rgba(15, 42, 32, .9)),
-    url("../assets/trees-bg-11.jpg") center / cover no-repeat;
+    url("../assets/trees-bg-11.webp") center / cover no-repeat;
   animation: thDrift 26s ease-in-out infinite alternate;
 }
 .th-hero::after {
@@ -836,7 +836,7 @@
 }
 .college-participation::before {
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: .09;
-  background: url("../assets/trees-bg-2.jpg") center 42% / cover no-repeat;
+  background: url("../assets/trees-bg-2.webp") center 42% / cover no-repeat;
 }
 
 .cc-stage { display: grid; align-items: center; margin-top: 2.2rem; }
@@ -1110,7 +1110,7 @@
   padding: clamp(3.5rem, 9vw, 6rem) 0;
   background: radial-gradient(55% 70% at 50% 0%, rgba(120, 220, 150, .22), transparent 70%), linear-gradient(180deg, #173f30, #0f2a20);
 }
-.th-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .1; background: url("../assets/trees-bg-b7.jpg") center / cover no-repeat; }
+.th-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .1; background: url("../assets/trees-bg-b7.webp") center / cover no-repeat; }
 .th-cta-in { display: grid; justify-items: center; gap: .9rem; }
 .th-cta h2 { margin: 0; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.2; color: #fff; }
 .th-cta p { margin: 0; max-width: 32rem; font-size: 1.1rem; color: rgba(255, 255, 255, .8); }
@@ -1125,27 +1125,27 @@
 .th-hero .th-bg {
   background:
     linear-gradient(180deg, rgba(12, 35, 25, .28) 0%, rgba(12, 35, 25, .38) 48%, rgba(12, 35, 25, .88) 100%),
-    url("../assets/plant-impact-hero-bench.jpg") center 68% / cover no-repeat;
+    url("../assets/plant-impact-hero-bench.webp") center 68% / cover no-repeat;
   animation: none;
 }
 
 .college-participation {
   background:
     linear-gradient(115deg, rgba(13, 48, 32, .76), rgba(20, 65, 43, .72)),
-    url("../assets/plant-impact-tree-hill.jpg") center 56% / cover no-repeat;
+    url("../assets/plant-impact-tree-hill.webp") center 56% / cover no-repeat;
 }
 
 .section-alt {
   background:
     linear-gradient(rgba(247, 250, 245, .78), rgba(247, 250, 245, .84)),
-    url("../assets/plant-impact-sunlit-grove.jpg") center 48% / cover no-repeat;
+    url("../assets/plant-impact-sunlit-grove.webp") center 48% / cover no-repeat;
   background-attachment: scroll;
 }
 
 [data-theme="light"] .section-alt {
   background:
     linear-gradient(rgba(247, 250, 245, .78), rgba(247, 250, 245, .84)),
-    url("../assets/plant-impact-sunlit-grove.jpg") center 48% / cover no-repeat;
+    url("../assets/plant-impact-sunlit-grove.webp") center 48% / cover no-repeat;
   background-attachment: scroll;
 }
 
