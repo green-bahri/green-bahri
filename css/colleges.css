@@ -598,7 +598,7 @@ html, body {
   background-color: #edf4e9 !important;
   background-image:
     linear-gradient(rgba(239, 246, 234, .72), rgba(239, 246, 234, .72)),
-    url('../assets/green-bahri-leaf-background.png') !important;
+    url('../assets/green-bahri-leaf-background.webp') !important;
   background-repeat: no-repeat, no-repeat !important;
   background-position: center top, center top !important;
   background-size: cover, cover !important;

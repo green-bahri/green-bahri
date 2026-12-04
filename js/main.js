@@ -1,6 +1,6 @@
 const PAGES = [
   { href: "index.html", label: "الرئيسية" },
-  { href: "colleges.html", label: "مساهمة الكليات" },
+  { href: "colleges.html", label: "بطولة الكليات" },
   { href: "gallery.html", label: "معرض المبادرة" },
   { href: "map.html", label: "خريطة الجامعة" },
   { href: "trees.html", label: "ازرع أثر" },

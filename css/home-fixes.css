@@ -132,9 +132,15 @@
     url("../assets/hero-night.webp") center 55% / cover no-repeat,
     linear-gradient(160deg, #06150e, #0d2a1d 55%, #0a1f15);
 }
+/* اللابتوب (900px فأكثر): نفس الصورة في الوضعين النهاري والليلي (assets/hero-laptop.webp) */
 @media (min-width: 900px) {
-  .hero { background: url("../assets/hero-day.webp") center 45% / cover no-repeat, linear-gradient(160deg, var(--green-950), #14532d 55%, var(--green-800)); }
-  [data-theme="dark"] .hero { background: url("../assets/hero-night.webp") center 55% / cover no-repeat, linear-gradient(160deg, #06150e, #0d2a1d 55%, #0a1f15); }
+  .hero,
+  [data-theme="dark"] .hero {
+    background:
+      linear-gradient(180deg, rgba(4,16,10,.18), rgba(4,16,10,.34)),
+      url("../assets/hero-laptop.webp") center 55% / cover no-repeat,
+      linear-gradient(160deg, #06150e, #0d2a1d 55%, #0a1f15);
+  }
 }
 
 /* اكتشف المبادرة */
