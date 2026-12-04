@@ -231,7 +231,7 @@
   const submitContribution = async payload => {
     const type = payload.get('mission_type');
     const name = String(payload.get('student_name') || '').trim();
-    const phone = String(payload.get('phone') || '').trim();
+    const phone = String(payload.get('phone') || '').trim() || null;
     const collegeName = String(payload.get('college') || '').trim();
     const college = collegesSource.find(c => String(c.name).trim() === collegeName);
     if (!college) throw new Error('اختر اسم الكلية من القائمة المقترحة.');
@@ -414,6 +414,14 @@
       evidenceInput.closest('label').querySelector('small').textContent = key === 'water'
         ? 'صورتان فقط: «قبل» ثم «بعد».'
         : key === 'plant' ? 'أرفق صورة إثبات للشجرة أو الشتلة.' : 'أرفق صورة واحدة فقط للمسابقة.';
+    }
+    const phoneInput = form.querySelector('input[name="phone"]');
+    if(phoneInput){
+      const noPhone = key === 'plant'; // «ازرع ووثّق» بدون رقم هاتف
+      phoneInput.closest('label').hidden = noPhone;
+      phoneInput.disabled = noPhone;
+      phoneInput.required = !noPhone;
+      if(noPhone) phoneInput.value = '';
     }
     const dateField = extraFields.querySelector('input[name="activity_date"]');
     if(dateField){
