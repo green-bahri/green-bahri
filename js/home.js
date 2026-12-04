@@ -56,11 +56,11 @@
 
   (function () {
     const GB = window.GB || {};
-    const n = (v) => v.toLocaleString("ar-EG");
+    const n = (v) => v.toLocaleString("ar-EG-u-nu-latn");
     const countUp = (el, to) => {
       const run = () => {
         const t0 = performance.now();
-        const step = (t) => { const p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("ar-EG"); if (p < 1) requestAnimationFrame(step); };
+        const step = (t) => { const p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("ar-EG-u-nu-latn"); if (p < 1) requestAnimationFrame(step); };
         requestAnimationFrame(step);
       };
       if (!("IntersectionObserver" in window)) { el.textContent = n(to); return; }

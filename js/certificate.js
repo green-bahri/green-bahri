@@ -33,7 +33,7 @@
     const sp = species.find((s) => s.id === $("c-species").value) || species[0];
     const col = colleges.find((c) => c.id === $("c-college").value);
     const d = $("c-date").value ? new Date($("c-date").value) : new Date();
-    const date = d.toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+    const date = d.toLocaleDateString("ar-EG-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
     const [logo, pic] = await Promise.all([load("assets/logo.png"), load("assets/species/" + sp.img + ".webp")]);
 
     ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";

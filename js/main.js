@@ -214,14 +214,14 @@ function initLampRope(slot, wrap) {
   slot.append(svg, bead);
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const N = 12;                 // عدد حلقات الحبل
-  const PULL_AT = 1.16;         // لو انسحب لأكتر من 116% من طوله يبدل الوضع
-  const MAX_PULL = 1.3;         // أقصى شدّ
+  const N = 8;                  // عدد حلقات الحبل
+  const PULL_AT = 1.3;          // لو انسحب لأكتر من 130% من طوله يبدل الوضع
+  const MAX_PULL = 1.55;        // أقصى شدّ
   let L = 110, ax = 0, ay = 0, pts = [];
   let dragging = false, tx = 0, ty = 0, offX = 0, offY = 0, moved = 0, toggled = false;
   let gust = 0, last = performance.now();
 
-  const setLen = () => { L = window.innerWidth < 900 ? 100 : 112; };
+  const setLen = () => { L = window.innerWidth < 900 ? 40 : 46; };   // طول الحبل بالبكسل (قصّره/طوّله من هنا)
   const readAnchor = () => {
     const r = anchorEl.getBoundingClientRect();
     ax = r.left + r.width / 2; ay = r.top + r.height / 2;
@@ -596,7 +596,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.dataset.count) {
       const to = +e.target.dataset.count, dec = +(e.target.dataset.decimals || 0), t0 = performance.now();
       const step = (t) => { const p = Math.min((t - t0) / 1200, 1);
-        e.target.textContent = (to * (1 - Math.pow(1 - p, 3))).toLocaleString("ar-EG", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (e.target.dataset.suffix || "");
+        e.target.textContent = (to * (1 - Math.pow(1 - p, 3))).toLocaleString("ar-EG-u-nu-latn", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (e.target.dataset.suffix || "");
         if (p < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }

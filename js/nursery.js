@@ -17,7 +17,7 @@
   const DAY = 864e5;
   const YEAR = 365.25;
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-  const fmt = (v, d) => Number(v).toLocaleString("ar-EG", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const fmt = (v, d) => Number(v).toLocaleString("ar-EG-u-nu-latn", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   /* ---------------------------------------------------------
@@ -242,7 +242,7 @@
     const nx = W < 420 ? 3 : 5;
     for (let i = 0; i < nx; i++) {
       const t = t0 + ((t1 - t0) * i) / (nx - 1);
-      const lab = new Date(t).toLocaleDateString("ar-EG", long ? { month: "short", year: "2-digit" } : { day: "numeric", month: "short" });
+      const lab = new Date(t).toLocaleDateString("ar-EG-u-nu-latn", long ? { month: "short", year: "2-digit" } : { day: "numeric", month: "short" });
       const lx = clamp(X(t), pl + 24, W - pr - 24);
       xt += `<text x="${lx.toFixed(1)}" y="${H - 8}" text-anchor="middle" class="nsy-ax">${lab}</text>`;
     }
@@ -269,7 +269,7 @@
       guide.setAttribute("x1", x); guide.setAttribute("x2", x); guide.style.opacity = 1;
       dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.style.opacity = 1;
       tip.hidden = false;
-      tip.innerHTML = `<small>${esc(new Date(p.t).toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" }))}</small><b>${esc(o.tip(p.y))}</b>`;
+      tip.innerHTML = `<small>${esc(new Date(p.t).toLocaleDateString("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }))}</small><b>${esc(o.tip(p.y))}</b>`;
       const tw = tip.offsetWidth;
       tip.style.left = clamp(x - tw / 2, 4, W - tw - 4) + "px";
       tip.style.top = Math.max(0, y - tip.offsetHeight - 12) + "px";
@@ -325,7 +325,7 @@
     tween("trees", n, (v) => { $("nsy-k-trees").textContent = fmt(Math.round(v)); });
     if (S.cohort) {
       const T = todayMs(), recent = S.cohort.filter((c) => c.t > T - 30 * DAY && c.t <= T).length;
-      $("nsy-k-trees-sub").textContent = recent ? "آخر ٣٠ يوماً: +" + fmt(recent) : "مزروعة وموثقة في سجل المبادرة";
+      $("nsy-k-trees-sub").textContent = recent ? "آخر 30 يوماً: +" + fmt(recent) : "مزروعة وموثقة في سجل المبادرة";
       const nowCo2 = avgCurrent(0) * n, potCo2 = avgPotential() * n;
       tween("co2", nowCo2, (v) => { const m = mass(v); $("nsy-k-co2").textContent = m.n; $("nsy-k-co2-u").textContent = " " + m.u + "/سنة"; });
       tween("o2", toO2(nowCo2), (v) => { const m = mass(v); $("nsy-k-o2").textContent = m.n; $("nsy-k-o2-u").textContent = " " + m.u + "/سنة"; });

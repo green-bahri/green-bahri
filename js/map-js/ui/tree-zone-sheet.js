@@ -185,7 +185,7 @@ export function openTreeZoneSheet(zone, polygon, map, options = {}) {
   const requestedId = zone.id;
   const showCount = (count) => {
     const el = sheet.body && sheet.body.querySelector("#treeZoneViews");
-    if (el && currentZone && currentZone.id === requestedId) el.textContent = count.toLocaleString("ar-SA");
+    if (el && currentZone && currentZone.id === requestedId) el.textContent = count.toLocaleString("ar-SA-u-nu-latn");
   };
 
   // نسجّل المشاهدة أولاً، وبعدها نجيب العدد (قبل كده كان العدد يتجاب قبل ما المشاهدة تتسجل فيبان قديم)

@@ -60,8 +60,8 @@
   const count = (path) => raw(path, { method: "HEAD", headers: { Prefer: "count=exact" } }).then((r) => parseInt((r.headers.get("content-range") || "").split("/")[1], 10) || 0);
 
   const imgUrl = (p) => cfg.url + "/storage/v1/object/public/gallery-photos/" + p;
-  const fmt = (d) => d ? new Date(d).toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" }) : "";
-  const num = (v) => Number(v || 0).toLocaleString("ar-EG");
+  const fmt = (d) => d ? new Date(d).toLocaleDateString("ar-EG-u-nu-latn", { year: "numeric", month: "short", day: "numeric" }) : "";
+  const num = (v) => Number(v || 0).toLocaleString("ar-EG-u-nu-latn");
   const speciesName = (id) => ((GB.species || []).find((s) => s.id === id) || {}).name || id || "—";
   const areaName = (id) => ((GB.areas || []).find((a) => a.id === id) || {}).name || (id || "غير محددة");
 
@@ -488,7 +488,7 @@
     const d = Math.floor(ms / DAY), hr = Math.floor((ms % DAY) / 3600e3), mn = Math.floor((ms % 3600e3) / 60e3);
     return "باقي " + (d ? num(d) + " يوم و" : "") + num(hr) + " ساعة" + (d ? "" : " و" + num(mn) + " دقيقة");
   }
-  const day = (d) => new Date(d).toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "short" });
+  const day = (d) => new Date(d).toLocaleDateString("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "short" });
 
   register({ id: "entries", label: "المشاركات", roles: ["admin"], order: 4,
     count: () => count("competition_entries?select=id&status=eq.pending"),

@@ -10,7 +10,7 @@
     if (!section || !range || !out) return;
 
     const PER_TREE = { shade: 50, co2: 22, o2: 16 };
-    const n = (v) => Math.round(v).toLocaleString("ar-EG");
+    const n = (v) => Math.round(v).toLocaleString("ar-EG-u-nu-latn");
     const els = {
       shade: document.getElementById("cc-shade"),
       co2: document.getElementById("cc-co2"),
@@ -87,20 +87,20 @@
 
   (function () {
     const goal = GB0.campaignGoal || 150;
-    document.getElementById("camp-goal").textContent = goal.toLocaleString("ar-EG");
+    document.getElementById("camp-goal").textContent = goal.toLocaleString("ar-EG-u-nu-latn");
     const bar = document.querySelector(".camp-bar"), fill = document.getElementById("camp-fill");
     bar.setAttribute("aria-valuemax", goal);
     (GB0.statsReady || Promise.resolve(null)).then((st) => {
       const cnt = st ? st.trees : 0;
-      document.getElementById("camp-n").textContent = cnt.toLocaleString("ar-EG");
+      document.getElementById("camp-n").textContent = cnt.toLocaleString("ar-EG-u-nu-latn");
       bar.setAttribute("aria-valuenow", cnt);
       requestAnimationFrame(() => requestAnimationFrame(() => (fill.style.width = Math.max(2, Math.min(100, (cnt / goal) * 100)) + "%")));
       const lp = GB0.lastPlanting, box = document.getElementById("th-last");
       if (!lp || !lp.date || !box) return;
       const d = new Date(lp.date);
       if (isNaN(d)) return;
-      document.getElementById("th-last-date").textContent = d.toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
-      document.getElementById("th-last-count").textContent = lp.count ? lp.count.toLocaleString("ar-EG") + (lp.count === 1 ? " شجرة" : lp.count === 2 ? " شجرتان" : lp.count <= 10 ? " أشجار" : " شجرة") : "";
+      document.getElementById("th-last-date").textContent = d.toLocaleDateString("ar-EG-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
+      document.getElementById("th-last-count").textContent = lp.count ? lp.count.toLocaleString("ar-EG-u-nu-latn") + (lp.count === 1 ? " شجرة" : lp.count === 2 ? " شجرتان" : lp.count <= 10 ? " أشجار" : " شجرة") : "";
       box.hidden = false;
     });
     const wa = document.getElementById("cta-wa");
@@ -135,7 +135,7 @@
     const el = document.createElement("article");
     const sp = speciesOf(t);
     el.className = "card tree is-" + t.status + (sp ? " has-photo" : "");
-    const date = new Date(t.date).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+    const date = new Date(t.date).toLocaleDateString("ar-EG-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
     el.innerHTML = `
       <div class="tree-photo" aria-hidden="true">${sp ? "" : ICON.leaf}</div>
       <span class="badge badge-${t.status}"></span>
@@ -165,8 +165,8 @@
       (!a || t.area === a) && (!c || t.college === c) && (!status || t.status === status));
     $("tree-grid").replaceChildren(...list.map(card));
     $("tree-count").textContent = list.length === trees.length
-      ? "كل الأشجار: " + list.length.toLocaleString("ar-EG")
-      : list.length.toLocaleString("ar-EG") + " من " + trees.length.toLocaleString("ar-EG") + " شجرة";
+      ? "كل الأشجار: " + list.length.toLocaleString("ar-EG-u-nu-latn")
+      : list.length.toLocaleString("ar-EG-u-nu-latn") + " من " + trees.length.toLocaleString("ar-EG-u-nu-latn") + " شجرة";
     $("tree-empty").hidden = list.length > 0;
     $("tree-grid").hidden = list.length === 0;
     $("f-reset").hidden = !(q || a || c || status);

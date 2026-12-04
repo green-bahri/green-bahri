@@ -724,7 +724,7 @@
     });
     if (!r.ok) { let detail = ""; try { detail = (await r.json()).message || ""; } catch (_) {} throw new Error(detail || "تعذّر رفع الصورة إلى التخزين."); }
   }
-  const dateLabel = (v) => v ? new Date(v).toLocaleDateString("ar", { year:"numeric", month:"short", day:"numeric" }) : "";
+  const dateLabel = (v) => v ? new Date(v).toLocaleDateString("ar-u-nu-latn", { year:"numeric", month:"short", day:"numeric" }) : "";
   function stateMessage(box, text, bad) { if (!box) return; box.innerHTML = '<p class="gxc-state' + (bad ? ' is-error' : '') + '">' + esc(text) + '</p>'; }
 
   async function loadBaseData() {
@@ -1075,7 +1075,7 @@
     if (!cf || !stage) return;
     const dotsBox = document.getElementById("cf-dots"), ambient = document.getElementById("cf-ambient");
     const n = SHOTS.length, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const toAr = (v) => String(v).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+    const toAr = (v) => String(v);   // أرقام إنجليزية
     let index = 0, timer = null, stopped = false;
     const drag = { x: 0, on: false, moved: false };
 
