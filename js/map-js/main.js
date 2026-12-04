@@ -21,7 +21,7 @@ const RESIZE_DEBOUNCE_MS = 150;
 function relocateMapControls() {
   const host = document.getElementById("map-page");
   if (!host) return;
-  const selectors = [".gps-btn", ".center-btn", ".zoom-container", ".menu-btn", ".base-layer-btn", ".search-container"];
+  const selectors = [".gps-btn", ".center-btn", ".zoom-container", ".layer-btn", ".menu-btn", ".base-layer-btn", ".search-container"];
   selectors.forEach((sel) => {
     document.querySelectorAll(sel).forEach((el) => {
       if (el.parentElement !== host) host.appendChild(el);
@@ -32,7 +32,8 @@ function relocateMapControls() {
 function measureNav() {
   const navWrap = document.querySelector(".nav-wrap");
   if (!navWrap) return;
-  const h = Math.ceil(navWrap.getBoundingClientRect().height);
+  const navEl = navWrap.querySelector(".nav");
+  const h = Math.ceil((navEl || navWrap).getBoundingClientRect().bottom);
   document.documentElement.style.setProperty("--nav-h", `${h}px`);
 }
 
@@ -93,13 +94,23 @@ async function start() {
   measureNav();
   window.addEventListener("load", measureNav, { signal });
   window.addEventListener("resize", measureNav, { signal });
-  if ("ResizeObserver" in window) {
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureNav);
+  // النافبار بيتبني بعد ما الصفحة تبدأ، فنراقبه لين يظهر ونقيسه، وبعدها نتابع أي تغيير في ارتفاعه
+  const watchNav = () => {
     const navWrap = document.querySelector(".nav-wrap");
-    if (navWrap) {
+    if (!navWrap) return false;
+    measureNav();
+    if ("ResizeObserver" in window) {
       const observer = new ResizeObserver(measureNav);
       observer.observe(navWrap);
       teardown.push(() => observer.disconnect());
     }
+    return true;
+  };
+  if (!watchNav()) {
+    const mo = new MutationObserver(() => { if (watchNav()) mo.disconnect(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    teardown.push(() => mo.disconnect());
   }
 
   let mapInstance = null;

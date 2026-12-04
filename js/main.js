@@ -221,7 +221,7 @@ function initLampRope(slot, wrap) {
   let dragging = false, tx = 0, ty = 0, offX = 0, offY = 0, moved = 0, toggled = false;
   let gust = 0, last = performance.now();
 
-  const setLen = () => { L = window.innerWidth < 900 ? 40 : 46; };   // طول الحبل بالبكسل (قصّره/طوّله من هنا)
+  const setLen = () => { L = window.innerWidth < 900 ? 30 : 34; };   // طول الحبل بالبكسل (قصّره/طوّله من هنا)
   const readAnchor = () => {
     const r = anchorEl.getBoundingClientRect();
     ax = r.left + r.width / 2; ay = r.top + r.height / 2;
