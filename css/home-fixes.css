@@ -132,17 +132,6 @@
     url("../assets/hero-night.webp") center 55% / cover no-repeat,
     linear-gradient(160deg, #06150e, #0d2a1d 55%, #0a1f15);
 }
-/* الموبايل والتابلت (أقل من 900px): نفس الصورة في الوضعين النهاري والليلي (assets/hero-mobile.webp) */
-@media (max-width: 899px) {
-  .hero,
-  [data-theme="dark"] .hero {
-    background:
-      linear-gradient(180deg, rgba(4,16,10,.30), rgba(4,16,10,.50)),
-      url("../assets/hero-mobile.webp") center center / cover no-repeat,
-      linear-gradient(160deg, #06150e, #0d2a1d 55%, #0a1f15);
-  }
-}
-
 /* اللابتوب (900px فأكثر): نهاري = hero-laptop-day.webp ، ليلي = hero-laptop-night.webp */
 @media (min-width: 900px) {
   .hero {
@@ -159,7 +148,7 @@
   }
 }
 
-/* الهاتف والتابلت (أقل من 900px): نهاري = hero-phone-day.webp ، الليلي يبقى hero-night.webp */
+/* الهاتف والتابلت (أقل من 900px): نهاري = hero-phone-day.webp ، والليلي يبقى على القاعدة الأصلية (hero-night.webp) */
 @media (max-width: 899px) {
   .hero {
     background:
