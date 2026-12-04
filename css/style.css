@@ -876,8 +876,13 @@ body:not(.has-hero) .glass-pill {
 }
 
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: vt-out .18s ease both; }
-::view-transition-new(root) { animation: vt-in .28s ease both; }
+::view-transition-old(root) { animation: vt-out .12s ease both; }
+::view-transition-new(root) { animation: vt-in .22s ease both; }
+/* النافبار يفضل ثابت في مكانه والمحتوى بس هو اللي يتبدل — فتحس إنها صفحة واحدة */
+.nav-wrap { view-transition-name: site-nav; }
+::view-transition-group(site-nav) { animation-duration: 0s; }
+::view-transition-old(site-nav) { display: none; }
+::view-transition-new(site-nav) { animation: none; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
@@ -950,3 +955,7 @@ body:not(.has-hero) .glass-pill {
 
 /* اسم الموقع في النافبار في الوضع الليلي (كان ياخد لون النص الغامق) */
 [data-theme="dark"] .nav-wrap.is-scrolled .brand-text strong { color: #e8f3ea; }
+
+
+/* لمس أسرع بدون المربع الأزرق وبدون تأخير الضغط في الموبايل */
+a, button, summary, [role="button"], label, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }

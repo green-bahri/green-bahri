@@ -541,8 +541,50 @@ function initPrefetch() {
   document.addEventListener("focusin", warm);
 }
 
+
+// بعد ما الصفحة الحالية تكمل: نحمّل في الخلفية باقي الصفحات (HTML + ملفات CSS/JS حقتها) فلما تضغط تفتح فوراً
+function initIdlePrefetch() {
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+  const seen = new Set();
+  const addLink = (href, as) => {
+    if (seen.has(href)) return;
+    seen.add(href);
+    const l = document.createElement("link");
+    l.rel = "prefetch"; l.href = href;
+    if (as) l.as = as;
+    document.head.appendChild(l);
+  };
+  document.querySelectorAll('link[rel="stylesheet"], script[src]').forEach((el) => seen.add(el.href || el.src));
+
+  const run = async () => {
+    const here = currentPage();
+    for (const p of PAGES) {
+      if (p.href === here || !/\.html?$/.test(p.href)) continue;
+      try {
+        const url = new URL(p.href, location.href).href;
+        const res = await fetch(url, { credentials: "same-origin" });   // الصفحة نفسها تتخزن في كاش المتصفح
+        if (!res.ok) continue;
+        const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+        doc.querySelectorAll('link[rel="stylesheet"]').forEach((l) => {
+          const u = new URL(l.getAttribute("href"), url);
+          if (u.origin === location.origin || u.hostname === "unpkg.com") addLink(u.href, "style");
+        });
+        doc.querySelectorAll("script[src]").forEach((sc) => {
+          const u = new URL(sc.getAttribute("src"), url);
+          if (u.origin === location.origin || u.hostname === "unpkg.com") addLink(u.href, "script");
+        });
+      } catch (e) { /* مش مشكلة: الصفحة بتتحمل عادي لما تضغط عليها */ }
+    }
+  };
+  const start = () => (window.requestIdleCallback ? requestIdleCallback(run, { timeout: 4000 }) : setTimeout(run, 2000));
+  if (document.readyState === "complete") setTimeout(start, 1500);
+  else window.addEventListener("load", () => setTimeout(start, 1500), { once: true });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initPrefetch();
+  initIdlePrefetch();
   buildHeader();
   initGlassNav();
   buildFooter();
