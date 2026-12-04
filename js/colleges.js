@@ -268,11 +268,13 @@
       for (const f of files) photos.push(await savePhotoRow(f, ctx, 'مساهمات الطلاب'));
       const count = Math.floor(Number(payload.get('trees_count')) || 1);
       if (count < 1 || count > 30) throw new Error('عدد الأشجار يجب أن يكون بين 1 و30 في كل مشاركة.');
-      const note = [location && ('الموقع: ' + location), team && ('الفريق: ' + team), baseDesc].filter(Boolean).join(' | ') || null;
+      const contributionKind = String(payload.get('tree_contribution_kind') || 'planted');
+      const kindLabel = contributionKind === 'provided' ? 'توفير شجرة للزراعة' : 'زراعة شجرة';
+      const note = [kindLabel, location && ('الموقع: ' + location), team && ('الفريق: ' + team), baseDesc].filter(Boolean).join(' | ');
       await insertRow('planting_submissions', Array.from({length: count}, (_, i) => ({
         id: uuid(), participant_id: participantId, college_id: college.id, planted_on: date,
         photo_id: photos[0].id, status: 'pending',
-        admin_note: 'شجرة ' + (i + 1) + ' من ' + count + (note ? ' | ' + note : '')
+        admin_note: note + ' | شجرة ' + (i + 1) + ' من ' + count
       })));
       return;
     }
@@ -280,15 +282,13 @@
     if (type === 'camera') {
       ctx.title = location ? 'عدسة — ' + location : 'عدسة Green Bahri';
       const contest = await openCompetition('lens');
-      const photos = [];
-      for (const f of files) photos.push(await savePhotoRow(f, ctx, contest ? 'مسابقة التصوير' : 'مساهمات الطلاب'));
-      if (contest) {
-        await insertRow('competition_entries', {
-          competition_id: contest.id, participant_id: participantId, college_id: college.id,
-          title: ctx.title, description: baseDesc || null, photo_id: photos[0].id, status: 'pending',
-          media_url: cfg.url + '/storage/v1/object/public/gallery-photos/' + photos[0].path.split('/').map(encodeURIComponent).join('/')
-        });
-      }
+      if (!contest) throw new Error('مسابقة الصورة غير مفتوحة حالياً.');
+      const photo = await savePhotoRow(files[0], ctx, 'مسابقة التصوير');
+      await insertRow('competition_entries', {
+        competition_id: contest.id, participant_id: participantId, college_id: college.id,
+        title: ctx.title, description: baseDesc || null, photo_id: photo.id, status: 'pending',
+        media_url: cfg.url + '/storage/v1/object/public/gallery-photos/' + photo.path.split('/').map(encodeURIComponent).join('/')
+      });
       return;
     }
 
@@ -309,10 +309,10 @@
   };
 
   const missionDetails = {
-    plant: {title:'ازرع ووثّق', intro:'سجّل عدد الأشجار التي زرعتها وأرفق صور التوثيق.', fields:'<label>عدد الأشجار المزروعة<input name="trees_count" type="number" min="1" step="1" required placeholder="مثلاً: 3"></label><label>موقع الزراعة<input name="location" required placeholder="الموقع داخل الجامعة"></label><label>تاريخ الزراعة<input name="activity_date" type="date" required></label>'},
-    water: {title:'إحياء مجرى المياه القديم', intro:'قدّم تفاصيل مشروع الإحياء وحدد أعضاء الفريق المشاركين، وأرفق صورة «قبل» أولاً ثم صورة «بعد» (بهذا الترتيب).', fields:'<label>موقع العمل<input name="location" required placeholder="حدد موقع مجرى المياه"></label><label>تاريخ التنفيذ<input name="activity_date" type="date" required></label><label>طبيعة الأعمال المنفذة<textarea name="work_details" rows="3" required placeholder="تنظيف، إزالة مخلفات، إصلاح..."></textarea></label>'},
-    camera: {title:'عدسة Green Bahri', intro:'أرسل صورك البيئية الأصلية مع وصف مكان وتاريخ التصوير.', fields:'<label>عدد الصور المرفقة<input name="photo_count" type="number" min="1" required placeholder="عدد الصور"></label><label>مكان التصوير<input name="location" required placeholder="أين التقطت الصور؟"></label><label>تاريخ التصوير<input name="activity_date" type="date" required></label>'},
-    video: {title:'فيديو يصنع الوعي', intro:'قدّم الفيديو التوعوي وبياناته: ارفعه على يوتيوب أو درايف (بصلاحية المشاهدة) وضع رابط المشاهدة هنا.', fields:'<label>عنوان الفيديو<input name="video_title" required placeholder="عنوان العمل"></label><label>رابط الفيديو<input name="video_url" type="url" required placeholder="https://..."></label><label>تاريخ الإنتاج<input name="activity_date" type="date" required></label>'}
+    plant: {title:'ازرع ووثّق', intro:'ازرع شجرة أو ساهم بتوفير شجرة للزراعة، ثم أرفق صورة الإثبات.', fields:'<label>نوع المساهمة<select name="tree_contribution_kind" required><option value="planted">زرعت الشجرة بنفسي</option><option value="provided">وفّرت شجرة للزراعة</option></select></label><label>عدد الأشجار<input name="trees_count" type="number" min="1" max="30" step="1" required value="1"></label><label>موقع الزراعة أو التسليم<input name="location" required placeholder="الموقع داخل الجامعة"></label><label>تاريخ الزراعة أو التوفير<input name="activity_date" type="date" required></label>'},
+    water: {title:'إحياء مجرى المياه القديم', intro:'حدد موقع العمل وطبيعة الأعمال المنفذة، وأرفق صورة «قبل» ثم صورة «بعد».', fields:'<label>موقع العمل<input name="location" required placeholder="حدد موقع مجرى المياه"></label><label>تاريخ التنفيذ<input name="activity_date" type="date" required></label><label>طبيعة الأعمال المنفذة<textarea name="work_details" rows="3" required placeholder="تنظيف، إزالة مخلفات، إصلاح..."></textarea></label>'},
+    camera: {title:'عدسة Green Bahri', intro:'مسابقة لاختيار صورة بيئية واحدة فائزة بين كليات الجامعة. أرسل صورة واحدة فقط.', fields:'<label>مكان التصوير<input name="location" required placeholder="أين التقطت الصورة؟"></label><label>تاريخ التصوير<input name="activity_date" type="date" required></label>'},
+    video: {title:'فيديو يصنع الوعي', intro:'مسابقة لاختيار فيديو توعوي واحد فائز بين كليات الجامعة. أرسل رابط الفيديو.', fields:'<label>عنوان الفيديو<input name="video_title" required placeholder="عنوان العمل"></label><label>رابط الفيديو<input name="video_url" type="url" required placeholder="https://..."></label><label>تاريخ الإنتاج<input name="activity_date" type="date" required></label>'}
   };
   const modal = $('#submission-modal');
   const form = $('#mission-submission-form');
@@ -406,7 +406,20 @@
     $('#form-mission-type').value=key;
     extraFields.innerHTML=detail.fields;
     const evidenceInput=form.querySelector('input[name="evidence"]');
-    if(evidenceInput){ evidenceInput.required = key !== 'video'; evidenceInput.closest('label').hidden = key === 'video'; }
+    if(evidenceInput){
+      evidenceInput.required = key !== 'video';
+      evidenceInput.closest('label').hidden = key === 'video';
+      evidenceInput.multiple = key === 'water' || key === 'plant';
+      evidenceInput.accept = 'image/*';
+      evidenceInput.closest('label').querySelector('small').textContent = key === 'water'
+        ? 'صورتان فقط: «قبل» ثم «بعد».'
+        : key === 'plant' ? 'أرفق صورة إثبات للشجرة أو الشتلة.' : 'أرفق صورة واحدة فقط للمسابقة.';
+    }
+    const dateField = extraFields.querySelector('input[name="activity_date"]');
+    if(dateField){
+      const today = new Date();
+      dateField.value = [today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+    }
     notice.textContent = typeof submitContribution === 'function'
       ? 'بعد الإرسال ستصل المشاركة إلى الإدارة للمراجعة والاعتماد.'
       : 'النموذج جاهز لاستقبال البيانات، لكن إرسالها للإدارة يحتاج ربط قاعدة بيانات المشروع أولاً.';
