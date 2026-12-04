@@ -255,13 +255,13 @@ function initLampRope(slot, wrap) {
     const wind = reduce.matches ? 0 : 1;
     for (let i = 1; i <= N; i++) {
       const p = pts[i], k = i / N;
-      const vx = (p.x - p.px) * 0.99, vy = (p.y - p.py) * 0.99;
+      const vx = (p.x - p.px) * 0.985, vy = (p.y - p.py) * 0.985;
       const w = wind * (Math.sin(t * 1.1 + i * 0.22) * 0.6 + Math.sin(t * 2.3 + 1) * 0.4) * 34 * k;
       p.px = p.x; p.py = p.y;
       p.x += vx + (w + gust * k) * dt * dt;
       p.y += vy + 1500 * dt * dt;
     }
-    gust *= 0.92;
+    gust *= 0.88;
 
     const end = pts[N];
     for (let it = 0; it < 10; it++) {
@@ -328,11 +328,11 @@ function initLampRope(slot, wrap) {
     let ly = window.scrollY;
     return () => {
       const dy = window.scrollY - ly; ly = window.scrollY;
-      if (!reduce.matches) gust = Math.max(-2600, Math.min(2600, gust + dy * 40));
+      if (!reduce.matches) gust = Math.max(-500, Math.min(500, gust + dy * 4));
     };
   })(), { passive: true });
   window.addEventListener("resize", reset, { passive: true });
-  if (!reduce.matches) setTimeout(() => { gust += 1800; }, 1200);
+  if (!reduce.matches) setTimeout(() => { gust += 500; }, 1200);
 }
 
 function initGlassNav() {
