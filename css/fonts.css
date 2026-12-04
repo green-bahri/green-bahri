@@ -1,0 +1,6 @@
+/* خط تجوال (Tajawal) مستضاف على الموقع نفسه — عربي + لاتيني في نفس الملف */
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/tajawal-v12-arabic_latin-regular.woff2") format("woff2"); }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/tajawal-v12-arabic_latin-500.woff2") format("woff2"); }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/tajawal-v12-arabic_latin-700.woff2") format("woff2"); }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 800; font-display: swap; src: url("../assets/fonts/tajawal-v12-arabic_latin-800.woff2") format("woff2"); }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 900; font-display: swap; src: url("../assets/fonts/tajawal-v12-arabic_latin-900.woff2") format("woff2"); }
