@@ -900,3 +900,9 @@
   .gx-podium .gxc-winner-info h3 { font-size: .86rem; }
   .gx-podium .gxc-winner-info p { font-size: .7rem; }
 }
+
+/* هيرو المعرض على الهاتف (أقل من 700px): صورة ثابتة بدل الفيديو — assets/gallery/hero-phone.webp */
+@media (max-width: 699px) {
+  .gx-hero-video { display: none !important; }
+  .gx-hero-media { background: url("../assets/gallery/hero-phone.webp") center 40% / cover no-repeat !important; }
+}

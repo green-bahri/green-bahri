@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/fonts/tajawal-v12-arabic_latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
   <link rel="stylesheet" href="css/style.css?v=16">
-  <link rel="stylesheet" href="css/gallery.css?v=8">
+  <link rel="stylesheet" href="css/gallery.css?v=9">
   <script>document.documentElement.classList.add("gx-js");setTimeout(function(){if(!window.__gxReady)document.documentElement.classList.remove("gx-js")},5000);</script>
   <script src="js/main.js?v=9" defer></script>
   <script src="js/data.js?v=3" defer></script>
@@ -30,6 +30,7 @@
     <section class="gx-hero" aria-labelledby="gx-title">
       <div class="gx-hero-media" aria-hidden="true">
         <video class="gx-hero-video" src="assets/gallery/hero-loop.mp4" poster="assets/gallery/hero-loop.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+        <script>if(window.matchMedia&&matchMedia("(max-width:699px)").matches){var v=document.querySelector(".gx-hero-video");if(v)v.remove();}</script>
       </div>
       <div class="gx-hero-shade" aria-hidden="true"></div>
       <div class="gx-rays" aria-hidden="true"><i></i><i></i><i></i></div>
