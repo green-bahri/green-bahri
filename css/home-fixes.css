@@ -110,12 +110,53 @@
   box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 4px 10px -4px rgba(0,0,0,.45);
 }
 
-/* ─── «اكتشف المبادرة» — صورة الغابة، وأغمق في الليلي ─── */
-[data-theme="dark"] #explore.vision {
-  background:
-    linear-gradient(rgba(2,14,8,.74), rgba(2,14,8,.86)),
-    url("../assets/forest.webp") center / cover no-repeat, #0a1f15;
-}
-
 /* لون النص الافتراضي في الليلي (theme-colors.css كان يثبّته غامق) */
 [data-theme="dark"] body { color: #f3f6f0; }
+
+
+/* =========================================================
+   صور الأقسام: كل قسم له صورة نهارية وصورة ليلية (assets/*-day.webp / *-night.webp)
+   الهيرو: hero-day / hero-night      اكتشف المبادرة: explore-day / explore-night
+   رؤيتنا : vision-day / vision-night (خلف طبقة كريمي/غامقة عشان الكروت تفضل واضحة)
+   لتغيير صورة: بدّل الملف بنفس الاسم، أو غيّر الموضع (center 55%) في السطر.
+   ========================================================= */
+
+/* الهيرو */
+.hero {
+  background:
+    url("../assets/hero-day.webp") center 45% / cover no-repeat,
+    linear-gradient(160deg, var(--green-950), #14532d 55%, var(--green-800));
+}
+[data-theme="dark"] .hero {
+  background:
+    url("../assets/hero-night.webp") center 55% / cover no-repeat,
+    linear-gradient(160deg, #06150e, #0d2a1d 55%, #0a1f15);
+}
+@media (min-width: 900px) {
+  .hero { background: url("../assets/hero-day.webp") center 45% / cover no-repeat, linear-gradient(160deg, var(--green-950), #14532d 55%, var(--green-800)); }
+  [data-theme="dark"] .hero { background: url("../assets/hero-night.webp") center 55% / cover no-repeat, linear-gradient(160deg, #06150e, #0d2a1d 55%, #0a1f15); }
+}
+
+/* اكتشف المبادرة */
+#explore.vision {
+  background:
+    linear-gradient(rgba(3,30,14,.55), rgba(3,30,14,.7)),
+    url("../assets/explore-day.webp") center 60% / cover no-repeat, #14532d;
+}
+[data-theme="dark"] #explore.vision {
+  background:
+    linear-gradient(rgba(2,14,8,.25), rgba(2,14,8,.5)),
+    url("../assets/explore-night.webp") center 22% / cover no-repeat, #0a1f15;
+}
+
+/* رؤيتنا: الصورة خفيفة وراها (الكريمي يغطيها 90%) والكروت تفضل بيضاء */
+#vision.vision {
+  background:
+    linear-gradient(rgba(248,246,240,.9), rgba(248,246,240,.95)),
+    url("../assets/vision-day.webp") center 55% / cover no-repeat, #F8F6F0;
+}
+[data-theme="dark"] #vision.vision {
+  background:
+    linear-gradient(rgba(9,20,14,.82), rgba(12,23,18,.92)),
+    url("../assets/vision-night.webp") center 28% / cover no-repeat, #0c1712;
+}

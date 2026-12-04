@@ -9,11 +9,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="preload" as="image" href="assets/hero-poster.webp" media="(max-width: 899px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/hero-desktop.webp" media="(min-width: 900px)" fetchpriority="high">
+  <script>
+    /* نحدد الوضع بدري (عشان ما يرمش) ونحمّل صورة الهيرو الخاصة بالوضع الحالي أول */
+    (function () {
+      try {
+        var t = localStorage.getItem("gb-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = t;
+        var l = document.createElement("link");
+        l.rel = "preload"; l.as = "image"; l.fetchPriority = "high";
+        l.href = "assets/hero-" + (t === "dark" ? "night" : "day") + ".webp";
+        document.head.appendChild(l);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css?v=15">
   <link rel="stylesheet" href="css/home.css?v=27">
-  <link rel="stylesheet" href="css/home-fixes.css?v=4">
+  <link rel="stylesheet" href="css/home-fixes.css?v=6">
   <script src="js/main.js?v=6" defer></script>
   <script src="js/data.js?v=3" defer></script>
   <script src="js/home.js?v=7" defer></script>
@@ -23,7 +34,6 @@
   <div id="site-header"></div>
   <main>
     <section id="home" class="hero">
-      <video class="hero-video" data-src="assets/hero.mp4" poster="assets/hero-poster.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="hero-content">
         <div class="hero-card">
           <h1>بحري <em class="hl">تُزهر</em></h1>
@@ -100,5 +110,15 @@
   <div id="sticky-cta" class="sticky-cta" aria-hidden="true"><a href="trees.html" tabindex="-1">ازرع أثر الآن</a></div>
   <div id="toast" class="toast" role="status" hidden></div>
   <div id="site-footer"></div>
+  <script>
+    /* بعد ما الصفحة تكمل تحميل: نجهّز صور الوضع التاني في الخلفية، فلما تسحب الحبل تتبدل الصور فوراً بدون تحميل */
+    window.addEventListener("load", function () {
+      var go = function () {
+        var other = document.documentElement.dataset.theme === "dark" ? "day" : "night";
+        ["hero", "explore", "vision"].forEach(function (n) { new Image().src = "assets/" + n + "-" + other + ".webp"; });
+      };
+      (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(go);
+    });
+  </script>
 </body>
   </html>
