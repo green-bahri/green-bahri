@@ -262,3 +262,6 @@ body.sheet-open #map-page .search-container {
 /* إصلاح النصوص داخل الـ Nav */
 [data-theme="dark"] body.map-page .brand-text strong { color: #fff; }
 [data-theme="dark"] body.map-page .brand-text small { color: var(--color-natural); }
+
+/* الخط تجوال لكل عناصر الخريطة (Leaflet كان يستخدم خط النظام للتسميات والشارات) */
+.leaflet-container, .map-area-label, .map-area-label__text, .tz-count-badge, .tz-count-badge span { font-family: var(--font, "Tajawal", system-ui, sans-serif); }

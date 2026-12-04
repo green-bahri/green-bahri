@@ -23,8 +23,10 @@ const ZONE_STYLE_SELECTED = Object.freeze({
   weight: 3
 });
 
-const TREE_SVG =
-  '<svg viewBox="0 0 24 24" width="12" height="12" fill="#145a32" aria-hidden="true"><path d="M12 2L4 14h5v5h6v-5h5L12 2z"/></svg>';
+const TREE_SVG = `
+<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+  <path d="M12 2C9.5 2 7.5 3.5 6.5 5.5C4.5 5.5 3 7 3 9C3 10.5 3.8 11.8 5 12.5C4.6 13.2 4.4 13.9 4.4 14.6C4.4 17 6.4 19 8.8 19H11V22H13V19H15.2C17.6 19 19.6 17 19.6 14.6C19.6 13.9 19.4 13.2 19 12.5C20.2 11.8 21 10.5 21 9C21 7 19.5 5.5 17.5 5.5C16.5 3.5 14.5 2 12 2Z"/>
+</svg>`;
 
 const treeZonesLayer = L.layerGroup();
 const treeZoneLabelsLayer = L.layerGroup();
@@ -283,18 +285,17 @@ export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
     polygon._zone = zone;
 
     let label = null;
-    if (total > 0) {
-      const lat = parseFloat(zone.lat);
-      const lng = parseFloat(zone.lng);
-      const center =
-        Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : polygon.getBounds().getCenter();
-      label = L.marker(center, {
-        icon: createCountIcon(total),
-        interactive: false,
-        keyboard: false,
-        zIndexOffset: 500
-      });
-    }
+if (total > 0) {
+  // إجبار الأيقونة على التواجد في منتصف المضلع الهندسي دائماً
+  const center = polygon.getBounds().getCenter();
+  
+  label = L.marker(center, {
+    icon: createCountIcon(total),
+    interactive: false,
+    keyboard: false,
+    zIndexOffset: 500
+  });
+}
 
     const entry = { id, zone, polygon, label, keys, visible: false };
     zoneEntries.set(id, entry);
