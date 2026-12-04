@@ -22,17 +22,19 @@ let currentZone = null;
 let mapInstance = null;
 let handlersBound = false;
 
-const VIEWED_KEY = "tz-viewed";
-const viewedZones = new Set();
-try {
-  JSON.parse(sessionStorage.getItem(VIEWED_KEY) || "[]").forEach((id) => viewedZones.add(String(id)));
-} catch (_) { }
+// كل فتحة منطقة تُحسب مشاهدة، لكن نفس الزول لو فتح نفس المنطقة تاني خلال 10 دقايق ما تتكرر (عشان ما يتلاعب بالعدد)
+const VIEWED_KEY = "tz-viewed-at";
+const VIEW_COOLDOWN_MS = 10 * 60 * 1000;
+let viewedAt = {};
+try { viewedAt = JSON.parse(localStorage.getItem(VIEWED_KEY) || "{}") || {}; } catch (_) { viewedAt = {}; }
 
 function markViewedOnce(zoneId) {
   const id = String(zoneId);
-  if (viewedZones.has(id)) return false;
-  viewedZones.add(id);
-  try { sessionStorage.setItem(VIEWED_KEY, JSON.stringify([...viewedZones])); } catch (_) {}
+  const now = Date.now();
+  if (viewedAt[id] && now - viewedAt[id] < VIEW_COOLDOWN_MS) return false;
+  viewedAt[id] = now;
+  for (const k of Object.keys(viewedAt)) if (now - viewedAt[k] > VIEW_COOLDOWN_MS) delete viewedAt[k];
+  try { localStorage.setItem(VIEWED_KEY, JSON.stringify(viewedAt)); } catch (_) {}
   return true;
 }
 
@@ -181,16 +183,17 @@ export function openTreeZoneSheet(zone, polygon, map, options = {}) {
   if (mapInstance) fitZoneInView(mapInstance, polygon, zone, { animate: options.animate !== false });
 
   const requestedId = zone.id;
-  getTreeZoneViewCount(requestedId)
-    .then((count) => {
-      const el = sheet.body && sheet.body.querySelector("#treeZoneViews");
-      if (el && currentZone && currentZone.id === requestedId) {
-        el.textContent = count.toLocaleString("ar-SA");
-      }
-    })
-    .catch(() => {});
+  const showCount = (count) => {
+    const el = sheet.body && sheet.body.querySelector("#treeZoneViews");
+    if (el && currentZone && currentZone.id === requestedId) el.textContent = count.toLocaleString("ar-SA");
+  };
 
-  if (markViewedOnce(requestedId)) trackTreeZoneView(requestedId);
+  // نسجّل المشاهدة أولاً، وبعدها نجيب العدد (قبل كده كان العدد يتجاب قبل ما المشاهدة تتسجل فيبان قديم)
+  const tracked = markViewedOnce(requestedId) ? trackTreeZoneView(requestedId) : Promise.resolve(false);
+  getTreeZoneViewCount(requestedId).then(showCount).catch(() => {});
+  tracked
+    .then((ok) => (ok ? getTreeZoneViewCount(requestedId).then(showCount) : null))
+    .catch(() => {});
 }
 
 export function openZoneById(zoneId, options = {}) {

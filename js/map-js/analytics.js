@@ -13,20 +13,23 @@ function sendRows(rows) {
   return runQuery((signal) => supabase.from(TABLE).insert(rows).abortSignal(signal), SEND_TIMEOUT_MS);
 }
 
+// يرجع true لو المشاهدة اتسجلت فعلاً في قاعدة البيانات (عشان الواجهة تحدّث العدد)
 export async function trackTreeZoneView(zoneId) {
-  if (!zoneId) return;
+  if (!zoneId) return false;
   const row = { zone_id: zoneId, event_type: "view" };
 
   if (!navigator.onLine) {
     await enqueuePendingEvent(row);
-    return;
+    return false;
   }
 
   try {
     await sendRows([row]);
+    return true;
   } catch (error) {
     if (error && error.transient) await enqueuePendingEvent(row);
-    else console.debug("[Analytics] تعذّر تسجيل المشاهدة:", error);
+    else console.warn("[Analytics] ما اتسجلت المشاهدة (غالباً صلاحيات INSERT في Supabase):", error);
+    return false;
   }
 }
 
