@@ -921,3 +921,32 @@ body:not(.has-hero) .glass-pill {
 }
 @media (min-width: 900px) { .scroll-progress { display: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-wrap, .scroll-progress { transition: none; } }
+
+
+/* ===== الحبل الطويل للمبة (يتأرجح ويُسحب لتبديل الوضع) ===== */
+.lamp-switch.has-rope .lamp-pull { display: none; }
+.lamp-rope {
+  position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 51;
+  overflow: visible; pointer-events: none; transition: opacity .3s;
+  --rope: #6fa183; --rope-bead: #245c45; --rope-glow: rgba(0, 0, 0, .35);
+}
+.lamp-rope path { fill: none; stroke: var(--rope); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lamp-rope-bead {
+  position: fixed; left: 0; top: 0; width: 44px; height: 44px; z-index: 52;
+  display: grid; place-items: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; will-change: transform; transition: opacity .3s;
+  --rope-bead: #245c45; --rope-glow: rgba(0, 0, 0, .35);
+}
+.lamp-rope-bead::before {
+  content: ""; width: 15px; height: 15px; border-radius: 50%; background: var(--rope-bead);
+  border: 1.5px solid rgba(255, 255, 255, .85); box-shadow: 0 2px 6px var(--rope-glow); transition: transform .15s;
+}
+.lamp-rope-bead:hover::before, .lamp-rope-bead.is-grab::before { transform: scale(1.3); }
+.lamp-rope-bead.is-grab { cursor: grabbing; }
+[data-theme="dark"] .lamp-rope { --rope: rgba(255, 255, 255, .55); }
+[data-theme="dark"] .lamp-rope-bead { --rope-bead: #fef9c3; --rope-glow: rgba(254, 249, 195, .65); }
+.nav-wrap.nav-hide ~ .lamp-rope, .nav-wrap.nav-hide ~ .lamp-rope-bead { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .lamp-rope, .lamp-rope-bead, .lamp-rope-bead::before { transition: none; } }
+
+/* اسم الموقع في النافبار في الوضع الليلي (كان ياخد لون النص الغامق) */
+[data-theme="dark"] .nav-wrap.is-scrolled .brand-text strong { color: #e8f3ea; }

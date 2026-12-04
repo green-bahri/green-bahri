@@ -94,6 +94,7 @@ function buildHeader() {
               <line class="lamp-cord-top" x1="22" y1="-2" x2="22" y2="13"/>
               <ellipse class="lamp-bulb" cx="22" cy="27" rx="4.2" ry="3.2"/>
               <path class="lamp-shade" d="M7 27 A15 14 0 0 1 37 27 Z"/>
+              <circle class="lamp-anchor" cx="33" cy="27" r="1" fill="transparent"/>
               <g class="lamp-pull">
                 <line class="lamp-pull-line" x1="33" y1="24" x2="33" y2="38"/>
                 <circle class="lamp-bead" cx="33" cy="40.5" r="2.6"/>
@@ -112,6 +113,7 @@ function buildHeader() {
   window.addEventListener("scroll", onScroll, { passive: true });
   initNavAutoHide(wrap);
   initLampSwing();
+  initLampRope(slot, wrap);
 }
 
 // الموبايل: النافبار يختفي لما تنزل، ويظهر لما ترجع لفوق، وخط أخضر رفيع فوق يوريك وصلت وين في الصفحة
@@ -191,6 +193,146 @@ function initLampSwing() {
   mq.addEventListener && mq.addEventListener("change", (e) => {
     if (e.matches) { angle = 0; vel = 0; btn.style.removeProperty("--lamp-angle"); }
   });
+}
+
+// الحبل الطويل: يتأرجح كأن الهوا بيحركه، واسحبه بالماوس أو الإصبع لتبديل الوضع الليلي/النهاري
+function initLampRope(slot, wrap) {
+  const btn = document.getElementById("theme-toggle");
+  const anchorEl = btn && btn.querySelector(".lamp-anchor");
+  if (!btn || !anchorEl || document.body.classList.contains("map-page")) return;
+  btn.classList.add("has-rope");
+
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "lamp-rope");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(NS, "path");
+  svg.appendChild(path);
+  const bead = document.createElement("div");
+  bead.className = "lamp-rope-bead";
+  bead.title = "اسحب الحبل لتبديل الوضع الليلي";
+  slot.append(svg, bead);
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const N = 12;                 // عدد حلقات الحبل
+  const PULL_AT = 1.16;         // لو انسحب لأكتر من 116% من طوله يبدل الوضع
+  const MAX_PULL = 1.3;         // أقصى شدّ
+  let L = 110, ax = 0, ay = 0, pts = [];
+  let dragging = false, tx = 0, ty = 0, offX = 0, offY = 0, moved = 0, toggled = false;
+  let gust = 0, last = performance.now();
+
+  const setLen = () => { L = window.innerWidth < 900 ? 100 : 112; };
+  const readAnchor = () => {
+    const r = anchorEl.getBoundingClientRect();
+    ax = r.left + r.width / 2; ay = r.top + r.height / 2;
+  };
+  const reset = () => {
+    setLen(); readAnchor(); pts = [];
+    for (let i = 0; i <= N; i++) {
+      const y = ay + (i * L) / N;
+      pts.push({ x: ax, y, px: ax, py: y });
+    }
+  };
+  reset();
+
+  function step(dt, t) {
+    readAnchor();
+    let seg = L / N;
+    if (dragging) {
+      let dx = tx - ax, dy = ty - ay;
+      let d = Math.hypot(dx, dy) || 1;
+      if (d > L * MAX_PULL) { tx = ax + (dx / d) * L * MAX_PULL; ty = ay + (dy / d) * L * MAX_PULL; d = L * MAX_PULL; }
+      seg = (Math.max(1, d / L) * L) / N;
+      if (!toggled && d >= L * PULL_AT) {
+        toggled = true;
+        toggleTheme();
+        if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+      }
+    }
+    const a0 = pts[0];
+    a0.x = a0.px = ax; a0.y = a0.py = ay;
+
+    const wind = reduce.matches ? 0 : 1;
+    for (let i = 1; i <= N; i++) {
+      const p = pts[i], k = i / N;
+      const vx = (p.x - p.px) * 0.99, vy = (p.y - p.py) * 0.99;
+      const w = wind * (Math.sin(t * 1.1 + i * 0.22) * 0.6 + Math.sin(t * 2.3 + 1) * 0.4) * 34 * k;
+      p.px = p.x; p.py = p.y;
+      p.x += vx + (w + gust * k) * dt * dt;
+      p.y += vy + 1500 * dt * dt;
+    }
+    gust *= 0.92;
+
+    const end = pts[N];
+    for (let it = 0; it < 10; it++) {
+      if (dragging) { end.x = tx; end.y = ty; end.px = tx; end.py = ty; }
+      for (let i = 0; i < N; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 1e-4;
+        const diff = (d - seg) / d;
+        const wa = i === 0 ? 0 : 1;
+        const wb = dragging && i + 1 === N ? 0 : 1;
+        const sum = wa + wb;
+        if (!sum) continue;
+        a.x += (dx * diff * wa) / sum; a.y += (dy * diff * wa) / sum;
+        b.x -= (dx * diff * wb) / sum; b.y -= (dy * diff * wb) / sum;
+      }
+    }
+  }
+
+  function draw() {
+    let d = `M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 1; i < N; i++) {
+      const p = pts[i], q = pts[i + 1];
+      d += ` Q${p.x.toFixed(1)} ${p.y.toFixed(1)} ${((p.x + q.x) / 2).toFixed(1)} ${((p.y + q.y) / 2).toFixed(1)}`;
+    }
+    d += ` L${pts[N].x.toFixed(1)} ${pts[N].y.toFixed(1)}`;
+    path.setAttribute("d", d);
+    bead.style.transform = `translate(${(pts[N].x - 22).toFixed(1)}px, ${(pts[N].y - 22).toFixed(1)}px)`;
+  }
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 1 / 30);
+    last = now;
+    if (!wrap.classList.contains("nav-hide") && dt > 0) { step(dt, now / 1000); draw(); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  bead.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    e.preventDefault();
+    dragging = true; toggled = false; moved = 0;
+    offX = pts[N].x - e.clientX; offY = pts[N].y - e.clientY;
+    tx = pts[N].x; ty = pts[N].y;
+    bead.classList.add("is-grab");
+    try { bead.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  bead.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const nx = e.clientX + offX, ny = e.clientY + offY;
+    moved += Math.abs(nx - tx) + Math.abs(ny - ty);
+    tx = nx; ty = ny;
+  });
+  const release = () => {
+    if (!dragging) return;
+    dragging = false;
+    bead.classList.remove("is-grab");
+    if (!toggled && moved < 10) toggleTheme();   // لمسة خفيفة على الحبل برضو تبدّل
+  };
+  bead.addEventListener("pointerup", release);
+  bead.addEventListener("pointercancel", () => { dragging = false; bead.classList.remove("is-grab"); });
+
+  window.addEventListener("scroll", (() => {
+    let ly = window.scrollY;
+    return () => {
+      const dy = window.scrollY - ly; ly = window.scrollY;
+      if (!reduce.matches) gust = Math.max(-2600, Math.min(2600, gust + dy * 40));
+    };
+  })(), { passive: true });
+  window.addEventListener("resize", reset, { passive: true });
+  if (!reduce.matches) setTimeout(() => { gust += 1800; }, 1200);
 }
 
 function initGlassNav() {

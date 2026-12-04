@@ -49,3 +49,73 @@
   .vision .cards-2 .card { padding: 1.6rem 1.5rem; }
   .tile { min-height: 22rem; }
 }
+
+
+/* =========================================================
+   الوضع النهاري / الليلي للصفحة الرئيسية
+   - «رؤيتنا»: كريمي في النهاري، وأخضر غامق جداً في الليلي
+   - «اكتشف المبادرة»: خلفية الغابة، وتغمق أكتر في الليلي
+   - الهيرو وكرت الأرقام والفوتر: غامقين في الوضعين (فوق صورة)
+   ========================================================= */
+
+/* ─── «رؤيتنا» — النهاري (الافتراضي) ─── */
+#vision.vision {
+  color: var(--color-text);
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(164,195,162,.28), transparent 55%),
+    radial-gradient(ellipse at 10% 100%, rgba(232,176,74,.10), transparent 50%),
+    #F8F6F0;
+}
+#vision.vision .eyebrow { color: #245C45; background: rgba(36,92,69,.08); border-color: rgba(36,92,69,.22); }
+#vision.vision .section-head h2 { color: #173F30 !important; }
+#vision.vision .mark { color: #A8741A; }
+#vision.vision .cards-2 .card {
+  --accent: #245C45;
+  background-color: #fff;
+  border: 1px solid rgba(36,92,69,.14);
+  box-shadow: 0 14px 34px -18px rgba(23,63,48,.35);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+#vision.vision .cards-2 .card:hover { background-color: #fff; border-color: rgba(36,92,69,.4); }
+#vision.vision .cards-2 .card h3 { color: #245C45; }
+#vision.vision .cards-2 .card p { color: #3d4a42; }
+#vision.vision .cards-2 .card::after { color: rgba(232,176,74,.22); }
+#vision.vision .cards-2 .card-icon.liquid-glass {
+  background: #E8F1E9; border-color: rgba(36,92,69,.28); color: #245C45;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 10px -4px rgba(36,92,69,.35);
+}
+
+/* ─── «رؤيتنا» — الليلي ─── */
+[data-theme="dark"] #vision.vision {
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(36,92,69,.40), transparent 55%),
+    linear-gradient(180deg, #0c1712, #10241b);
+}
+[data-theme="dark"] #vision.vision .eyebrow { color: #b9f5c6; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); }
+[data-theme="dark"] #vision.vision .section-head h2 { color: #fff !important; }
+[data-theme="dark"] #vision.vision .mark { color: var(--sun-soft); }
+[data-theme="dark"] #vision.vision .cards-2 .card {
+  --accent: #a4c3a2;
+  background-color: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.16);
+  box-shadow: 0 10px 26px rgba(0,0,0,.35);
+}
+[data-theme="dark"] #vision.vision .cards-2 .card:hover { background-color: rgba(255,255,255,.1); border-color: rgba(164,195,162,.55); }
+[data-theme="dark"] #vision.vision .cards-2 .card h3 { color: var(--sun-soft); }
+[data-theme="dark"] #vision.vision .cards-2 .card p { color: rgba(255,255,255,.8); }
+[data-theme="dark"] #vision.vision .cards-2 .card::after { color: rgba(232,176,74,.2); }
+[data-theme="dark"] #vision.vision .cards-2 .card-icon.liquid-glass {
+  background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.5); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 4px 10px -4px rgba(0,0,0,.45);
+}
+
+/* ─── «اكتشف المبادرة» — صورة الغابة، وأغمق في الليلي ─── */
+[data-theme="dark"] #explore.vision {
+  background:
+    linear-gradient(rgba(2,14,8,.74), rgba(2,14,8,.86)),
+    url("../assets/forest.webp") center / cover no-repeat, #0a1f15;
+}
+
+/* لون النص الافتراضي في الليلي (theme-colors.css كان يثبّته غامق) */
+[data-theme="dark"] body { color: #f3f6f0; }
