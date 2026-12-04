@@ -231,7 +231,7 @@
   const submitContribution = async payload => {
     const type = payload.get('mission_type');
     const name = String(payload.get('student_name') || '').trim();
-    const phone = String(payload.get('phone') || '').trim() || null;
+    const phone = null; // لا يُطلب رقم الهاتف من الطلاب
     const collegeName = String(payload.get('college') || '').trim();
     const college = collegesSource.find(c => String(c.name).trim() === collegeName);
     if (!college) throw new Error('اختر اسم الكلية من القائمة المقترحة.');
@@ -330,7 +330,6 @@
   const FIELD_MESSAGES = {
     student_name: 'اكتب اسمك الكامل.',
     college: 'اختر كليتك من القائمة.',
-    phone: 'اكتب رقم هاتفك للتواصل.',
     trees_count: 'اكتب عدد الأشجار التي زرعتها.',
     location: 'اكتب الموقع.',
     activity_date: 'اختر التاريخ.',
@@ -376,7 +375,6 @@
         if (el.type === 'file' && !(el.files && el.files.length)) return showFieldError(el, base), false;
         if (el.type !== 'checkbox' && el.type !== 'file' && !value) return showFieldError(el, base), false;
       }
-      if (el.name === 'phone' && value && value.replace(/\D/g, '').length < 7) return showFieldError(el, 'رقم الهاتف غير صحيح، اكتبه كاملاً (7 أرقام على الأقل).'), false;
       if (el.type === 'number' && value) {
         const n = Number(value);
         if (!Number.isFinite(n) || (el.min !== '' && n < Number(el.min))) return showFieldError(el, 'اكتب رقماً صحيحاً (' + el.min + ' أو أكثر).'), false;
@@ -414,14 +412,6 @@
       evidenceInput.closest('label').querySelector('small').textContent = key === 'water'
         ? 'صورتان فقط: «قبل» ثم «بعد».'
         : key === 'plant' ? 'أرفق صورة إثبات للشجرة أو الشتلة.' : 'أرفق صورة واحدة فقط للمسابقة.';
-    }
-    const phoneInput = form.querySelector('input[name="phone"]');
-    if(phoneInput){
-      const noPhone = key === 'plant'; // «ازرع ووثّق» بدون رقم هاتف
-      phoneInput.closest('label').hidden = noPhone;
-      phoneInput.disabled = noPhone;
-      phoneInput.required = !noPhone;
-      if(noPhone) phoneInput.value = '';
     }
     const dateField = extraFields.querySelector('input[name="activity_date"]');
     if(dateField){
