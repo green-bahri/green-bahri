@@ -622,3 +622,34 @@ html, body {
     background-position: center top, center top !important;
   }
 }
+
+/* ===== تعديلات v6: بطاقة علوية موحّدة، مهام أقصر، خلفية، دمج الأوسمة ===== */
+html body, .champ{background:#e8efe3}
+.champ .ch-top-card{border-radius:30px;overflow:hidden;background:#fff;border:1px solid #d3e0cf;box-shadow:0 18px 44px #173f3020}
+.champ .ch-top-card .ch-hero{border-radius:0;min-height:400px}
+.champ .ch-top-card .campus-feature{margin:0;border:0;border-radius:0;box-shadow:none;border-top:1px solid #d3e0cf}
+.champ .mission{background:#fff;border-color:#d3e0cf}
+.champ .mission-art{height:120px}
+.champ .mission-body{min-height:0;padding:15px 16px 18px}
+.champ .mission h3{margin:0 0 6px;min-height:0}
+.champ .mission p{min-height:0;margin:0 0 12px;font-size:13px;line-height:1.7}
+.champ .mission-points{display:flex;flex-direction:column;gap:6px;background:none;padding:0;border-radius:0;font-size:12px}
+.champ .pt-chip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 10px;border-radius:12px;background:#edf3ea;color:#245c45;font-weight:800;line-height:1.5}
+.champ .pt-chip i{font-style:normal;background:#245c45;color:#fff;border-radius:8px;padding:0 7px;font-size:11px}
+.champ .awards-dialog{width:min(720px,100%)}
+.champ .awards-dialog .badge-grid{display:grid;gap:12px;margin-top:14px}
+.champ .awards-dialog .award-card{min-height:0}
+.champ .creators-section .heading-actions{display:flex;align-items:center;gap:10px}
+@media(max-width:900px){.champ .mission-art{height:110px}}
+@media(max-width:620px){
+  .champ .ch-top-card{border-radius:22px}
+  .champ .ch-top-card .ch-hero{min-height:470px}
+  .champ .mission-art{height:95px}
+  .champ .mission-body{padding:10px}
+  .champ .mission h3{font-size:14px}
+  .champ .mission p{font-size:11px;min-height:0}
+  .champ .mission-points{font-size:10px}
+  .champ .pt-chip{padding:4px 7px;gap:5px}
+  .champ .pt-chip i{font-size:9px}
+  .champ .creators-section .heading-actions{flex-wrap:wrap}
+}

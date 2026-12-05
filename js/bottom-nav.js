@@ -5,7 +5,7 @@
   const ic = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
   const ITEMS = [
     { href: "index.html", label: "الرئيسية", icon: ic('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>') },
-    { href: "colleges.html", label: "البطولة", icon: ic('<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>') },
+    { href: "colleges.html", label: "البطولة", icon: ic('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>') },
     { href: "gallery.html", label: "المعرض", icon: ic('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>') },
     { href: "map.html", label: "الخريطة", icon: ic('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/>') },
     { href: "trees.html", label: "ازرع أثر", icon: ic('<path d="M12 22v-9"/><path d="M12 13c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5Z"/>'), main: true },

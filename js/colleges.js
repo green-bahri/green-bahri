@@ -163,6 +163,13 @@
   if (heroPointsTrigger) heroPointsTrigger.addEventListener('click', openPoints);
   $$('[data-close-points]').forEach(el => el.addEventListener('click', closePoints));
 
+  const awardsModal = $('#awards-modal');
+  const awardsTrigger = $('#open-awards');
+  const setAwards = open => { if (!awardsModal) return; awardsModal.hidden = !open; document.body.classList.toggle('points-open', open); if (!open && awardsTrigger) awardsTrigger.focus(); };
+  if (awardsTrigger) awardsTrigger.addEventListener('click', () => setAwards(true));
+  $$('[data-close-awards]').forEach(el => el.addEventListener('click', () => setAwards(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && awardsModal && !awardsModal.hidden) setAwards(false); });
+
   // ===== إرسال المشاركات إلى قاعدة البيانات (كلها بحالة pending بانتظار الإدارة) =====
   const uuid = () => crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c === 'x' ? r : (r&3|8)).toString(16); });
   const authHeaders = {apikey: cfg.key || '', Authorization: 'Bearer ' + (cfg.key || '')};
