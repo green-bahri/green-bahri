@@ -163,6 +163,17 @@
   if (heroPointsTrigger) heroPointsTrigger.addEventListener('click', openPoints);
   $$('[data-close-points]').forEach(el => el.addEventListener('click', closePoints));
 
+  // نافذة صغيرة للنقاط داخل بطاقة المهمة (علامة ⓘ)
+  const closePops = except => $$('.pt-pop').forEach(pop => { if (pop !== except && !pop.hidden) { pop.hidden = true; const b = pop.previousElementSibling; if (b) b.setAttribute('aria-expanded', 'false'); } });
+  $$('[data-pt-toggle]').forEach(btn => {
+    const pop = btn.nextElementSibling;
+    btn.addEventListener('click', e => { e.stopPropagation(); closePops(pop); pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); });
+    btn.addEventListener('keydown', e => e.stopPropagation());
+    pop.addEventListener('click', e => e.stopPropagation());
+  });
+  document.addEventListener('click', () => closePops(null));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePops(null); });
+
   const awardsModal = $('#awards-modal');
   const awardsTrigger = $('#open-awards');
   const setAwards = open => { if (!awardsModal) return; awardsModal.hidden = !open; document.body.classList.toggle('points-open', open); if (!open && awardsTrigger) awardsTrigger.focus(); };

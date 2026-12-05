@@ -653,3 +653,25 @@ html body, .champ{background:#e8efe3}
   .champ .pt-chip i{font-size:9px}
   .champ .creators-section .heading-actions{flex-wrap:wrap}
 }
+
+/* ===== v7: صور كاملة، علامة ⓘ للنقاط، خلفية أوضح ===== */
+html body, .champ{background:#d5e2cc}
+.champ .mission-photo-art, .champ .mission-art.mission-photo-art{height:auto;aspect-ratio:auto;background:#fff}
+.champ .mission-photo{height:auto;width:100%;object-fit:contain}
+.champ .mission-body{position:relative}
+.champ .pt-info{display:inline-flex;align-items:center;gap:5px;border:1px solid #c9dac6;background:#f1f6ef;color:#245c45;border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.champ .pt-info:hover,.champ .pt-info[aria-expanded="true"]{background:#245c45;color:#fff;border-color:#245c45}
+.champ .pt-pop[hidden]{display:none}
+.champ .pt-pop{position:absolute;z-index:6;inset-inline:12px;bottom:68px;background:#173f30;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 14px 30px #06170d55;animation:ptIn .2s var(--ease)}
+.champ .pt-pop ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.champ .pt-pop li{display:flex;flex-direction:column;font-size:12.5px;line-height:1.5}
+.champ .pt-pop li b{color:#cfe6c8;font-size:11.5px}
+.champ .pt-pop li span{font-weight:800}
+@keyframes ptIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.champ .mission{overflow:visible}
+.champ .mission-photo-art{border-radius:19px 19px 0 0;overflow:hidden}
+@media(max-width:620px){.champ .pt-info{font-size:10.5px;padding:3px 8px}.champ .pt-pop{inset-inline:6px;bottom:52px;padding:9px 11px}.champ .pt-pop li{font-size:11px}}
+html, body{
+  background-color:#c9dcc0 !important;
+  background-image:linear-gradient(rgba(201,220,192,.45),rgba(201,220,192,.45)),url('../assets/green-bahri-leaf-background.webp') !important;
+}
