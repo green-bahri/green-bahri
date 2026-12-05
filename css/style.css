@@ -959,3 +959,17 @@ body:not(.has-hero) .glass-pill {
 
 /* لمس أسرع بدون المربع الأزرق وبدون تأخير الضغط في الموبايل */
 a, button, summary, [role="button"], label, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* ===== فوتر مصغّر (كل الصفحات) ===== */
+html .footer{padding:1.1rem 0 .8rem;border-top-width:2px}
+html .footer::after{display:none}
+html .footer .footer-grid{grid-template-columns:1fr auto;gap:1rem;align-items:center}
+html .footer .brand-mark{width:2rem;height:2rem;font-size:.7rem}
+html .footer .brand-text strong{font-size:.9rem}
+html .footer .brand-text small{font-size:.68rem}
+html .footer-about{margin-top:.4rem;font-size:.76rem;line-height:1.5;max-width:20rem}
+html .footer-college{gap:.6rem}
+html .footer-college img{width:2.6rem;height:2.6rem;box-shadow:0 0 0 2px rgba(164,195,162,.35)}
+html .footer-college p{font-size:.72rem;line-height:1.45}
+html .footer-bottom{margin-top:.7rem;padding-top:.6rem;font-size:.7rem}
+@media(max-width:560px){html .footer .footer-grid{grid-template-columns:1fr;gap:.7rem}}
