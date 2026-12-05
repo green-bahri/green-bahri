@@ -173,11 +173,25 @@
 
   // نافذة صغيرة للنقاط داخل بطاقة المهمة (علامة ⓘ)
   const closePops = except => $$('.pt-pop').forEach(pop => { if (pop !== except && !pop.hidden) { pop.hidden = true; const b = pop.previousElementSibling; if (b) b.setAttribute('aria-expanded', 'false'); } });
+  const anyPopOpen = () => $$('.pt-pop').some(p => !p.hidden);
   $$('[data-pt-toggle]').forEach(btn => {
     const pop = btn.nextElementSibling;
-    btn.addEventListener('click', e => { e.stopPropagation(); closePops(pop); pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); });
+    const card = btn.closest('.mission');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = pop.hidden;
+      closePops(pop);
+      pop.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) { // يظهر فوق زر النقاط مباشرة
+        const bodyTop = btn.closest('.mission-body').offsetTop;
+        pop.style.bottom = (card.offsetHeight - (bodyTop + btn.offsetTop) + 8) + 'px';
+      }
+    });
     btn.addEventListener('keydown', e => e.stopPropagation());
     pop.addEventListener('click', e => e.stopPropagation());
+    // لو النافذة مفتوحة، الضغط على البطاقة يقفلها فقط ولا يفتح البطاقة
+    card.addEventListener('click', e => { if (anyPopOpen() && !e.target.closest('.pt-info, .pt-pop')) { e.stopImmediatePropagation(); closePops(null); } }, true);
   });
   document.addEventListener('click', () => closePops(null));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePops(null); });
