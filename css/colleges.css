@@ -675,3 +675,33 @@ html, body{
   background-color:#c9dcc0 !important;
   background-image:linear-gradient(rgba(201,220,192,.45),rgba(201,220,192,.45)),url('../assets/green-bahri-leaf-background.webp') !important;
 }
+
+/* ===== v8: حركة وتفاصيل صغيرة (تتعطل مع prefers-reduced-motion) ===== */
+.champ .gb-progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:300;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,#245c45,#7fb069,#cba85c);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .champ .ch-reveal:not(.is-visible) :is(.mission,.stat,.award-card,.pod-place,.ranking-list>*,.impact-metrics>div,.creator-empty,.section-heading>div){opacity:0;transform:translateY(26px)}
+  .champ .ch-reveal.is-visible :is(.mission,.stat,.award-card,.pod-place,.ranking-list>*,.impact-metrics>div,.creator-empty,.section-heading>div){animation:gbUp .7s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
+  .champ .mission:nth-child(2),.champ .stat:nth-child(2),.champ .pod-place:nth-child(2),.champ .impact-metrics>div:nth-child(2){--i:1}
+  .champ .mission:nth-child(3),.champ .stat:nth-child(3),.champ .pod-place:nth-child(3),.champ .impact-metrics>div:nth-child(3){--i:2}
+  .champ .mission:nth-child(4){--i:3}
+  .champ .ranking-list>*:nth-child(n+2){--i:1}.champ .ranking-list>*:nth-child(n+4){--i:2}.champ .ranking-list>*:nth-child(n+6){--i:3}
+  @keyframes gbUp{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+  /* تكبير خفيف للصورة وتتبّع المؤشر على البطاقة */
+  .champ .mission-photo{transition:transform .8s var(--ease)}
+  .champ .mission:hover .mission-photo{transform:scale(1.05)}
+  .champ .mission{--mx:50%;--my:50%}
+  .champ .mission:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx) var(--my),#7fb06926,transparent 60%);z-index:2}
+  .champ .mission:hover:before{opacity:1}
+  /* خط تحت العنوان يُرسم عند الظهور */
+  .champ .section-heading h2{position:relative;display:inline-block}
+  .champ .section-heading h2:after{content:"";position:absolute;inset-inline-start:0;bottom:-6px;height:3px;width:0;border-radius:3px;background:#7fb069;transition:width .9s .25s var(--ease)}
+  .champ .ch-reveal.is-visible .section-heading h2:after{width:56%}
+  /* ضغطة الأزرار */
+  .champ button,.champ .mission-cta{transition:transform .15s,background .2s,color .2s}
+  .champ button:active,.champ .mission:active .mission-cta{transform:scale(.96)}
+  /* دوران الميدالية عند المرور على الوسام وصعود الأرقام */
+  .champ .award-card:hover .award-medal-image{transform:rotate(-6deg) scale(1.07)}
+  .champ .award-medal-image{transition:transform .5s var(--ease)}
+  .champ .pod-place.first .medal{animation:gbFloat 3.2s ease-in-out infinite}
+  @keyframes gbFloat{50%{transform:translateY(-6px)}}
+}

@@ -163,6 +163,14 @@
   if (heroPointsTrigger) heroPointsTrigger.addEventListener('click', openPoints);
   $$('[data-close-points]').forEach(el => el.addEventListener('click', closePoints));
 
+  // شريط تقدّم القراءة + تتبّع المؤشر على بطاقات المهام
+  if (!reduced) {
+    const bar = document.createElement('div'); bar.className = 'gb-progress'; $('.champ').appendChild(bar);
+    const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+    addEventListener('scroll', upd, {passive:true}); upd();
+    $$('.mission').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+  }
+
   // نافذة صغيرة للنقاط داخل بطاقة المهمة (علامة ⓘ)
   const closePops = except => $$('.pt-pop').forEach(pop => { if (pop !== except && !pop.hidden) { pop.hidden = true; const b = pop.previousElementSibling; if (b) b.setAttribute('aria-expanded', 'false'); } });
   $$('[data-pt-toggle]').forEach(btn => {
