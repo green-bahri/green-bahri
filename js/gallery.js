@@ -8,39 +8,15 @@
     whatsappText: "السلام عليكم، عندي لقطة من فعاليات جرين بحري وأريد مشاركتها في المعرض.",
   };
 
-  const SHOTS = [
-    {
-      id: "seedlings", src: "assets/gallery/about.webp", sm: "assets/gallery/about-sm.webp", w: 1600, h: 1200,
-      title: "شتلات جاهزة للزراعة", cat: "الشتلة", focus: "55% 60%",
-      alt: "أيدٍ تتناول شتلات مزهرة في أكياسها من صندوق سيارة نقل",
-      photographer: "", year: null, area: null, approved: true,
-    },
-    {
-      id: "team", src: "assets/gallery/team.webp", sm: "assets/gallery/team-sm.webp", w: 1400, h: 1867,
-      title: "أعضاء الفريق", cat: "الفريق", focus: "50% 55%",
-      alt: "أعضاء الفريق يجلسون معاً حول طاولة ويتابعون العمل على حاسوب محمول",
-      photographer: "", year: null, area: null, approved: true,
-    },
-    {
-      id: "sprout", src: "assets/gallery/g1.webp", sm: "assets/gallery/g1-sm.webp", w: 1600, h: 994,
-      title: "شتلة صغيرة", cat: "الشتلة", focus: "42% 40%",
-      alt: "شتلة صغيرة خضراء نبتت في تربة محفورة وسط ساحة ترابية",
-      photographer: "", year: null, area: null, approved: true,
-    },
-    {
-      id: "planting", src: "assets/gallery/g4.webp", sm: "assets/gallery/g4-sm.webp", w: 1600, h: 1063,
-      title: "غرس الشتلة", cat: "الزراعة", focus: "40% 55%",
-      alt: "شاب منحنٍ يغرس شتلة بيديه في أرض الجامعة وخلفه زملاؤه يعملون",
-      photographer: "", year: null, area: null, approved: true,
-    },
-
-  ];
+  // صور الحكاية (الفصول الأربعة) محذوفة مؤقتاً لحين توفّر صور حقيقية.
+  // لإضافة صورة: أضف عنصراً هنا (id, src, sm, w, h, title, cat, focus, alt, approved:true) ثم اربطه بالفصل بـ photo في STORY.
+  const SHOTS = [];
 
   const STORY = [
-    { title: "الشتلة", sub: "بداية الحكاية.", text: "", photo: "sprout" },
-    { title: "الزراعة", sub: "أول أثر.", text: "", photo: "planting" },
+    { title: "الشتلة", sub: "بداية الحكاية.", text: "", photo: null },
+    { title: "الزراعة", sub: "أول أثر.", text: "", photo: null },
     { title: "الري", sub: "استمرار الحياة.", text: "", photo: null },
-    { title: "الفريق", sub: "الأيدي التي صنعت الفرق.", text: "", photo: "team" },
+    { title: "الفريق", sub: "الأيدي التي صنعت الفرق.", text: "", photo: null },
   ];
 
   const $ = (s, r) => (r || document).querySelector(s);
@@ -583,8 +559,6 @@
     const box = $("#compare");
     if (!box) return;
     let list2 = (GB.compare || []).filter((c) => c && c.before && c.after);
-    const demo = !list2.length && /[?&]demo=1/.test(location.search);
-    if (demo) list2 = [{ title: "نموذج للشكل فقط", before: "assets/gallery/g1.webp", after: "assets/gallery/g4.webp", demo: true }];
 
     if (!list2.length) {
       box.innerHTML =
@@ -598,7 +572,7 @@
         '<div class="gx-ba"><img class="gx-ba-after" alt="" loading="lazy" decoding="async"><img class="gx-ba-before" alt="" loading="lazy" decoding="async">' +
         '<span class="gx-ba-tag b">قبل</span><span class="gx-ba-tag a">بعد</span><div class="gx-ba-handle"></div>' +
         '<input type="range" min="0" max="100" value="50" aria-label="حرّك لمقارنة صورة المكان قبل الزراعة وبعدها"></div>' +
-        (c.title ? "<figcaption>" + esc(c.title) + (c.demo ? '<br><span class="gx-demo-flag">نموذج تجريبي للشكل: ليست صور قبل/بعد حقيقية</span>' : "") + "</figcaption>" : "");
+        (c.title ? "<figcaption>" + esc(c.title) + "" + "</figcaption>" : "");
       const wrap = $(".gx-ba", card), input = $("input", card);
       const a = $(".gx-ba-after", card), b = $(".gx-ba-before", card);
       a.src = c.after; a.alt = (c.title || "المكان") + " بعد الزراعة";
@@ -1064,11 +1038,12 @@
 (function () {
   "use strict";
     const SHOTS = [
+      { src: "assets/gallery/campus-road.webp", alt: "طريق مظلّل بالأشجار داخل الجامعة والطلاب يمشون فيه", pos: "50% 60%" },
+      { src: "assets/gallery/campus-lawn.webp", alt: "طلاب يجلسون على العشب في ظل الأشجار داخل الجامعة" },
+      { src: "assets/gallery/campus-mural.webp", alt: "جدارية على جدار الجامعة ببصمات الأيدي وعلم السودان" },
+      { src: "assets/gallery/campus-building.webp", alt: "مبنى جامعي ومسار مرصوف تظلّله الأشجار" },
       { src: "assets/g4.jpg", alt: "طلاب يزرعون شتلة في الجامعة" },
-      { src: "assets/team.webp", alt: "فريق جرين بحري أثناء العمل على الموقع", pos: "center 50%" },
-      { src: "assets/g3.webp", alt: "مساحة خضراء داخل الجامعة" },
       { src: "assets/g1.jpg", alt: "شتلة صغيرة بعد زراعتها" },
-      { src: "assets/g2.webp", alt: "من فعاليات المبادرة" },
       { src: "assets/about.jpg", alt: "من فعاليات المبادرة" },
     ];
     const cf = document.getElementById("cf"), stage = document.getElementById("cf-stage");
