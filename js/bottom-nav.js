@@ -8,7 +8,7 @@
     { href: "colleges.html", label: "البطولة", icon: ic('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>') },
     { href: "gallery.html", label: "المعرض", icon: ic('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>') },
     { href: "map.html", label: "الخريطة", icon: ic('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/>') },
-    { href: "trees.html", label: "ازرع أثر", icon: ic('<path d="M12 22v-9"/><path d="M12 13c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5Z"/>'), main: true },
+    { href: "trees.html", label: "ازرع أثر", icon: ic('<path d="M12 22v-9"/><path d="M12 13c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5Z"/>') },
   ];
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const page = here === "" ? "index.html" : here;

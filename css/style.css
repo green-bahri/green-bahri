@@ -980,3 +980,8 @@ html{scrollbar-color:#2f9467 #d9ead3;scrollbar-width:auto}
 ::-webkit-scrollbar-track{background:#d9ead3}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3fae78,#2f9467);border-radius:10px;border:3px solid #d9ead3}
 ::-webkit-scrollbar-thumb:hover{background:#1f7a52}
+
+/* على الجوال: القائمة العلوية مخفية من أول رسم للصفحة (الشريط السفلي بديلها) كي لا تومض ثم تختفي */
+@media (max-width: 899px) {
+  html:not(.no-bn) .nav-links { display: none !important; }
+}

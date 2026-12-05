@@ -1,6 +1,6 @@
 (function () {
   /* الشريط السفلي (تجريبي): ملف مستقل. لو حذفت js/bottom-nav.js يرجع كل شيء كما كان من غير أي تعديل آخر. */
-  const s = document.createElement("script"); s.src = "js/bottom-nav.js?v=1"; s.defer = true; s.onerror = () => {}; document.head.appendChild(s);
+  const s = document.createElement("script"); s.src = "js/bottom-nav.js?v=2"; s.defer = true; s.onerror = () => document.documentElement.classList.add("no-bn"); document.head.appendChild(s);
 })();
 /* تحسين الموبايل: الشريط العلوي ينسحب عند النزول ويرجع عند الصعود (على الجوال فقط) */
 (function () {
