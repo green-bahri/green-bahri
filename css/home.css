@@ -401,7 +401,7 @@
   .hero-actions { justify-content: flex-start; }
 }
 
-.hero-card h1 .hl {
+.hero-card h1 .hl { padding-block: .3em .12em;
   background: linear-gradient(180deg, var(--sun-soft) 10%, var(--sun) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
   filter: drop-shadow(0 3px 16px rgba(0,0,0,.45));

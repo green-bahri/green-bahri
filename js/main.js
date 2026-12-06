@@ -406,7 +406,7 @@ function buildFooter() {
           </div>
           <div class="footer-college">
             <img src="assets/college-logo.webp" alt="شعار علوم الحاسوب — جامعة بحري" width="96" height="98" loading="lazy">
-            <p>تنفيذ طلاب<br><strong>علوم حاسوب 23/24</strong><br>جامعة بحري</p>
+            <p>تصميم وتنفيذ الموقع<br><strong>طلاب علوم حاسوب 23/24</strong><br>جامعة بحري</p>
           </div>
         </div>
         <p class="footer-bottom">© ${year} جرين بحري — جامعة بحري</p>

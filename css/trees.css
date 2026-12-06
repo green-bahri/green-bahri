@@ -668,7 +668,7 @@
   max-width: 52rem; margin: 1.1rem auto .9rem; color: #fff;
   font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.12; text-shadow: 0 4px 30px rgba(0, 0, 0, .35);
 }
-.th-hero h1 em {
+.th-hero h1 em { padding-block: .3em .12em; /* يوسّع منطقة التدرج عشان ما تنقطع نقاط الثاء والهمزة */
   font-style: normal; background: linear-gradient(90deg, #b6f5c6, #5fd08a);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
