@@ -2,6 +2,7 @@
 
 import { showToast } from "./ui/toast.js";
 import { SPECIES } from "./config.js";
+import { getZonePhotos } from "./zone-photos.js";
 
 const LABEL_MIN_ZOOM = 17;
 const AREA_LABEL_MIN_ZOOM = 16;
@@ -188,27 +189,48 @@ function normalizeSpeciesKey(key) {
   return ALL_SPECIES_KEYS.includes(key) ? key : FALLBACK_SPECIES_KEY;
 }
 
-function createCountIcon(total) {
+function createCountIcon(total, hasPhoto) {
+  const cam = hasPhoto ? '<i class="tz-cam" aria-label="فيها صور">\u{1F4F7}</i>' : "";
   return L.divIcon({
     className: "tree-zone-count-marker",
-    html: `<div class="tz-count-badge">${TREE_SVG}<span>${total}</span></div>`,
-    iconSize: [40, 24],
-    iconAnchor: [20, 12]
+    html: `<div class="tz-count-badge">${TREE_SVG}<span>${total || ""}</span>${cam}</div>`,
+    iconSize: [hasPhoto ? 64 : 40, 24],
+    iconAnchor: [hasPhoto ? 32 : 20, 12]
+  });
+}
+
+/* لون المنطقة حسب كثافة الأشجار: من أخضر فاتح إلى زمردي غامق */
+function densityStyle(total, max) {
+  const t = max > 0 ? Math.min(1, total / max) : 0;
+  const mix = (a, b) => Math.round(a + (b - a) * t);
+  const fill = `rgb(${mix(168, 11)},${mix(224, 143)},${mix(99, 90)})`;
+  const stroke = `rgb(${mix(110, 6)},${mix(190, 88)},${mix(90, 52)})`;
+  const base = { ...ZONE_STYLE, fillColor: fill, color: stroke, fillOpacity: 0.32 + t * 0.2 };
+  return { base, hover: { ...base, fillOpacity: base.fillOpacity + 0.15 }, selected: { ...base, color: "#f2c94c", weight: 4, fillOpacity: 0.62 } };
+}
+
+function makePulse(polygon) {
+  return L.marker(polygon.getBounds().getCenter(), {
+    icon: L.divIcon({ className: "tz-pulse", html: "<span></span><span></span>", iconSize: [0, 0] }),
+    interactive: false, keyboard: false, zIndexOffset: -50
   });
 }
 
 function entryStyle(entry) {
-  return entry.id === selectedZoneId ? ZONE_STYLE_SELECTED : ZONE_STYLE;
+  const st = entry.styles || {};
+  return entry.id === selectedZoneId ? (st.selected || ZONE_STYLE_SELECTED) : (st.base || ZONE_STYLE);
 }
 
 function setEntryVisible(entry, visible) {
   if (entry.visible === visible) return;
   entry.visible = visible;
   if (visible) {
+    if (entry.glow) treeZonesLayer.addLayer(entry.glow);
     treeZonesLayer.addLayer(entry.polygon);
     if (entry.label) treeZoneLabelsLayer.addLayer(entry.label);
   } else {
     treeZonesLayer.removeLayer(entry.polygon);
+    if (entry.glow) treeZonesLayer.removeLayer(entry.glow);
     if (entry.label) treeZoneLabelsLayer.removeLayer(entry.label);
   }
 }
@@ -258,6 +280,18 @@ export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
     .map((zone, index) => ({ zone, index, area: boxArea(zone) }))
     .sort((a, b) => b.area - a.area);
 
+  // حجم المنطقة النسبي بين المناطق المتشابهة الاسم (لربط الصور)
+  const norm = (n) => String(n || "").trim();
+  const groups = new Map();
+  ordered.forEach(({ zone, area }) => { const k = norm(zone && zone.name); if (!k) return; (groups.get(k) || groups.set(k, []).get(k)).push({ zone, area }); });
+  groups.forEach((arr) => {
+    if (arr.length !== 2 || arr[0].area === arr[1].area) return;
+    const [big, small] = arr[0].area > arr[1].area ? arr : [arr[1], arr[0]];
+    big.zone._size = "large"; small.zone._size = "small";
+  });
+  const totalOf = (z) => Object.values((z && z.species_counts) || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+  const maxTotal = Math.max(0, ...zones.map(totalOf));
+
   ordered.forEach(({ zone, index }) => {
     const latlngs = zone && zone.polygon;
     if (!Array.isArray(latlngs) || latlngs.length < 3) return;
@@ -284,25 +318,33 @@ export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
     });
     polygon._zone = zone;
 
+    const styles = densityStyle(total, maxTotal);
+    polygon.setStyle(styles.base);
+    const glow = L.polygon(latlngs, {
+      color: styles.base.color, weight: 12, opacity: 0.2, fill: false,
+      renderer: zoneRenderer || undefined, interactive: false, noClip: true, smoothFactor: 0, className: "tz-glow"
+    });
+    const hasPhoto = getZonePhotos(zone).length > 0;
+
     let label = null;
-if (total > 0) {
+if (total > 0 || hasPhoto) {
   // إجبار الأيقونة على التواجد في منتصف المضلع الهندسي دائماً
   const center = polygon.getBounds().getCenter();
   
   label = L.marker(center, {
-    icon: createCountIcon(total),
+    icon: createCountIcon(total, hasPhoto),
     interactive: false,
     keyboard: false,
     zIndexOffset: 500
   });
 }
 
-    const entry = { id, zone, polygon, label, keys, visible: false };
+    const entry = { id, zone, polygon, glow, label, keys, styles, visible: false };
     zoneEntries.set(id, entry);
 
     if (canHover) {
       polygon.on("mouseover", () => {
-        if (entry.id !== selectedZoneId) polygon.setStyle(ZONE_STYLE_HOVER);
+        if (entry.id !== selectedZoneId) polygon.setStyle(entry.styles.hover);
       });
       polygon.on("mouseout", () => polygon.setStyle(entryStyle(entry)));
     }
@@ -311,7 +353,7 @@ if (total > 0) {
       polygon.on("click", () => onZoneClick(zone, polygon, mapInstance));
     }
 
-    if (entry.id === selectedZoneId) polygon.setStyle(ZONE_STYLE_SELECTED);
+    if (entry.id === selectedZoneId) polygon.setStyle(entry.styles.selected);
     setEntryVisible(entry, matchesFilter(entry));
   });
 
@@ -324,10 +366,13 @@ export function highlightZone(zoneId) {
 
   if (previous) previous.polygon.setStyle(entryStyle(previous));
 
+  if (previous && previous.pulse) { previous.pulse.remove(); previous.pulse = null; }
+
   const next = zoneEntries.get(selectedZoneId);
   if (next) {
-    next.polygon.setStyle(ZONE_STYLE_SELECTED);
+    next.polygon.setStyle(next.styles ? next.styles.selected : ZONE_STYLE_SELECTED);
     if (next.visible) next.polygon.bringToFront();
+    if (next.visible && treeZonesLayer._map) { next.pulse = makePulse(next.polygon); next.pulse.addTo(treeZonesLayer._map); }
   }
 }
 

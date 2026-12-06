@@ -1,0 +1,49 @@
+/* theme-legend.css — لمسات «الأسطورية»: توهّج المناطق، نبض المحددة، كاميرا الصور، معرض الصور، أجواء سينمائية.
+   لحذفها كلها: احذف سطر الربط في map.html. */
+
+/* أجواء الخريطة: تعتيم خفيف على الأطراف */
+#map::after{content:"";position:absolute;inset:0;z-index:450;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(6,23,13,.38) 100%)}
+
+/* توهّج حدود المناطق */
+.tz-glow{filter:blur(3px)}
+
+/* نبض المنطقة المحددة */
+.tz-pulse{position:relative;pointer-events:none}
+.tz-pulse span{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border:3px solid #f2c94c;opacity:0;background:radial-gradient(circle,#f2c94c33,transparent 70%)}
+@media(prefers-reduced-motion:no-preference){
+  .tz-pulse span{animation:tzPulse 2.4s ease-out infinite}
+  .tz-pulse span+span{animation-delay:1.2s}
+  @keyframes tzPulse{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+  .tree-zone-count-marker .tz-count-badge{transition:transform .25s}
+  .tree-zone-count-marker:hover .tz-count-badge{transform:scale(1.12)}
+}
+
+/* علامة الكاميرا على المناطق التي فيها صور */
+.tz-cam{font-style:normal;margin-inline-start:4px;font-size:12px;line-height:1;filter:drop-shadow(0 1px 2px #0006)}
+
+/* معرض الصور داخل الشيت */
+.tzp-gallery{margin:2px -4px 0}
+.tzp-gal-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 4px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tzp-gal-track::-webkit-scrollbar{display:none}
+.tzp-gal-item{position:relative;flex:0 0 86%;max-width:420px;aspect-ratio:4/3;border:0;padding:0;border-radius:18px;overflow:hidden;scroll-snap-align:center;cursor:zoom-in;background:#e5eee6;box-shadow:0 8px 22px -8px #173f3055}
+.tzp-gal-item:only-child{flex-basis:100%;max-width:none}
+.tzp-gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tzp-gal-item:hover img{transform:scale(1.05)}
+.tzp-gal-item:after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(6,23,13,.82));pointer-events:none}
+.tzp-gal-cap{position:absolute;z-index:1;inset:auto 12px 10px 12px;color:#fff;font-size:13px;font-weight:700;line-height:1.5;text-align:start;text-shadow:0 1px 6px #0008}
+.tzp-gal-tag{position:absolute;z-index:1;top:10px;inset-inline-start:10px;padding:3px 11px;border-radius:999px;background:#f2c94c;color:#3b2f06;font-size:12px;font-weight:900;box-shadow:0 4px 10px #0004}
+.tzp-gal-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.tzp-gal-dots i{width:7px;height:7px;border-radius:50%;background:#b9ccbd;transition:.25s}
+.tzp-gal-dots i.on{width:20px;border-radius:6px;background:#245c45}
+
+/* عارض الصور بملء الشاشة */
+.tz-lightbox{position:fixed;inset:0;z-index:3000;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;padding:14px;background:rgba(6,17,11,.92);backdrop-filter:blur(8px);opacity:0;transition:opacity .2s}
+.tz-lightbox[hidden]{display:none}
+.tz-lightbox.on{opacity:1}
+.tz-lightbox figure{margin:0;display:grid;gap:10px;justify-items:center;min-width:0}
+.tz-lightbox img{max-width:100%;max-height:78vh;border-radius:14px;box-shadow:0 20px 60px #000a;object-fit:contain}
+.tz-lightbox figcaption{color:#e8f1e9;font-size:15px;font-weight:700;text-align:center;max-width:620px}
+.tz-lb-close{position:absolute;top:12px;inset-inline-start:12px;width:42px;height:42px;border:0;border-radius:50%;background:#ffffff22;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.tz-lb-nav{width:44px;height:44px;border:0;border-radius:50%;background:#ffffff22;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.tz-lightbox.single .tz-lb-nav{visibility:hidden}
+@media(max-width:560px){.tz-lb-nav{width:36px;height:36px;font-size:24px}.tz-lightbox{padding:8px}}

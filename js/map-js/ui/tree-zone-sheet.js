@@ -8,6 +8,7 @@ import { SPECIES } from "../config.js";
 import { highlightZone, getZoneEntry } from "../map.js";
 import { setZoneInUrl, buildZoneUrl } from "../url-state.js";
 import { copyText } from "../utils.js";
+import { getZonePhotos } from "../zone-photos.js";
 
 const MAX_FIT_ZOOM = 18;
 const SIDE_PADDING = 16;
@@ -59,7 +60,8 @@ function getSpeciesName(key) {
   return sp ? sp.ar : key;
 }
 
-function buildContent(zone) {
+
+function buildContent(zone) {
   const rows = [];
   let total = 0;
 
@@ -115,6 +117,19 @@ function getSpeciesName(key) {
         <span>تنقّل إلى المنطقة</span>
       </a>` : "";
 
+  const photos = getZonePhotos(zone);
+  const galleryHtml = photos.length ? `
+      <section class="tzp-gallery" aria-label="صور المنطقة">
+        <div class="tzp-gal-track" data-gal-track>
+          ${photos.map((p, i) => `<button type="button" class="tzp-gal-item" data-photo="${i}" aria-label="تكبير الصورة ${i + 1}">
+            <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption)}" loading="lazy" decoding="async">
+            ${p.tag ? `<span class="tzp-gal-tag">${escapeHtml(p.tag)}</span>` : ""}
+            <span class="tzp-gal-cap">${escapeHtml(p.caption)}</span>
+          </button>`).join("")}
+        </div>
+        ${photos.length > 1 ? `<div class="tzp-gal-dots" aria-hidden="true">${photos.map((_, i) => `<i${i === 0 ? ' class="on"' : ""}></i>`).join("")}</div>` : ""}
+      </section>` : "";
+
   return `
     <div class="tzp">
       <header class="tzp-header">
@@ -125,6 +140,8 @@ function getSpeciesName(key) {
           <span class="tzp-college__name">${escapeHtml(zone.college)}</span>
         </div>` : ""}
       </header>
+
+      ${galleryHtml}
 
       <section class="tzp-hero" aria-label="إجمالي الأشجار">
         <span class="tzp-hero__num">${total}</span>
@@ -215,9 +232,56 @@ function fitZoneInView(map, polygon, zone, { animate = true } = {}) {
   });
 }
 
+/* عارض الصور بملء الشاشة */
+let lightbox = null;
+function openLightbox(photos, start) {
+  if (!lightbox) {
+    lightbox = document.createElement("div");
+    lightbox.className = "tz-lightbox";
+    lightbox.hidden = true;
+    lightbox.innerHTML = `<button type="button" class="tz-lb-close" aria-label="إغلاق">×</button>
+      <button type="button" class="tz-lb-nav tz-lb-prev" aria-label="السابقة">›</button>
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button type="button" class="tz-lb-nav tz-lb-next" aria-label="التالية">‹</button>`;
+    document.body.appendChild(lightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox || e.target.closest(".tz-lb-close")) closeLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") lightbox._go(1);
+      if (e.key === "ArrowRight") lightbox._go(-1);
+    });
+    lightbox.querySelector(".tz-lb-next").addEventListener("click", () => lightbox._go(1));
+    lightbox.querySelector(".tz-lb-prev").addEventListener("click", () => lightbox._go(-1));
+  }
+  let i = start;
+  const show = () => {
+    const p = photos[i];
+    lightbox.querySelector("img").src = p.src;
+    lightbox.querySelector("img").alt = p.caption;
+    lightbox.querySelector("figcaption").textContent = p.caption;
+    lightbox.classList.toggle("single", photos.length < 2);
+  };
+  lightbox._go = (d) => { i = (i + d + photos.length) % photos.length; show(); };
+  show();
+  lightbox.hidden = false;
+  requestAnimationFrame(() => lightbox.classList.add("on"));
+}
+function closeLightbox() {
+  if (!lightbox) return;
+  lightbox.classList.remove("on");
+  setTimeout(() => { lightbox.hidden = true; }, 200);
+}
+
 function bindSheetHandlers() {
   if (handlersBound) return;
   handlersBound = true;
+
+  sheet.on("click", "[data-photo]", (e, el) => {
+    const target = el || (e && e.target && e.target.closest && e.target.closest("[data-photo]"));
+    if (!target || !currentZone) return;
+    openLightbox(getZonePhotos(currentZone), Number(target.dataset.photo) || 0);
+  });
 
   sheet.on("click", '[data-action="copy-zone-link"]', async () => {
     if (!currentZone) return;
@@ -245,6 +309,15 @@ export function openTreeZoneSheet(zone, polygon, map, options = {}) {
 
   sheet.setContent(buildContent(zone));
   bindSheetHandlers();
+  const track = sheet.body && sheet.body.querySelector("[data-gal-track]");
+  if (track) {
+    const dots = sheet.body.querySelectorAll(".tzp-gal-dots i");
+    track.addEventListener("scroll", () => {
+      const w = track.firstElementChild ? track.firstElementChild.offsetWidth : 1;
+      const idx = Math.min(dots.length - 1, Math.max(0, Math.round(Math.abs(track.scrollLeft) / (w + 10))));
+      dots.forEach((d, k) => d.classList.toggle("on", k === idx));
+    }, { passive: true });
+  }
   sheet.open();
   setZoneInUrl(zone.id);
 
