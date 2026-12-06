@@ -318,12 +318,12 @@ export function renderTreeZonesFromData(mapInstance, zonesArray, onZoneClick) {
     });
     polygon._zone = zone;
 
-    const styles = densityStyle(total, maxTotal);
-    polygon.setStyle(styles.base);
-    const glow = L.polygon(latlngs, {
-      color: styles.base.color, weight: 12, opacity: 0.2, fill: false,
-      renderer: zoneRenderer || undefined, interactive: false, noClip: true, smoothFactor: 0, className: "tz-glow"
-    });
+    const styles = {
+      base: ZONE_STYLE,
+      hover: ZONE_STYLE_HOVER,
+      selected: { ...ZONE_STYLE_SELECTED, color: "#f2c94c", weight: 4 }
+    };
+    const glow = null;
     const hasPhoto = getZonePhotos(zone).length > 0;
 
     let label = null;
