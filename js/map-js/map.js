@@ -194,8 +194,8 @@ function createCountIcon(total, hasPhoto) {
   return L.divIcon({
     className: "tree-zone-count-marker",
     html: `<div class="tz-count-badge">${TREE_SVG}<span>${total || ""}</span>${cam}</div>`,
-    iconSize: [hasPhoto ? 64 : 40, 24],
-    iconAnchor: [hasPhoto ? 32 : 20, 12]
+    iconSize: [hasPhoto ? 44 : 28, 18],
+    iconAnchor: [hasPhoto ? 22 : 14, 9]
   });
 }
 

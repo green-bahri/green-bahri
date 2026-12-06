@@ -47,3 +47,24 @@
 .tz-lb-nav{width:44px;height:44px;border:0;border-radius:50%;background:#ffffff22;color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .tz-lightbox.single .tz-lb-nav{visibility:hidden}
 @media(max-width:560px){.tz-lb-nav{width:36px;height:36px;font-size:24px}.tz-lightbox{padding:8px}}
+
+/* ===== شارات أصغر كي تبان حدود المنطقة ===== */
+html body .tz-count-badge{padding:1px 6px;min-height:18px;gap:3px;font-size:10px;opacity:.94;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 2px 5px rgba(0,0,0,.28)}
+html body .tz-count-badge svg{width:10px;height:10px}
+html body .tz-cam{font-size:10px;margin-inline-start:2px}
+
+/* ===== أسماء المواقع (اللابات، الشلتر الشرقي...): واضحة ليلاً ونهاراً وعلى أي خلفية ===== */
+.map-area-label{background:transparent!important;border:0!important;overflow:visible;pointer-events:none}
+.map-area-label__text{
+  position:absolute;left:0;top:0;transform:translate(-50%,-50%);
+  display:inline-block;white-space:nowrap;
+  padding:3px 10px;border-radius:999px;
+  background:rgba(10,30,20,.78);color:#fff;
+  border:1px solid rgba(255,255,255,.35);
+  font-size:13px;font-weight:800;line-height:1.35;letter-spacing:0;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+[data-theme="dark"] .map-area-label__text{background:rgba(255,255,255,.92);color:#0f2a1f;border-color:rgba(15,42,31,.35);text-shadow:none;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+@media(max-width:480px){.map-area-label__text{font-size:12px;padding:2px 8px}}

@@ -914,13 +914,13 @@ body:not(.has-hero) .glass-pill {
 .nav-wrap { transition: transform .35s var(--ease, cubic-bezier(.22,.61,.36,1)); will-change: transform; }
 .nav-wrap.nav-hide { transform: translateY(-130%); }
 .scroll-progress {
-  position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 60;
+  position: fixed; top: 0; inset-inline: 0; height: 5px; z-index: 300;
   opacity: 0; transition: opacity .25s ease; pointer-events: none;
 }
 .scroll-progress.is-on { opacity: 1; }
 .scroll-progress > span {
   display: block; height: 100%; width: 100%;
-  background: linear-gradient(to left, var(--color-primary, #245C45), var(--color-natural, #A4C3A2));
+  background: linear-gradient(to left, #f2c94c, #ff9f1c, #ff6b35); box-shadow: 0 2px 10px #ff9f1c88;
   transform-origin: right center; transform: scaleX(0);
   border-radius: 0 0 3px 3px;
 }

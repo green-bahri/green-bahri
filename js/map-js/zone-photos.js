@@ -17,6 +17,7 @@ const PHOTOS = {
 
 /* ثبّت صور منطقة برقمها: { "ID_HERE": PHOTOS.street } */
 const ZONE_ID_PHOTOS = {
+  "19ec4ee7-5fb2-4233-b5cd-af5519577e86": PHOTOS.street,
   "8f72da0b-4268-4ee2-a210-4748b4fa750f": PHOTOS.grassSmall,
   "8eaa9656-89b5-48a6-8144-923c34bfab2e": PHOTOS.grassLarge
 };
