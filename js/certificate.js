@@ -49,7 +49,7 @@
     ctx.fillStyle = C.primary; ctx.beginPath(); ctx.arc(W / 2, 185, 82, 0, Math.PI * 2); ctx.fill();
     if (logo) { const h = 110, w = (logo.width / logo.height) * h; ctx.drawImage(logo, W / 2 - w / 2, 130, w, h); }
     line("شهادة زراعة", 350, 120, C.dark, 900);
-    line("تشهد مبادرة نهضة جامعة بحري – حملة التشجير الكبرى بأن", 425, 40, C.text, 500, 1200);
+    line("تشهد مبادرة جرين بحري – جامعة بحري بأن", 425, 40, C.text, 500, 1200);
     line(name, 560, 110, C.primary, 900, 1000);
     ctx.strokeStyle = C.natural; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W / 2 - 330, 595); ctx.lineTo(W / 2 + 330, 595); ctx.stroke();
     line("قد ساهم بزراعة شجرة", 665, 44, C.text, 500);

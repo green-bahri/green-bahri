@@ -104,7 +104,7 @@
       box.hidden = false;
     });
     const wa = document.getElementById("cta-wa");
-    if (wa && GB0.whatsapp) wa.href = "https://wa.me/" + GB0.whatsapp + "?text=" + encodeURIComponent("السلام عليكم، أرغب في المساهمة بشجرة في مبادرة نهضة جامعة بحري – حملة التشجير الكبرى. كيف أرتب الزراعة؟");
+    if (wa && GB0.whatsapp) wa.href = "https://wa.me/" + GB0.whatsapp + "?text=" + encodeURIComponent("السلام عليكم، أرغب في المساهمة بشجرة في مبادرة جرين بحري – جامعة بحري. كيف أرتب الزراعة؟");
   })();
   const byId = (list, id) => (list.find((x) => x.id === id) || {}).name || "";
   const STATUS = { planted: "مزروعة", documented: "موثقة" };
@@ -210,7 +210,7 @@
   const pickImg = $("pick-img"), pickBar = $("pick-bar"), spGrid = $("sp-grid"), pickText = $("pick-text"), pickGo = $("pick-go"), pickName = $("pick-name");
   function msg() {
     const who = pickName.value.trim();
-    return "السلام عليكم، " + (who ? "أنا " + who + "، " : "") + "أرغب في المساهمة بشجرة (" + picked.name + ") في مبادرة نهضة جامعة بحري – حملة التشجير الكبرى. كيف أرتب الزراعة؟";
+    return "السلام عليكم، " + (who ? "أنا " + who + "، " : "") + "أرغب في المساهمة بشجرة (" + picked.name + ") في مبادرة جرين بحري – جامعة بحري. كيف أرتب الزراعة؟";
   }
   function updatePick() {
     document.querySelectorAll(".sp").forEach((b) => b.classList.toggle("is-on", picked && b.dataset.id === picked.id));
