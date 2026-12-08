@@ -611,3 +611,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (source) source.addEventListener("error", () => video.remove());
   }
 });
+
+// عدّاد الزيارات (GoatCounter): اكتب الكود الاخترته وقت التسجيل بين علامتي التنصيص
+// مثال: لو رابط لوحتك https://abc.goatcounter.com اكتب "abc"
+const GOATCOUNTER_CODE = "greenbahri";
+
+(function initVisitCounter() {
+  if (!GOATCOUNTER_CODE) return;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+  document.head.appendChild(s);
+})();
