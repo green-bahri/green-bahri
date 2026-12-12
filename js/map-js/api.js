@@ -1,6 +1,6 @@
 "use strict";
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "../../lib/supabase/supabase.js?v=2.45.4";
 import {
   saveTreeZonesToCache,
   loadTreeZonesCacheEntry,
