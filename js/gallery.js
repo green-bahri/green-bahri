@@ -822,7 +822,7 @@
   async function compress(file) {
     if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("اختر صورة JPG أو PNG أو WebP.");
     if (file.size > 8 * 1024 * 1024) throw new Error("حجم الصورة أكبر من 8MB.");
-    const bmp = await createImageBitmap(file), max = 1800, scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const bmp = await createImageBitmap(file).catch(() => new Promise((res, rej) => { const url = URL.createObjectURL(file), img = new Image(); img.onload = () => { URL.revokeObjectURL(url); res(img); }; img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("المتصفح ما قدر يقرأ الصورة دي. جرّب صورة تانية، أو خد لقطة شاشة ليها وارفع اللقطة.")); }; img.src = url; })), max = 1800, scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
     const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale), canvas = document.createElement("canvas");
     canvas.width = w; canvas.height = h; canvas.getContext("2d").drawImage(bmp, 0, 0, w, h);
     let blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", .84)), ext = "webp";
