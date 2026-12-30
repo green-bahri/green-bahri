@@ -850,27 +850,28 @@
       if (!form.elements.consent.checked) return say("لازم توافق على شروط المشاركة والنشر.", true);
       if (form.elements.website && form.elements.website.value) return;
       send.disabled = true; send.textContent = "جارٍ إرسال الصورة…";
+  let step = "";
       try {
         const name = form.elements.name.value.trim(), college = form.elements.college.value, title = form.elements.title.value.trim();
         const desc = form.elements.description.value.trim(), showName = form.elements.publicName.checked, image = await compress(file.files[0]);
         const participantId = uuid(), photoId = uuid(), path = "pending/" + uuid() + "." + image.ext;
-        await rest("participants", { method:"POST", headers:{ "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify({ id:participantId, full_name:name, college_id:college, public_name_ok:showName }) });
-        await upload(path, image.blob);
-        await rest("gallery_photos", { method:"POST", headers:{ "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify({
+        step = "participants"; await rest("participants", { method:"POST", headers:{ "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify({ id:participantId, full_name:name, college_id:college, public_name_ok:showName }) });
+        step = "storage"; await upload(path, image.blob);
+        step = "gallery_photos"; await rest("gallery_photos", { method:"POST", headers:{ "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify({
           id:photoId, storage_path:path, title, alt_text:title, category:form.elements.entryType.value === "competition" ? "مسابقة التصوير" : "مساهمات الطلاب",
           photographer_name:showName ? name : null, college_id:college, participant_id:participantId,
           source:"submission", status:"pending", consent_confirmed:true, width:image.width, height:image.height, taken_on:null,
           description:desc || null
         }) });
         if (form.elements.entryType.value === "competition") {
-          await rest("competition_entries", { method:"POST", headers:{ "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify({
+          step = "competition_entries"; await rest("competition_entries", { method:"POST", headers:{ "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify({
             competition_id:form.elements.contest.value, participant_id:participantId, college_id:college, title, description:desc || null,
             photo_id:photoId, status:"pending", media_url:storageUrl(path)
           }) });
         }
         form.reset(); previewWrap.hidden = true; $("#gxc-contest-wrap").hidden = true;
         say("وصلتنا مشاركتك بنجاح! حتظهر في المعرض بعد مراجعتها واعتمادها من فريق جرين بحري.");
-      } catch (err) { console.warn("[gallery submit]", err); say(err.message || "ما قدرنا نرسل الصورة. راجع الاتصال وحاول تاني.", true); }
+      } catch (err) { console.warn("[gallery submit]", err); say((err.message || "ما قدرنا نرسل الصورة. راجع الاتصال وحاول تاني.") + (step ? " [" + step + "]" : ""), true); }
       finally { send.disabled = false; send.innerHTML = 'إرسال الصورة للمراجعة <span>←</span>'; }
     });
   }

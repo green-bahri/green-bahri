@@ -94,6 +94,27 @@
     }).join('');
   }
 
+  // أول 5 كليات بس، والباقي بزر «عرض المزيد»
+  if (ranking && rows.length > 5) {
+    const extra = Array.from(ranking.children).slice(5);
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'ranking-more';
+    let open = false;
+    const paint = () => {
+      extra.forEach(el => { el.style.display = open ? '' : 'none'; });
+      more.textContent = open ? 'عرض أقل' : `عرض المزيد (${extra.length})`;
+      more.setAttribute('aria-expanded', String(open));
+    };
+    more.addEventListener('click', () => {
+      open = !open;
+      paint();
+      if (!open) ranking.scrollIntoView({block: 'nearest'});
+    });
+    paint();
+    ranking.after(more);
+  }
+
   const approvedStudents = studentsSource.filter(approved);
   const creators = $('#creators');
   if (creators && approvedStudents.length) {
