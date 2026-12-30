@@ -14,10 +14,12 @@
   <link rel="stylesheet" href="css/nursery.css?v=1">
   <script src="js/main.js?v=9" defer></script>
   <script src="js/mobile-pro.js?v=2" defer></script>
-  <script src="js/data.js?v=3" defer></script>
+  <script src="js/data.js?v=4" defer></script>
+  <script src="js/nafra.js?v=1" defer></script>
   <script src="js/nursery-config.js?v=1" defer></script>
-  <script src="js/trees.js?v=3" defer></script>
+  <script src="js/trees.js?v=4" defer></script>
   <script src="js/nursery.js?v=1" defer></script>
+  <link rel="stylesheet" href="css/nafra.css?v=1">
   <link rel="stylesheet" href="css/theme-colors.css?v=1">
 </head>
 <body class="has-hero">
@@ -51,7 +53,7 @@
           </article>
           <article class="impact-stat">
             <span class="impact-stat-icon" aria-hidden="true">🌱</span>
-            <b class="impact-stat-number" id="impact-seedlings">150</b>
+            <b class="impact-stat-number" id="impact-seedlings">169</b>
             <span class="impact-stat-label">شتلة جاهزة للزراعة</span>
           </article>
         </div>
@@ -64,7 +66,7 @@
             <span class="eyebrow">ساهم بشجرة</span>
             <h2>اختر <em class="mark">الشجرة</em> التي تحب أن تزرعها</h2>
             <p>اضغط على النوع الذي يعجبك، ثم أرسل طلبك لنا على واتساب. أو سلّم شتلاتك مباشرة لمشتل كلية الزراعة – جامعة بحري.</p>
-            <p class="donate-now"><b>المطلوب حالياً:</b> التبرع بالشتلات فقط. وقت الزراعة يحضر الطلاب الشتلات من المشتل ويزرعونها.</p>
+            <p class="donate-now"><b>المطلوب حالياً:</b> التبرع بالشتلات، أو <a href="#supporters" style="color:inherit;text-decoration:underline">بقيمتها</a> (10,000 جنيه للشتلة). وقت الزراعة يحضر الطلاب الشتلات من المشتل ويزرعونها.</p>
           <ol class="donate-steps">
               <li><b>1</b><span>اختر النبات</span></li>
               <li><b>2</b><span>أرسل الطلب</span></li>
@@ -86,6 +88,28 @@
         </div>
       </div>
     </section>
+    <section class="section nf-support" id="supporters">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">ساهم في الحملة</span>
+          <h2>كل <em class="mark">10,000 جنيه</em> تزرع شتلة</h2>
+          <p>حوّل مساهمتك على أحد الحسابين.</p>
+        </div>
+        <div class="nf-support-grid">
+          <div class="nf-box">
+            <h3>أرقام الحسابات</h3>
+            <div id="nf-accounts"></div>
+            <p class="nf-holder">باسم: <b id="nf-holder"></b></p>
+          </div>
+          <div class="nf-box nf-wall">
+            <h3>شركاء الغرس 🌱</h3>
+            <p>بمساهماتهم زادت <bdi data-nf="trees">19</bdi> شتلة. شكراً لكم.</p>
+            <ul id="nf-names"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- لوحة أثر المبادرة بالأرقام -->
     <section class="section college-participation impact-dashboard" id="college-participation">
       <div class="container">
