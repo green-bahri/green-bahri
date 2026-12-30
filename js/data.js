@@ -73,6 +73,7 @@ window.GB.statsReady = window.GB.rest("site_stats?select=*")
   .then((rows) => {
     const r = rows && rows[0];
     if (!r) return null;
+    r.colleges = 19;
     window.GB.stats = r;
     window.GB.lastPlanting = r.last_planting_date ? { date: r.last_planting_date, count: r.last_planting_count } : null;
     return r;
