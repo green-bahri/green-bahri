@@ -87,6 +87,8 @@
 
   (function () {
     const goal = GB0.campaignGoal || 150;
+    const ready = document.getElementById("impact-seedlings");
+    if (ready && GB0.seedlings) ready.textContent = GB0.seedlings;
     document.getElementById("camp-goal").textContent = goal.toLocaleString("ar-EG-u-nu-latn");
     const bar = document.querySelector(".camp-bar"), fill = document.getElementById("camp-fill");
     bar.setAttribute("aria-valuemax", goal);

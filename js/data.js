@@ -29,12 +29,31 @@ window.GB = {
   ],
   areas: [],
 
+  /* ===== مساهمات حملة الشتول — عند وصول تبرع جديد عدّل هنا فقط =====
+     total = مجموع المبالغ المؤكدة بالجنيه · كل unit جنيه = شتلة تضاف على base
+     (الرقم الناتج يظهر تلقائياً في «شتلة جاهزة للزراعة» وفي هدف شريط الحملة) */
+  donations: {
+    base: 150,
+    unit: 10000,
+    total: 195000,
+    names: ["احمد الزين", "ولاء نصرالدين", "هند محمد صالح", "عمر مزمل", "محمد احمد النعمه", "نوال محمد الحسن"],
+    anonymous: 9,
+    accounts: [
+      { bank: "بنكك", number: "3639028" },
+      { bank: "فوري", number: "5187955" },
+    ],
+    accountName: "مرتضى عبدالمنعم",
+  },
+
   lastPlanting: null,
   stats: null,
 
   compare: [],
 
 };
+
+window.GB.donations.trees = Math.floor(window.GB.donations.total / window.GB.donations.unit);
+window.GB.seedlings = window.GB.campaignGoal = window.GB.donations.base + window.GB.donations.trees;
 
 window.GB.rest = function (path) {
   const c = window.GB.supabase || {};
