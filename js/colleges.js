@@ -49,7 +49,9 @@
   const maxPointTaskExists = false;
 
   const collegeStat = $('.stat-main .counter');
-  if (collegeStat) collegeStat.dataset.chCount = String(collegesSource.length);
+  if (collegeStat && collegesSource.length) collegeStat.dataset.chCount = String(collegesSource.length);
+  const collegeMark = $('.stat-main .stat-watermark');
+  if (collegeMark && collegesSource.length) collegeMark.textContent = String(collegesSource.length);
   const studentStat = $$('.stats .counter')[1];
   if (studentStat) studentStat.dataset.chCount = fmt(totalStudents);
   const maxEl = $('#max-points');
@@ -252,10 +254,10 @@
     });
     return {id, path: up.path};
   }
-  async function ensureParticipant(name, collegeId, phone) {
-    const id = await call('rpc/upsert_participant', {method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({p_name: name, p_college: collegeId, p_phone: phone, p_student_no: null, p_public_ok: false})});
-    if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id)) throw new Error('تعذّر تسجيل بياناتك. حاول مرة أخرى.');
+  // إدخال مباشر في participants (نفس طريقة صفحة المعرض) لأن دالة upsert_participant بترفض الإرسال بدون رقم هاتف
+  async function ensureParticipant(name, collegeId) {
+    const id = uuid();
+    await insertRow('participants', {id, full_name: name, college_id: collegeId, public_name_ok: false});
     return id;
   }
   async function openCompetition(series) {
@@ -268,7 +270,6 @@
   const submitContribution = async payload => {
     const type = payload.get('mission_type');
     const name = String(payload.get('student_name') || '').trim();
-    const phone = null; // لا يُطلب رقم الهاتف من الطلاب
     const collegeName = String(payload.get('college') || '').trim();
     const college = collegesSource.find(c => String(c.name).trim() === collegeName);
     if (!college) throw new Error('اختر اسم الكلية من القائمة المقترحة.');
@@ -286,7 +287,7 @@
       if (!/^https?:\/\//i.test(videoUrl)) throw new Error('الصق رابط الفيديو (يبدأ بـ https://).');
       const contest = await openCompetition('video');
       if (!contest) throw new Error('لا توجد جولة فيديو مفتوحة حالياً.');
-      const participantId = await ensureParticipant(name, college.id, phone);
+      const participantId = await ensureParticipant(name, college.id);
       await insertRow('competition_entries', {
         competition_id: contest.id, participant_id: participantId, college_id: college.id,
         title: String(payload.get('video_title') || '').trim() || null,
@@ -296,7 +297,7 @@
       return;
     }
 
-    const participantId = await ensureParticipant(name, college.id, phone);
+    const participantId = await ensureParticipant(name, college.id);
     const ctx = {collegeId: college.id, participantId, date, description: baseDesc};
 
     if (type === 'plant') {
@@ -355,7 +356,7 @@
   const form = $('#mission-submission-form');
   const extraFields = $('#mission-extra-fields');
   const notice = $('#submission-notice');
-  const collegeOptions = $('#gb-college-options');
+  const collegeOptions = $('#gb-college-select');
   if (collegeOptions) {
     collegesSource.forEach(c => {
       const option=document.createElement('option');

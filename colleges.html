@@ -15,7 +15,7 @@
   <script src="js/main.js?v=9" defer></script>
   <script src="js/mobile-pro.js?v=2" defer></script>
   <script src="js/data.js?v=3" defer></script>
-  <script src="js/colleges.js?v=12" defer></script>
+  <script src="js/colleges.js?v=13" defer></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -36,7 +36,7 @@
   </div>
 
   <section class="stats-section ch-reveal" aria-label="إحصائيات البطولة"><div class="section-kicker">أرقام البطولة</div><div class="stats-grid">
-    <article class="stat stat-main"><span class="stat-symbol">⌂</span><div><small>الكليات المتنافسة</small><strong class="counter" data-ch-count="16">0</strong><span>كلية ضمن المنافسة</span></div><b class="stat-watermark">16</b></article>
+    <article class="stat stat-main"><span class="stat-symbol">⌂</span><div><small>الكليات المتنافسة</small><strong class="counter" data-ch-count="20">0</strong><span>كلية ضمن المنافسة</span></div><b class="stat-watermark">20</b></article>
     <article class="stat"><span class="stat-symbol">✧</span><div><small>أعلى نقاط للمهمة</small><strong id="max-points">—</strong><span id="points-caption">تُعرض عند توفر إعدادات المهام</span></div></article>
     <article class="stat"><span class="stat-symbol">♙</span><div><small>الطلاب المشاركون</small><strong class="counter" data-ch-count="0">0</strong><span>مساهمات معتمدة فقط</span></div></article>
   </div><p class="data-note" id="data-status">الأرقام الفعلية تُحمّل من بيانات المشروع عند توفرها.</p></section>
@@ -99,7 +99,7 @@
       <input type="hidden" name="mission_type" id="form-mission-type">
       <div class="form-grid">
         <label>الاسم الكامل<input name="student_name" required autocomplete="name" placeholder="اكتب اسمك رباعياً"></label>
-        <label>الكلية<input name="college" list="gb-college-options" required placeholder="اكتب اسم كليتك"><datalist id="gb-college-options"></datalist></label>
+        <label>الكلية<select name="college" id="gb-college-select" required><option value="">اختر كليتك</option></select></label>
       </div>
       <label class="form-wide">أسماء الطلاب المشاركين (للمساهمات الجماعية)<textarea name="team_members" rows="2" placeholder="اكتب أسماء الطلاب المشاركين، أو اتركه فارغاً إذا كنت تعمل بمفردك"></textarea></label>
       <div id="mission-extra-fields"></div>
