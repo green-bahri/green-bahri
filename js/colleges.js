@@ -9,13 +9,15 @@
   const approved = item => String(item?.status || '').toLowerCase() === 'approved' || String(item?.status || '').toLowerCase() === 'documented';
   let missionSource = [];
   const studentsSource = [];
+  // لو النت بطيء ما تفضل الأقسام مخفية لحدي ما البيانات تصل
+  setTimeout(() => document.querySelectorAll('.ch-reveal').forEach(el => el.classList.add('is-visible')), 2500);
 
   // ===== قراءة الكليات والترتيب من قاعدة البيانات =====
   let collegesSource = [], leaderboard = [], loadFailed = false;
   try {
     const [cols, lb] = await Promise.all([
       source.rest('colleges?select=id,name,sort_order,student_count&is_active=eq.true&order=sort_order.asc'),
-      source.rest('college_leaderboard?select=college_id,name,points,trees_planted,wins,students')
+      source.rest('college_leaderboard?select=college_id,name,points,trees_planted,wins,students').catch(e => { console.warn('[leaderboard]', e); return []; })
     ]);
     collegesSource = cols || [];
     leaderboard = lb || [];
@@ -82,13 +84,13 @@
   }
 
   const ranking = $('#ranking');
-  // الترتيب يعرض فقط الكليات اللي الإدارة اعتمدت ليها نقاط/مساهمات؛ الباقي يظهر تلقائياً بعد ما الإدارة تضيف ليه شيء
-  if (ranking && participating.length) {
-    ranking.innerHTML = participating.map((r,index) => {
+  // الترتيب يعرض كل الكليات؛ المشاركة فوق، والباقي بدون رقم مركز
+  if (ranking && rows.length) {
+    ranking.innerHTML = rows.map((r,index) => {
       const rank = index+1;
       const statusText = r.contributions ? 'لديها مساهمة معتمدة' : 'لم تشارك بعد';
       const competition = r.college.is_competing === false || r.college.isCompeting === false ? 'خارج المنافسة' : 'ضمن المنافسة';
-      return `<article class="rank-row"><span class="rank-no">${fmt(rank)}</span><div class="rank-info"><div class="rank-title"><b>${safe(r.college.name)}</b><span class="competition-state">${competition}</span></div><div class="rank-details"><span>${fmt(r.points)} نقطة</span><span>${fmt(r.trees)} شجرة</span><span>${fmt(r.studentsCount)} طالب</span><span class="participation ${r.contributions?'has-contribution':''}">${statusText}</span></div></div><span class="rank-state">${r.contributions?'●':'○'}</span></article>`;
+      return `<article class="rank-row"><span class="rank-no">${r.contributions ? fmt(rank) : '—'}</span><div class="rank-info"><div class="rank-title"><b>${safe(r.college.name)}</b><span class="competition-state">${competition}</span></div><div class="rank-details"><span>${fmt(r.points)} نقطة</span><span>${fmt(r.trees)} شجرة</span><span>${fmt(r.studentsCount)} طالب</span><span class="participation ${r.contributions?'has-contribution':''}">${statusText}</span></div></div><span class="rank-state">${r.contributions?'●':'○'}</span></article>`;
     }).join('');
   }
 
@@ -297,6 +299,8 @@
       return;
     }
 
+    if (type === 'plant') { const n = Math.floor(Number(payload.get('trees_count')) || 1); if (n < 1 || n > 30) throw new Error('عدد الأشجار يجب أن يكون بين 1 و30 في كل مشاركة.'); }
+    if (type === 'camera' && !(await openCompetition('lens'))) throw new Error('مسابقة الصورة غير مفتوحة حالياً.');
     const participantId = await ensureParticipant(name, college.id);
     const ctx = {collegeId: college.id, participantId, date, description: baseDesc};
 
@@ -361,6 +365,7 @@
     collegesSource.forEach(c => {
       const option=document.createElement('option');
       option.value=String(c.name ?? c.id);
+      option.textContent=option.value;
       collegeOptions.appendChild(option);
     });
   }
@@ -507,7 +512,8 @@
         setTimeout(closeMission, 2800);
       }catch(error){
         console.error('[Green Bahri Submission Error]', error);
-        notice.textContent = 'ما تم الإرسال: ' + friendlyError(error);
+        const friendly = friendlyError(error), raw = String((error && error.message) || '');
+        notice.textContent = 'ما تم الإرسال: ' + friendly + (raw && raw !== friendly ? ' [' + raw + ']' : '');
         notice.classList.remove('is-connected');
         notice.classList.add('is-warning');
         try { notice.scrollIntoView({block: 'center', behavior: reduced ? 'auto' : 'smooth'}); } catch (_) {}

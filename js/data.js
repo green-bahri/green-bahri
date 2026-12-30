@@ -69,11 +69,11 @@ window.GB.zonesReady = window.GB.rest("tree_zones_live?select=code,name,lat,lng&
   })
   .catch(() => window.GB.areas);
 
-window.GB.statsReady = window.GB.rest("site_stats?select=*")
-  .then((rows) => {
+window.GB.statsReady = Promise.all([window.GB.rest("site_stats?select=*"), window.GB.rest("colleges?select=id&is_active=eq.true").catch(() => [])])
+  .then(([rows, cols]) => {
     const r = rows && rows[0];
     if (!r) return null;
-    r.colleges = 19;
+    if (cols.length) r.colleges = cols.length;
     window.GB.stats = r;
     window.GB.lastPlanting = r.last_planting_date ? { date: r.last_planting_date, count: r.last_planting_count } : null;
     return r;
